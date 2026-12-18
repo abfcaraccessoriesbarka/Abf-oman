@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abu Fatima Car Accessories | Tint Booking & Price Calculator — Barka, Oman</title>
-<meta name="description" content="Abu Fatima Car Accessories, Barka Oman. Tint price calculator, online booking via WhatsApp, products. Heat rejection tinting with warranty. Call +968 94652319">
+<meta name="description" content="Abu Fatima Car Accessories, Barka Oman. Tint price calculator, online booking via WhatsApp, products. Heat rejection tinting with warranty. WhatsApp 94652319, Call 77182319">
 <style>
 :root{
   --gold:#c9a227; --gold2:#e8c547; --dark:#0b1220; --card:#121c30;
@@ -59,21 +59,58 @@ footer{text-align:center;color:var(--mut);padding:26px;font-size:13px}
 .step{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
 .step b{color:var(--gold2)}
 .float-wa{position:fixed;bottom:18px;inset-inline-end:18px;background:#22c55e;color:#04160a;font-weight:900;border-radius:50px;padding:14px 22px;text-decoration:none;box-shadow:0 8px 30px rgba(0,0,0,.5);z-index:50}
+
+/* ABF premium refresh 2026-12-18 */
+:root{--gold:#f5c400;--gold2:#ffd83d;--dark:#050b16;--card:#0d1729;--line:#26385c}
+body{background:radial-gradient(900px 420px at 50% -80px,#1b2f57 0,transparent 60%),linear-gradient(180deg,#050b16,#081120 55%,#050b16)}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(3,7,15,.92);backdrop-filter:blur(12px);padding:12px 16px}
+.brand{font-size:18px}.brand small{display:block;color:var(--mut);font-weight:600;letter-spacing:0}
+.hero{padding:56px 16px 44px}
+.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.05;letter-spacing:-.02em}
+.hero .loc{font-size:clamp(17px,3vw,22px);color:#fff;font-weight:800;margin:10px 0}
+.hero .loc span{color:var(--gold2)}
+.btn{min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.card{border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.svc{background:linear-gradient(160deg,#101d36,#0a1426);border:1px solid var(--line);border-radius:18px;padding:18px 14px;text-align:center}
+.svc .ic{font-size:30px}.svc b{display:block;margin:8px 0 4px}.svc small{color:var(--mut)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.contact a{text-decoration:none;color:var(--txt)}
+.contact .card{text-align:center}.contact .big{font-size:20px;font-weight:900;color:var(--gold2)}
+.section-title{text-align:center;margin:34px 0 6px;font-size:clamp(24px,4vw,34px)}
+.section-title span{color:var(--gold2)}
+.mobile-cta{display:none}
+@media(max-width:800px){.hero{padding:40px 14px 34px}.btn{width:100%;margin:5px 0}.topbar .btn{width:auto}.float-wa{display:none}
+.mobile-cta{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:10px;right:10px;bottom:10px;z-index:70;background:rgba(3,7,15,.94);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.55)}
+.mobile-cta a{padding:15px 6px;text-align:center;text-decoration:none;font-weight:900;color:#fff}
+.mobile-cta a:first-child{background:#22c55e;color:#04160a}.mobile-cta a:nth-child(2){background:var(--gold);color:#111}
+body{padding-bottom:76px}}
+
+/* Gallery + logo hero */
+.logo-hero{display:block;width:min(680px,94vw);margin:0 auto 10px;border-radius:22px;border:2px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.hero h1{font-size:clamp(22px,4vw,34px)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:16px 0}
+.gcard{position:relative;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0a1426;text-decoration:none}
+.gcard img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.gcap{display:block;padding:9px 10px;color:#fff;font-size:13px;line-height:1.35;min-height:38px}
+.reel-badge{position:absolute;top:8px;inset-inline-start:8px;background:rgba(0,0,0,.75);color:var(--gold2);font-weight:900;font-size:12px;padding:4px 9px;border-radius:999px}
+@media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div class="brand">ABU FATIMA <span>• BARKA, OMAN</span></div>
+  <div class="brand">ABU FATIMA <span>CAR ACCESSORIES</span><small>مشاريع أبو فاطمة لزينة السيارات — بركاء مقابل الجسر</small></div>
   <div>
-    <a class="btn btn-ghost" href="tel:+96894652319" style="padding:8px 14px">📞 +968 94652319</a>
+    <a class="btn btn-ghost" href="tel:+96877182319" style="padding:8px 14px">📞 Call 77182319</a>
     <button class="langbtn" onclick="toggleLang()" id="langBtn">عربي</button>
   </div>
 </div>
 
 <header class="hero">
+  <h1 style="margin:0"><img class="logo-hero" src="images/logo.svg" alt="ABU FATIMA CAR ACCESSORIES BARKA, OMAN"></h1>
   <div class="badge" style="display:inline-block">🛡️ <b>PREMIUM TINT FILM</b> — Heat Rejection • UV Protection • Warranty</div>
-  <h1 id="t1">Your Car. <span>Your Style.</span> Our Care.</h1>
-  <p id="t2">Tint price calculator + instant booking on WhatsApp. No app needed — works on any phone.</p>
+  <div id="t1" style="font-size:clamp(20px,3.5vw,30px);font-weight:800;margin:8px 0">Your Car. <span style="color:var(--gold2)">Your Style.</span> Our Care.</div>
+  <div class="loc">📍 Barka, Opposite the Bridge <span>• بركاء مقابل الجسر</span></div><p id="t2">Tint price calculator + instant booking on WhatsApp. No app needed — works on any phone.</p>
   <div>
     <a class="btn btn-gold" href="#calc" id="t3">Calculate Tint Price</a>
     <a class="btn btn-green" href="#book" id="t4">Book on WhatsApp</a>
@@ -147,6 +184,18 @@ footer{text-align:center;color:var(--mut);padding:26px;font-size:13px}
     </div>
   </div>
 
+
+  <h2 class="section-title">Our <span>Services</span> • خدماتنا</h2>
+  <div class="services">
+    <div class="svc"><div class="ic">🪟</div><b>Window Tint</b><small>تظليل نوافذ</small></div>
+    <div class="svc"><div class="ic">📺</div><b>Android Screens</b><small>شاشات أندرويد</small></div>
+    <div class="svc"><div class="ic">🔊</div><b>Audio Systems</b><small>أنظمة صوت</small></div>
+    <div class="svc"><div class="ic">💡</div><b>LED Lighting</b><small>إضاءة LED</small></div>
+    <div class="svc"><div class="ic">📷</div><b>Parking Cameras</b><small>كاميرات مواقف</small></div>
+    <div class="svc"><div class="ic">💺</div><b>Seat Covers & Interior</b><small>أغطية مقاعد وإكسسوارات داخلية</small></div>
+    <div class="svc"><div class="ic">✨</div><b>Polish & Headlight Cleaning</b><small>بوليش وتنظيف الليتات</small></div>
+    <div class="svc"><div class="ic">🏷️</div><b>Vitara Chrome Logo</b><small>شعار فيتارا كروم — متوفر</small></div>
+  </div>
   <!-- PRICE LIST -->
   <div class="card" style="margin-top:16px">
     <h2>💰 <span>Full Price</span> List <small class="mut">— from your official poster</small></h2>
@@ -162,11 +211,199 @@ footer{text-align:center;color:var(--mut);padding:26px;font-size:13px}
       <div class="step"><b>3.</b> <span class="s3">Visit shop in Barka, 30–90 min job</span></div>
     </div>
   </div>
+
+
+  <h2 class="section-title">معرض <span>الصور</span> • Gallery</h2>
+  <p class="mut" style="text-align:center">From our Instagram @abf_barka_car_accessories_ — tap any photo to open the post.</p>
+  <div class="gallery">
+<a class="gcard" href="https://www.instagram.com/p/DhBtbqcDnGF/" target="_blank" rel="noopener"><img loading="lazy" src="images/001-DhBtbqcDnGF.svg" alt="طقم إطار شاشة أندرويد"><span class="gcap">طقم إطار شاشة أندرويد</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DhBtaAzjg4G/" target="_blank" rel="noopener"><img loading="lazy" src="images/002-DhBtaAzjg4G.svg" alt="طقم إطار شاشة أندرويد"><span class="gcap">طقم إطار شاشة أندرويد</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DhBtYYGDsZe/" target="_blank" rel="noopener"><img loading="lazy" src="images/003-DhBtYYGDsZe.svg" alt="طقم إطار شاشة أندرويد"><span class="gcap">طقم إطار شاشة أندرويد</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DhBtWySDvmr/" target="_blank" rel="noopener"><img loading="lazy" src="images/004-DhBtWySDvmr.svg" alt="جهاز تشغيل سيارة متعدد الوظائف"><span class="gcap">جهاز تشغيل سيارة متعدد الوظائف</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DhBtVkbDnfD/" target="_blank" rel="noopener"><img loading="lazy" src="images/005-DhBtVkbDnfD.svg" alt="لمبات LED T10 ذهبية"><span class="gcap">لمبات LED T10 ذهبية</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DhBtTncjtra/" target="_blank" rel="noopener"><img loading="lazy" src="images/006-DhBtTncjtra.svg" alt="لمبات LED T10 أبيض ساطع"><span class="gcap">لمبات LED T10 أبيض ساطع</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DhBtRxijoQC/" target="_blank" rel="noopener"><img loading="lazy" src="images/007-DhBtRxijoQC.svg" alt="لمبات LED T10 كانبوس"><span class="gcap">لمبات LED T10 كانبوس</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DhBtQM7jjq9/" target="_blank" rel="noopener"><img loading="lazy" src="images/008-DhBtQM7jjq9.svg" alt="معطر سيارة فلوري بلاك آيس"><span class="gcap">معطر سيارة فلوري بلاك آيس</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DhBtKO1juNy/" target="_blank" rel="noopener"><img loading="lazy" src="images/009-DhBtKO1juNy.svg" alt="معطر سيارة فلوري جولد غوتشي سبورت"><span class="gcap">معطر سيارة فلوري جولد غوتشي سبورت</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DhBtITMDpEa/" target="_blank" rel="noopener"><img loading="lazy" src="images/010-DhBtITMDpEa.svg" alt="معطر سيارة فلوري جولد بلو تشانل"><span class="gcap">معطر سيارة فلوري جولد بلو تشانل</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DhAXYHCBRmb/" target="_blank" rel="noopener"><img loading="lazy" src="images/011-DhAXYHCBRmb.svg" alt="أبو فاطمة لزينة واكسسوارات المركبات — بركاء، عمان 🚗 كل ما تحتاجه سيارتك تحت سقف واحد: تظليل، شاشات، صوت، كاميرات، إضاءة LED وأكثر. 📍 بركاء م"><span class="gcap">أبو فاطمة لزينة واكسسوارات المركبات — بركاء، عمان 🚗 كل ما تحتاجه سيارتك تحت سقف واحد: تظليل، شاشات، صوت، كاميرات، إضاءة LED وأكثر. 📍 بركاء م</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DhAOxw7BwXC/" target="_blank" rel="noopener"><img loading="lazy" src="images/012-DhAOxw7BwXC.svg" alt="Ford Grand Marquis Center Console Box | Grey finish, 2 cup holders, tissue holder, extra storage. Abu Fatima Car Accessories, Barka opposite"><span class="gcap">Ford Grand Marquis Center Console Box | Grey finish, 2 cup holders, tissue holder, extra storage. Abu Fatima Car Accessories, Barka opposite</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Dg9QjzbBAb_/" target="_blank" rel="noopener"><img loading="lazy" src="images/013-Dg9QjzbBAb_.svg" alt="أغطية مقاعد فاخرة متوفرة الآن في مشاريع أبو فاطمة، بركاء 🚗✨"><span class="gcap">أغطية مقاعد فاخرة متوفرة الآن في مشاريع أبو فاطمة، بركاء 🚗✨</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Dg4_a-BNEGF/" target="_blank" rel="noopener"><img loading="lazy" src="images/014-Dg4_a-BNEGF.svg" alt="#barka #oman #acssesories"><span class="gcap">#barka #oman #acssesories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Dg4wpCOBxiA/" target="_blank" rel="noopener"><img loading="lazy" src="images/015-Dg4wpCOBxiA.svg" alt="#barka #caracas #carsofinstagram #الشعب_الصيني_ماله_حل😂😂 #mascat"><span class="gcap">#barka #caracas #carsofinstagram #الشعب_الصيني_ماله_حل😂😂 #mascat</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Dg0tBn1HZSj/" target="_blank" rel="noopener"><img loading="lazy" src="images/016-Dg0tBn1HZSj.svg" alt="منتجات Force USA متوفرة الآن في مشاريع أبو فاطمة، بركاء 🔥"><span class="gcap">منتجات Force USA متوفرة الآن في مشاريع أبو فاطمة، بركاء 🔥</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Dg0rkPyBrtW/" target="_blank" rel="noopener"><img loading="lazy" src="images/017-Dg0rkPyBrtW.svg" alt="أهلاً بكم في مشاريع أبو فاطمة لزينة السيارات، بركاء 🚗✨"><span class="gcap">أهلاً بكم في مشاريع أبو فاطمة لزينة السيارات، بركاء 🚗✨</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Dg0qdAwHdKN/" target="_blank" rel="noopener"><img loading="lazy" src="images/018-Dg0qdAwHdKN.svg" alt="مساطر زجاج الأبواب متوفرة الآن في مشاريع أبو فاطمة، بركاء 🚗"><span class="gcap">مساطر زجاج الأبواب متوفرة الآن في مشاريع أبو فاطمة، بركاء 🚗</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DgkUKxpnPbH/" target="_blank" rel="noopener"><img loading="lazy" src="images/019-DgkUKxpnPbH.svg" alt="#car #oman_photography #caraccessoriesbymona_backup #cargarriage #barka #oman🇴🇲 #oman🇴🇲 #barka #cargarriage #caraccessoriesbymona_backup #om"><span class="gcap">#car #oman_photography #caraccessoriesbymona_backup #cargarriage #barka #oman🇴🇲 #oman🇴🇲 #barka #cargarriage #caraccessoriesbymona_backup #om</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Df7eENzN0k9/" target="_blank" rel="noopener"><img loading="lazy" src="images/020-Df7eENzN0k9.svg" alt="#oman #baraka #caracas"><span class="gcap">#oman #baraka #caracas</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DfzibAqN_yc/" target="_blank" rel="noopener"><img loading="lazy" src="images/021-DfzibAqN_yc.svg" alt="#car #oman #barka #abufatima"><span class="gcap">#car #oman #barka #abufatima</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Dfp2BL_BMbI/" target="_blank" rel="noopener"><img loading="lazy" src="images/022-Dfp2BL_BMbI.svg" alt="#الشعب_الصيني_ماله_حل😂😂 #oman #barka #mascat"><span class="gcap">#الشعب_الصيني_ماله_حل😂😂 #oman #barka #mascat</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DfkKuN5NCuY/" target="_blank" rel="noopener"><img loading="lazy" src="images/023-DfkKuN5NCuY.svg" alt="#barka #oman #sawm7an"><span class="gcap">#barka #oman #sawm7an</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DfkJCF8NQhp/" target="_blank" rel="noopener"><img loading="lazy" src="images/024-DfkJCF8NQhp.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DelReRiMw4s/" target="_blank" rel="noopener"><img loading="lazy" src="images/025-DelReRiMw4s.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DelRPzdMfmQ/" target="_blank" rel="noopener"><img loading="lazy" src="images/026-DelRPzdMfmQ.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DekPvOWNnzt/" target="_blank" rel="noopener"><img loading="lazy" src="images/027-DekPvOWNnzt.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DekPYMztz1S/" target="_blank" rel="noopener"><img loading="lazy" src="images/028-DekPYMztz1S.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DebiPsstQBN/" target="_blank" rel="noopener"><img loading="lazy" src="images/029-DebiPsstQBN.svg" alt="✨ UPGRADE YOUR WHEELS WITH ABF CAR ACCESSORIES! ✨"><span class="gcap">✨ UPGRADE YOUR WHEELS WITH ABF CAR ACCESSORIES! ✨</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DbUC10Wter9/" target="_blank" rel="noopener"><img loading="lazy" src="images/030-DbUC10Wter9.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DXgy0jwkjEc/" target="_blank" rel="noopener"><img loading="lazy" src="images/031-DXgy0jwkjEc.svg" alt="#cargarriage #barka #oman🇴🇲 #oman🇴🇲 #barka #cargarriage #caraccessoriesbymona_backup #car #oman_photography"><span class="gcap">#cargarriage #barka #oman🇴🇲 #oman🇴🇲 #barka #cargarriage #caraccessoriesbymona_backup #car #oman_photography</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DXQH6MwDHyK/" target="_blank" rel="noopener"><img loading="lazy" src="images/032-DXQH6MwDHyK.svg" alt="#oman #barka"><span class="gcap">#oman #barka</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DXQHlLMjKLj/" target="_blank" rel="noopener"><img loading="lazy" src="images/033-DXQHlLMjKLj.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DXQHcEYDKVc/" target="_blank" rel="noopener"><img loading="lazy" src="images/034-DXQHcEYDKVc.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DXFfnxDDWYj/" target="_blank" rel="noopener"><img loading="lazy" src="images/035-DXFfnxDDWYj.svg" alt="#cargarriage #barka #oman🇴🇲"><span class="gcap">#cargarriage #barka #oman🇴🇲</span></a>
+<a class="gcard" href="https://www.instagram.com/p/DW8nDgDDIAZ/" target="_blank" rel="noopener"><img loading="lazy" src="images/036-DW8nDgDDIAZ.svg" alt="#cargarriage #barka #oman🇴🇲 #barka #cargarriage #caraccessoriesbymona_backup #cargarriage #barka"><span class="gcap">#cargarriage #barka #oman🇴🇲 #barka #cargarriage #caraccessoriesbymona_backup #cargarriage #barka</span></a>
+<a class="gcard" href="https://www.instagram.com/p/C-7bYrBscek/" target="_blank" rel="noopener"><img loading="lazy" src="images/037-C-7bYrBscek.svg" alt="#oman #barka"><span class="gcap">#oman #barka</span></a>
+<a class="gcard" href="https://www.instagram.com/p/C-5RSItsf0M/" target="_blank" rel="noopener"><img loading="lazy" src="images/038-C-5RSItsf0M.svg" alt="#toyota #camry  2018"><span class="gcap">#toyota #camry  2018</span></a>
+<a class="gcard" href="https://www.instagram.com/p/C-jJRdiI0ku/" target="_blank" rel="noopener"><img loading="lazy" src="images/039-C-jJRdiI0ku.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/C908OJMJk-1/" target="_blank" rel="noopener"><img loading="lazy" src="images/040-C908OJMJk-1.svg" alt="Custom made #accessories #accesorios #barka #oman"><span class="reel-badge">▶ Reel</span><span class="gcap">Custom made #accessories #accesorios #barka #oman</span></a>
+<a class="gcard" href="https://www.instagram.com/p/C6ld-q-MRU7/" target="_blank" rel="noopener"><img loading="lazy" src="images/041-C6ld-q-MRU7.svg" alt="#gearnob"><span class="gcap">#gearnob</span></a>
+<a class="gcard" href="https://www.instagram.com/p/C6hwFJzIo8I/" target="_blank" rel="noopener"><img loading="lazy" src="images/042-C6hwFJzIo8I.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/C6hot1OIyCq/" target="_blank" rel="noopener"><img loading="lazy" src="images/043-C6hot1OIyCq.svg" alt="غطاء المقود اف جي كروزر"><span class="gcap">غطاء المقود اف جي كروزر</span></a>
+<a class="gcard" href="https://www.instagram.com/p/C2iddkYseVB/" target="_blank" rel="noopener"><img loading="lazy" src="images/044-C2iddkYseVB.svg" alt="#cars #oman #barka"><span class="gcap">#cars #oman #barka</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CydNQiiMgYc/" target="_blank" rel="noopener"><img loading="lazy" src="images/045-CydNQiiMgYc.svg" alt="#jeep #jeepoman #jeepwrangler #jeepmuscat #jeepoman69"><span class="gcap">#jeep #jeepoman #jeepwrangler #jeepmuscat #jeepoman69</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CyGrQmsM2Ni/" target="_blank" rel="noopener"><img loading="lazy" src="images/046-CyGrQmsM2Ni.svg" alt="#fj #cruser"><span class="gcap">#fj #cruser</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Cw-q23zMhtc/" target="_blank" rel="noopener"><img loading="lazy" src="images/047-Cw-q23zMhtc.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Cwn7GdxqpRy/" target="_blank" rel="noopener"><img loading="lazy" src="images/048-Cwn7GdxqpRy.svg" alt="#accessory #accessibility #accessories #accesorios #barka #fjcruser #oman #oman #marinahomeoman #omanlife #omander #omantourism #omanjobs #o"><span class="gcap">#accessory #accessibility #accessories #accesorios #barka #fjcruser #oman #oman #marinahomeoman #omanlife #omander #omantourism #omanjobs #o</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Cwn3_taLjP4/" target="_blank" rel="noopener"><img loading="lazy" src="images/049-Cwn3_taLjP4.svg" alt="#caraccessories #caraccessoriesshop #caraccessory #marinahomeoman #omander #oman🇴🇲 #caroman #caromansabel💋 #caromantke #caromanino #caromani"><span class="gcap">#caraccessories #caraccessoriesshop #caraccessory #marinahomeoman #omander #oman🇴🇲 #caroman #caromansabel💋 #caromantke #caromanino #caromani</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Cwn3hbOredB/" target="_blank" rel="noopener"><img loading="lazy" src="images/050-Cwn3hbOredB.svg" alt="#car #accessories #accessibility #accessory #acceptance #accessoires #accessorize #accesoriosdemoda #accessoriesoftheday #caraccessories #ca"><span class="gcap">#car #accessories #accessibility #accessory #acceptance #accessoires #accessorize #accesoriosdemoda #accessoriesoftheday #caraccessories #ca</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/Dg0gNH2hfDY/" target="_blank" rel="noopener"><img loading="lazy" src="images/051-Dg0gNH2hfDY.svg" alt="ستائر زجاج قابلة للسحب متوفرة الآن في مشاريع أبو فاطمة، بركاء 🚗 تحجب الشمس وتحافظ على خصوصيتك، وتركب بسهولة. راسلنا على واتساب 94652319 للسع"><span class="reel-badge">▶ Reel</span><span class="gcap">ستائر زجاج قابلة للسحب متوفرة الآن في مشاريع أبو فاطمة، بركاء 🚗 تحجب الشمس وتحافظ على خصوصيتك، وتركب بسهولة. راسلنا على واتساب 94652319 للسع</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DgTvcwbSCFV/" target="_blank" rel="noopener"><img loading="lazy" src="images/052-DgTvcwbSCFV.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DgGG8sFNXm5/" target="_blank" rel="noopener"><img loading="lazy" src="images/053-DgGG8sFNXm5.svg" alt="#barka #oman #accessories #caraccessories #accesorios"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #caraccessories #accesorios</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/Dfub_YnNcql/" target="_blank" rel="noopener"><img loading="lazy" src="images/054-Dfub_YnNcql.svg" alt="#oman #accessories #accesorios #caraccessories #الشعب_الصيني_ماله_حل😂😂"><span class="reel-badge">▶ Reel</span><span class="gcap">#oman #accessories #accesorios #caraccessories #الشعب_الصيني_ماله_حل😂😂</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DdA4Ql6khXg/" target="_blank" rel="noopener"><img loading="lazy" src="images/055-DdA4Ql6khXg.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DdA3821DBw0/" target="_blank" rel="noopener"><img loading="lazy" src="images/056-DdA3821DBw0.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DZ0-RZCM5hf/" target="_blank" rel="noopener"><img loading="lazy" src="images/057-DZ0-RZCM5hf.svg" alt="#barka"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DXQKmeSjKMT/" target="_blank" rel="noopener"><img loading="lazy" src="images/058-DXQKmeSjKMT.svg" alt="#caraccessories #barka #oman #accesorios #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#caraccessories #barka #oman #accesorios #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DXQKFRMDHEi/" target="_blank" rel="noopener"><img loading="lazy" src="images/059-DXQKFRMDHEi.svg" alt="#barka #oman"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DXQJfF9DC6u/" target="_blank" rel="noopener"><img loading="lazy" src="images/060-DXQJfF9DC6u.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DXQH_QoDFtq/" target="_blank" rel="noopener"><img loading="lazy" src="images/061-DXQH_QoDFtq.svg" alt="#oman #barka oman barka best car accessories shop"><span class="reel-badge">▶ Reel</span><span class="gcap">#oman #barka oman barka best car accessories shop</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DXQHCiTDN8a/" target="_blank" rel="noopener"><img loading="lazy" src="images/062-DXQHCiTDN8a.svg" alt="#barka"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DXQGOlTDA8x/" target="_blank" rel="noopener"><img loading="lazy" src="images/063-DXQGOlTDA8x.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DXDPFDcjP2e/" target="_blank" rel="noopener"><img loading="lazy" src="images/064-DXDPFDcjP2e.svg" alt="#accessories #camry #accesorios #barka"><span class="reel-badge">▶ Reel</span><span class="gcap">#accessories #camry #accesorios #barka</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DXDJCAWDzk7/" target="_blank" rel="noopener"><img loading="lazy" src="images/065-DXDJCAWDzk7.svg" alt="turbo"><span class="reel-badge">▶ Reel</span><span class="gcap">turbo</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DXDGmbVigjz/" target="_blank" rel="noopener"><img loading="lazy" src="images/066-DXDGmbVigjz.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DXC_20ejDlI/" target="_blank" rel="noopener"><img loading="lazy" src="images/067-DXC_20ejDlI.svg" alt="#barka #oman #accessories #accesorios #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #accesorios #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DXBh-rmDdD9/" target="_blank" rel="noopener"><img loading="lazy" src="images/068-DXBh-rmDdD9.svg" alt="#barka #oman #accessories #caraccessories #accesorios"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #caraccessories #accesorios</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DW6W7imkd7t/" target="_blank" rel="noopener"><img loading="lazy" src="images/069-DW6W7imkd7t.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DW6VujDjJAk/" target="_blank" rel="noopener"><img loading="lazy" src="images/070-DW6VujDjJAk.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DW6RuWCDO4X/" target="_blank" rel="noopener"><img loading="lazy" src="images/071-DW6RuWCDO4X.svg" alt="#barka #oman #accessories #accesorios #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #accesorios #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DV_R1qJDNKG/" target="_blank" rel="noopener"><img loading="lazy" src="images/072-DV_R1qJDNKG.svg" alt="#barka #oman #accessories #accesorios #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #accesorios #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DV6OGzODAvV/" target="_blank" rel="noopener"><img loading="lazy" src="images/073-DV6OGzODAvV.svg" alt="#barka #oman #accessories #accesorios"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #accesorios</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DTqc_-zDLry/" target="_blank" rel="noopener"><img loading="lazy" src="images/074-DTqc_-zDLry.svg" alt="#barka #oman #accessories #accesorios #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #accesorios #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DS3Jy-gjI4E/" target="_blank" rel="noopener"><img loading="lazy" src="images/075-DS3Jy-gjI4E.svg" alt="#barka #oman #accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DSd8r5jDWp8/" target="_blank" rel="noopener"><img loading="lazy" src="images/076-DSd8r5jDWp8.svg" alt="#cargarriage #barka #oman🇴🇲 #oman_photography #caraccessoriesbymona_backup #cargarriage #car #oman🇴🇲 #barka #cargarriage"><span class="reel-badge">▶ Reel</span><span class="gcap">#cargarriage #barka #oman🇴🇲 #oman_photography #caraccessoriesbymona_backup #cargarriage #car #oman🇴🇲 #barka #cargarriage</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DQ7lDJkE1wR/" target="_blank" rel="noopener"><img loading="lazy" src="images/077-DQ7lDJkE1wR.svg" alt="#barka #oman #accessories #accesorios #caraccessories #camry #nationalday"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #accesorios #caraccessories #camry #nationalday</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DQsDQxzjNea/" target="_blank" rel="noopener"><img loading="lazy" src="images/078-DQsDQxzjNea.svg" alt="#lifestyle c#oman #barka #accesorios #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#lifestyle c#oman #barka #accesorios #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DPCbZ3DDJOs/" target="_blank" rel="noopener"><img loading="lazy" src="images/079-DPCbZ3DDJOs.svg" alt="#barka #oman #accessories #"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DMWM2QEsBAi/" target="_blank" rel="noopener"><img loading="lazy" src="images/080-DMWM2QEsBAi.svg" alt="#barka #oman #accessories #accesorios #caraccessories #camry"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #accesorios #caraccessories #camry</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DMAZGJusKOF/" target="_blank" rel="noopener"><img loading="lazy" src="images/081-DMAZGJusKOF.svg" alt="#barka #oman #accessories #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DE3Mgn3s3Fu/" target="_blank" rel="noopener"><img loading="lazy" src="images/082-DE3Mgn3s3Fu.svg" alt="#barka #oman #accessories #accesorios #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #accesorios #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DEr8K5iseZ-/" target="_blank" rel="noopener"><img loading="lazy" src="images/083-DEr8K5iseZ-.svg" alt="#barka #oman #accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DD7-CAbsZ6U/" target="_blank" rel="noopener"><img loading="lazy" src="images/084-DD7-CAbsZ6U.svg" alt="#barka #oman #accessories #accesorios #caraccessories #camry"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #accesorios #caraccessories #camry</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DD7riJ7s386/" target="_blank" rel="noopener"><img loading="lazy" src="images/085-DD7riJ7s386.svg" alt="#barka #oman #accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DDiRjkksSc-/" target="_blank" rel="noopener"><img loading="lazy" src="images/086-DDiRjkksSc-.svg" alt="#barka #oman #accessories #camry"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #camry</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DCTuKqlMmMR/" target="_blank" rel="noopener"><img loading="lazy" src="images/087-DCTuKqlMmMR.svg" alt="#barka #oman #accessories #accesorios #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #accesorios #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DCSEr9WsiPx/" target="_blank" rel="noopener"><img loading="lazy" src="images/088-DCSEr9WsiPx.svg" alt="#barka #oman #accessories #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #accessories #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DCR9zocMVSj/" target="_blank" rel="noopener"><img loading="lazy" src="images/089-DCR9zocMVSj.svg" alt="#barka #accessories 94652319 📱"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #accessories 94652319 📱</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DCP6VgqNhY4/" target="_blank" rel="noopener"><img loading="lazy" src="images/090-DCP6VgqNhY4.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/DCP6VHBI5aR/" target="_blank" rel="noopener"><img loading="lazy" src="images/091-DCP6VHBI5aR.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C-4tBljsnOt/" target="_blank" rel="noopener"><img loading="lazy" src="images/092-C-4tBljsnOt.svg" alt="❤️‍🔥"><span class="reel-badge">▶ Reel</span><span class="gcap">❤️‍🔥</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C-vCZ5Kslg2/" target="_blank" rel="noopener"><img loading="lazy" src="images/093-C-vCZ5Kslg2.svg" alt="#oman #barka 🇴🇲"><span class="reel-badge">▶ Reel</span><span class="gcap">#oman #barka 🇴🇲</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C-qBoZNsEPY/" target="_blank" rel="noopener"><img loading="lazy" src="images/094-C-qBoZNsEPY.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C91HuH0Irg6/" target="_blank" rel="noopener"><img loading="lazy" src="images/095-C91HuH0Irg6.svg" alt="عمل المقعد"><span class="reel-badge">▶ Reel</span><span class="gcap">عمل المقعد</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C90u4VQoa_V/" target="_blank" rel="noopener"><img loading="lazy" src="images/096-C90u4VQoa_V.svg" alt="تركيب ملصق السيارة.  #barka #oman #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">تركيب ملصق السيارة.  #barka #oman #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C87Pd3EsQsA/" target="_blank" rel="noopener"><img loading="lazy" src="images/097-C87Pd3EsQsA.svg" alt="#barka"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C87NewPsHjM/" target="_blank" rel="noopener"><img loading="lazy" src="images/098-C87NewPsHjM.svg" alt="‎#barka #oman"><span class="reel-badge">▶ Reel</span><span class="gcap">‎#barka #oman</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C85icT0o8W8/" target="_blank" rel="noopener"><img loading="lazy" src="images/099-C85icT0o8W8.svg" alt="94652319📞"><span class="reel-badge">▶ Reel</span><span class="gcap">94652319📞</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C753VxUMk2_/" target="_blank" rel="noopener"><img loading="lazy" src="images/100-C753VxUMk2_.svg" alt="94652319"><span class="reel-badge">▶ Reel</span><span class="gcap">94652319</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Cwn3Pmarply/" target="_blank" rel="noopener"><img loading="lazy" src="images/101-Cwn3Pmarply.svg" alt="#led"><span class="gcap">#led</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CwZ-b0IMfph/" target="_blank" rel="noopener"><img loading="lazy" src="images/102-CwZ-b0IMfph.svg" alt="lights  #barka #muscat #omantourism #oman🇴🇲 #salalah"><span class="gcap">lights  #barka #muscat #omantourism #oman🇴🇲 #salalah</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CwXqzJQIj2W/" target="_blank" rel="noopener"><img loading="lazy" src="images/103-CwXqzJQIj2W.svg" alt="صندوق كونسول"><span class="reel-badge">▶ Reel</span><span class="gcap">صندوق كونسول</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CwWZCsCI8JI/" target="_blank" rel="noopener"><img loading="lazy" src="images/104-CwWZCsCI8JI.svg" alt="rubber mat"><span class="gcap">rubber mat</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CwWYCEboU2_/" target="_blank" rel="noopener"><img loading="lazy" src="images/105-CwWYCEboU2_.svg" alt="keycover"><span class="gcap">keycover</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CvM6XEovGcs/" target="_blank" rel="noopener"><img loading="lazy" src="images/106-CvM6XEovGcs.svg" alt="باركا# #مِظَلّة #شمسيه"><span class="gcap">باركا# #مِظَلّة #شمسيه</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CunBkIdMWyw/" target="_blank" rel="noopener"><img loading="lazy" src="images/107-CunBkIdMWyw.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CtfE22MMrXu/" target="_blank" rel="noopener"><img loading="lazy" src="images/108-CtfE22MMrXu.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CtfEeJmsiRJ/" target="_blank" rel="noopener"><img loading="lazy" src="images/109-CtfEeJmsiRJ.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CtfEYgVMLEs/" target="_blank" rel="noopener"><img loading="lazy" src="images/110-CtfEYgVMLEs.svg" alt="#cleaningcloth"><span class="gcap">#cleaningcloth</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CtfEJKmMNf9/" target="_blank" rel="noopener"><img loading="lazy" src="images/111-CtfEJKmMNf9.svg" alt="#emblom"><span class="gcap">#emblom</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CtfD-cbsmLW/" target="_blank" rel="noopener"><img loading="lazy" src="images/112-CtfD-cbsmLW.svg" alt="#airfreshener"><span class="gcap">#airfreshener</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CtfDtOUMV28/" target="_blank" rel="noopener"><img loading="lazy" src="images/113-CtfDtOUMV28.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CtfDmiOsZz0/" target="_blank" rel="noopener"><img loading="lazy" src="images/114-CtfDmiOsZz0.svg" alt="#poleesh #abufatima"><span class="gcap">#poleesh #abufatima</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CtfB5t-s5_o/" target="_blank" rel="noopener"><img loading="lazy" src="images/115-CtfB5t-s5_o.svg" alt="#barka #oman #barkaoman"><span class="gcap">#barka #oman #barkaoman</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CtJ19KVMlcZ/" target="_blank" rel="noopener"><img loading="lazy" src="images/116-CtJ19KVMlcZ.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CrjbPzJshGB/" target="_blank" rel="noopener"><img loading="lazy" src="images/117-CrjbPzJshGB.svg" alt="#oman #barka"><span class="gcap">#oman #barka</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Cgu3r3EMZ_K/" target="_blank" rel="noopener"><img loading="lazy" src="images/118-Cgu3r3EMZ_K.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/CbpQNn7jJbG/" target="_blank" rel="noopener"><img loading="lazy" src="images/119-CbpQNn7jJbG.svg" alt="#nisanpickup#nisanoman #nişan #muscat #oman🇴🇲 #barka #بركاء #صحار #سلطنة_عمان عمان"><span class="gcap">#nisanpickup#nisanoman #nişan #muscat #oman🇴🇲 #barka #بركاء #صحار #سلطنة_عمان عمان</span></a>
+<a class="gcard" href="https://www.instagram.com/tv/CbUl1foAWb5/" target="_blank" rel="noopener"><img loading="lazy" src="images/120-18011684995375889.svg" alt="افجيكروزر  افجي"><span class="reel-badge">▶ Reel</span><span class="gcap">افجيكروزر  افجي</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Ca18USUpSCr/" target="_blank" rel="noopener"><img loading="lazy" src="images/121-Ca18USUpSCr.svg" alt="#lancruiser #oman #muscatoman #oman #muscat"><span class="gcap">#lancruiser #oman #muscatoman #oman #muscat</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Ca18LX7JERW/" target="_blank" rel="noopener"><img loading="lazy" src="images/122-Ca18LX7JERW.svg" alt="#افجي #افجيكروزر available #oman #muscatoman #fjcruiser"><span class="gcap">#افجي #افجيكروزر available #oman #muscatoman #fjcruiser</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Ca18D4JJhKa/" target="_blank" rel="noopener"><img loading="lazy" src="images/123-Ca18D4JJhKa.svg" alt="#oman #muscatoman  available"><span class="gcap">#oman #muscatoman  available</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Ca179rBJJr5/" target="_blank" rel="noopener"><img loading="lazy" src="images/124-Ca179rBJJr5.svg" alt="available #oman #muscatoman"><span class="gcap">available #oman #muscatoman</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Ca174ArJQHl/" target="_blank" rel="noopener"><img loading="lazy" src="images/125-Ca174ArJQHl.svg" alt="available.  #oman #muscatoman"><span class="gcap">available.  #oman #muscatoman</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Ca17ynZJZFR/" target="_blank" rel="noopener"><img loading="lazy" src="images/126-Ca17ynZJZFR.svg" alt="available #nişan #oman #muscatoman #muscat #muscatdaily"><span class="gcap">available #nişan #oman #muscatoman #muscat #muscatdaily</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Ca17mFPJTeW/" target="_blank" rel="noopener"><img loading="lazy" src="images/127-Ca17mFPJTeW.svg" alt="available #barka #muscatoman #oman"><span class="gcap">available #barka #muscatoman #oman</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Bmu_lMfBkH2/" target="_blank" rel="noopener"><img loading="lazy" src="images/128-Bmu_lMfBkH2.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/BmXZbVchtgC/" target="_blank" rel="noopener"><img loading="lazy" src="images/129-BmXZbVchtgC.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/p/BlsVPM-hE8H/" target="_blank" rel="noopener"><img loading="lazy" src="images/130-BlsVPM-hE8H.svg" alt="Big offer...Hilux Plastic arm rest "><span class="gcap">Big offer...Hilux Plastic arm rest </span></a>
+<a class="gcard" href="https://www.instagram.com/p/BlmxES5hyh5/" target="_blank" rel="noopener"><img loading="lazy" src="images/131-BlmxES5hyh5.svg" alt="Big Sale !"><span class="gcap">Big Sale !</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Bjp1_abhs58/" target="_blank" rel="noopener"><img loading="lazy" src="images/132-Bjp1_abhs58.svg" alt="جميع ملحقات السيارة متوفرة"><span class="gcap">جميع ملحقات السيارة متوفرة</span></a>
+<a class="gcard" href="https://www.instagram.com/p/Bjpt_KGAim6/" target="_blank" rel="noopener"><img loading="lazy" src="images/133-Bjpt_KGAim6.svg" alt="Abu Fatima Car Accessories"><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C7HtRlasMy-/" target="_blank" rel="noopener"><img loading="lazy" src="images/134-C7HtRlasMy-.svg" alt="Ford grand mercury"><span class="reel-badge">▶ Reel</span><span class="gcap">Ford grand mercury</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C7GAy28oxqi/" target="_blank" rel="noopener"><img loading="lazy" src="images/135-C7GAy28oxqi.svg" alt="Tint installation 30% discount"><span class="reel-badge">▶ Reel</span><span class="gcap">Tint installation 30% discount</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C7F99pBoTy7/" target="_blank" rel="noopener"><img loading="lazy" src="images/136-C7F99pBoTy7.svg" alt="Barka,oman.  94652319"><span class="reel-badge">▶ Reel</span><span class="gcap">Barka,oman.  94652319</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C7F6XXHoQ4_/" target="_blank" rel="noopener"><img loading="lazy" src="images/137-C7F6XXHoQ4_.svg" alt="Barka,oman  PH:94652319"><span class="reel-badge">▶ Reel</span><span class="gcap">Barka,oman  PH:94652319</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C6lSKJys9UT/" target="_blank" rel="noopener"><img loading="lazy" src="images/138-C6lSKJys9UT.svg" alt="#keychains #oman #barka"><span class="reel-badge">▶ Reel</span><span class="gcap">#keychains #oman #barka</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C6iooh7sXEz/" target="_blank" rel="noopener"><img loading="lazy" src="images/139-C6iooh7sXEz.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C6gGvphsNT2/" target="_blank" rel="noopener"><img loading="lazy" src="images/140-C6gGvphsNT2.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C6Q0GXiMM9G/" target="_blank" rel="noopener"><img loading="lazy" src="images/141-C6Q0GXiMM9G.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C6QwgV_s_Jw/" target="_blank" rel="noopener"><img loading="lazy" src="images/142-C6QwgV_s_Jw.svg" alt="#بركاء #عمان"><span class="reel-badge">▶ Reel</span><span class="gcap">#بركاء #عمان</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C6PqtbqoNzQ/" target="_blank" rel="noopener"><img loading="lazy" src="images/143-C6PqtbqoNzQ.svg" alt="#حمان #بركاء"><span class="reel-badge">▶ Reel</span><span class="gcap">#حمان #بركاء</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C6Pk7nZIHys/" target="_blank" rel="noopener"><img loading="lazy" src="images/144-C6Pk7nZIHys.svg" alt="#حمان #برك #زينه_الدليمي #زينب_العسكري"><span class="reel-badge">▶ Reel</span><span class="gcap">#حمان #برك #زينه_الدليمي #زينب_العسكري</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C6PWRrTsCSS/" target="_blank" rel="noopener"><img loading="lazy" src="images/145-C6PWRrTsCSS.svg" alt="#زىن #عمان #سيراتو #برك"><span class="reel-badge">▶ Reel</span><span class="gcap">#زىن #عمان #سيراتو #برك</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C54E6d6K_c_/" target="_blank" rel="noopener"><img loading="lazy" src="images/146-C54E6d6K_c_.svg" alt="#accessory #accessibility #accessories #accesorios #barka #fjcruser #oman"><span class="reel-badge">▶ Reel</span><span class="gcap">#accessory #accessibility #accessories #accesorios #barka #fjcruser #oman</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C51NXzmscac/" target="_blank" rel="noopener"><img loading="lazy" src="images/147-C51NXzmscac.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C5e2F_IIHB8/" target="_blank" rel="noopener"><img loading="lazy" src="images/148-C5e2F_IIHB8.svg" alt="#oman #barka  @abufatima_oman"><span class="reel-badge">▶ Reel</span><span class="gcap">#oman #barka  @abufatima_oman</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C4wsx67I8l3/" target="_blank" rel="noopener"><img loading="lazy" src="images/149-C4wsx67I8l3.svg" alt="@abufatima_oman  #https://maps.google.com/?q=23.667225,57.888863"><span class="reel-badge">▶ Reel</span><span class="gcap">@abufatima_oman  #https://maps.google.com/?q=23.667225,57.888863</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C2W1JtXMKno/" target="_blank" rel="noopener"><img loading="lazy" src="images/150-C2W1JtXMKno.svg" alt="How’s work"><span class="reel-badge">▶ Reel</span><span class="gcap">How’s work</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C1UCPRaMxEc/" target="_blank" rel="noopener"><img loading="lazy" src="images/151-C1UCPRaMxEc.svg" alt="#car #oman #muscat #barka #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#car #oman #muscat #barka #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C0Ho7HOsxPY/" target="_blank" rel="noopener"><img loading="lazy" src="images/152-C0Ho7HOsxPY.svg" alt="#poleesh #bodypolish #k2 "><span class="reel-badge">▶ Reel</span><span class="gcap">#poleesh #bodypolish #k2 </span></a>
+<a class="gcard" href="https://www.instagram.com/reel/C0FN69CsIGm/" target="_blank" rel="noopener"><img loading="lazy" src="images/153-C0FN69CsIGm.svg" alt="#barka #oman #muscat #offer #price #poleesh"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman #muscat #offer #price #poleesh</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CzwpY_0MBAa/" target="_blank" rel="noopener"><img loading="lazy" src="images/154-CzwpY_0MBAa.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CzwgeBxMFnj/" target="_blank" rel="noopener"><img loading="lazy" src="images/155-CzwgeBxMFnj.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/Czsy_4ksxWR/" target="_blank" rel="noopener"><img loading="lazy" src="images/156-Czsy_4ksxWR.svg" alt="#barka"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CzGT1e0MmXy/" target="_blank" rel="noopener"><img loading="lazy" src="images/157-CzGT1e0MmXy.svg" alt="#lancruiser #98model"><span class="reel-badge">▶ Reel</span><span class="gcap">#lancruiser #98model</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CzCgQi5sdCl/" target="_blank" rel="noopener"><img loading="lazy" src="images/158-CzCgQi5sdCl.svg" alt="#abufatimaupholstery #abufatima #barka #car #accessories #oman #muscat"><span class="reel-badge">▶ Reel</span><span class="gcap">#abufatimaupholstery #abufatima #barka #car #accessories #oman #muscat</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CyLg5KhMXsx/" target="_blank" rel="noopener"><img loading="lazy" src="images/159-CyLg5KhMXsx.svg" alt="#barka#alsawadi #sawadi #car #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka#alsawadi #sawadi #car #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CyJUMB8MgSo/" target="_blank" rel="noopener"><img loading="lazy" src="images/160-CyJUMB8MgSo.svg" alt="#oman🇴🇲 #barka #samail"><span class="reel-badge">▶ Reel</span><span class="gcap">#oman🇴🇲 #barka #samail</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CyG6oXFMyJZ/" target="_blank" rel="noopener"><img loading="lazy" src="images/161-CyG6oXFMyJZ.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CxtOgP8sq5X/" target="_blank" rel="noopener"><img loading="lazy" src="images/162-CxtOgP8sq5X.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/Cwvw-cEM7zz/" target="_blank" rel="noopener"><img loading="lazy" src="images/163-Cwvw-cEM7zz.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/Cwn5tFloDli/" target="_blank" rel="noopener"><img loading="lazy" src="images/164-Cwn5tFloDli.svg" alt="#accessory #omancareers #omancareers_inquiries #omancars #omancar #omancarshots #omancareer #omancarpet #omancargo #omancartoon #omancarshow"><span class="reel-badge">▶ Reel</span><span class="gcap">#accessory #omancareers #omancareers_inquiries #omancars #omancar #omancarshots #omancareer #omancarpet #omancargo #omancartoon #omancarshow</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CwdHfqfM379/" target="_blank" rel="noopener"><img loading="lazy" src="images/165-CwdHfqfM379.svg" alt="Abu Fatima Car Accessories"><span class="reel-badge">▶ Reel</span><span class="gcap">Abu Fatima Car Accessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CwZ07bnsdYU/" target="_blank" rel="noopener"><img loading="lazy" src="images/166-CwZ07bnsdYU.svg" alt="94652319📞"><span class="reel-badge">▶ Reel</span><span class="gcap">94652319📞</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CwYmEl1MC25/" target="_blank" rel="noopener"><img loading="lazy" src="images/167-CwYmEl1MC25.svg" alt="# سيارة بالجملة# -  #car #cars #oman🇴🇲 #barkas"><span class="reel-badge">▶ Reel</span><span class="gcap"># سيارة بالجملة# -  #car #cars #oman🇴🇲 #barkas</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CwAnmLzAPXv/" target="_blank" rel="noopener"><img loading="lazy" src="images/168-CwAnmLzAPXv.svg" alt="FJ cruser"><span class="reel-badge">▶ Reel</span><span class="gcap">FJ cruser</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/Cv_cLlLIJ7-/" target="_blank" rel="noopener"><img loading="lazy" src="images/169-Cv_cLlLIJ7-.svg" alt="#barka #oman#car #fjcruiser #lancruiser #omani ##barkasb1000"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka #oman#car #fjcruiser #lancruiser #omani ##barkasb1000</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CunML1gglPK/" target="_blank" rel="noopener"><img loading="lazy" src="images/170-CunML1gglPK.svg" alt="#oman #cars #barka #caraccessories"><span class="reel-badge">▶ Reel</span><span class="gcap">#oman #cars #barka #caraccessories</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CuD2Ya4IWE2/" target="_blank" rel="noopener"><img loading="lazy" src="images/171-CuD2Ya4IWE2.svg" alt="#eidmubarak #eidoffers"><span class="reel-badge">▶ Reel</span><span class="gcap">#eidmubarak #eidoffers</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CuAYAM7Awum/" target="_blank" rel="noopener"><img loading="lazy" src="images/172-CuAYAM7Awum.svg" alt="عيد مبارك"><span class="reel-badge">▶ Reel</span><span class="gcap">عيد مبارك</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CtjsLSWgpUH/" target="_blank" rel="noopener"><img loading="lazy" src="images/173-CtjsLSWgpUH.svg" alt="#barka @muscat#oman"><span class="reel-badge">▶ Reel</span><span class="gcap">#barka @muscat#oman</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CtWEa1MgJdq/" target="_blank" rel="noopener"><img loading="lazy" src="images/174-CtWEa1MgJdq.svg" alt="#oman #barka #muscatoman #caraccessoriesshop #barkat"><span class="reel-badge">▶ Reel</span><span class="gcap">#oman #barka #muscatoman #caraccessoriesshop #barkat</span></a>
+<a class="gcard" href="https://www.instagram.com/reel/CbNnIeXp7qJ/" target="_blank" rel="noopener"><img loading="lazy" src="images/175-CbNnIeXp7qJ.svg" alt="#افجي #افجيكروزر #fjomanteam #fjoman #fjcruiser #"><span class="reel-badge">▶ Reel</span><span class="gcap">#افجي #افجيكروزر #fjomanteam #fjoman #fjcruiser #</span></a>
+  </div>
+  <h2 class="section-title">Visit <span>Us</span> • زورونا</h2>
+  <div class="contact">
+    <a href="https://wa.me/message/MT7ONI2PYE3QN1" target="_blank" rel="noopener"><div class="card"><div class="big">💬 WhatsApp</div><div class="mut">94652319 — Order / Book</div></div></a>
+    <a href="tel:+96877182319"><div class="card"><div class="big">📞 Call Shop</div><div class="mut">77182319</div></div></a>
+    <a href="https://maps.app.goo.gl/nFeZpJp8HqJTi3KS9" target="_blank" rel="noopener"><div class="card"><div class="big">📍 Google Maps</div><div class="mut">A&amp;F Car Accessories Barka</div></div></a>
+    <a href="https://www.instagram.com/abf_barka_car_accessories_/" target="_blank" rel="noopener"><div class="card"><div class="big">📸 Instagram</div><div class="mut">@abf_barka_car_accessories_</div></div></a>
+  </div>
 </div>
 
-<a class="float-wa" href="https://wa.me/96894652319?text=Hello%20Abu%20Fatima%20Car%20Accessories" target="_blank">💬 WhatsApp</a>
+<a class="float-wa" href="https://wa.me/message/MT7ONI2PYE3QN1" target="_blank">💬 WhatsApp</a>
 
-<footer>Abu Fatima Car Accessories — Leading Project & Part L.L.C • Barka, Oman • +968 94652319<br>Drive Cool • Stay Protected • Ride in Style</footer>
+<footer>Abu Fatima Car Accessories • Barka, Opposite the Bridge, Oman • WhatsApp 94652319 • Call 77182319<br>Drive Cool • Stay Protected • Ride in Style</footer>
 
 <script>
 const PRICES = [
@@ -241,7 +478,7 @@ function bookNow(){
   const msg = "Hello Abu Fatima! I want tint: "+descStr()+" = "+calcPrice()+" OMR. Please book me.";
   window.open(WA+"?text="+encodeURIComponent(msg),"_blank");
 }
-function callShop(){ location.href="tel:+96894652319"; }
+function callShop(){ location.href="tel:+96877182319"; }
 function sendBooking(){
   const n=document.getElementById("fName").value||"-", p=document.getElementById("fPhone").value||"-";
   const d=document.getElementById("fDate").value||"-", m=document.getElementById("fModel").value||"-", no=document.getElementById("fNote").value||"-";
@@ -252,5 +489,6 @@ document.querySelectorAll("#carPills .pill").forEach(p=>p.onclick=()=>{sel.car=p
 document.querySelectorAll("#partPills .pill").forEach(p=>p.onclick=()=>{sel.part=p.dataset.part;bindPills();updateTotal();});
 renderFilms(); bindPills(); updateTotal();
 </script>
+<nav class="mobile-cta"><a href="https://wa.me/message/MT7ONI2PYE3QN1" target="_blank" rel="noopener">💬 WhatsApp</a><a href="tel:+96877182319">📞 Call</a><a href="https://maps.app.goo.gl/nFeZpJp8HqJTi3KS9" target="_blank" rel="noopener">📍 Location</a></nav>
 </body>
 </html>
