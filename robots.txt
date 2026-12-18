@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abfcaraccessoriesbarka.github.io/Abf-oman/sitemap.xml
