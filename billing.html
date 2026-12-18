@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="robots" content="noindex,nofollow">
+<title>ABF SMART PRO — Billing | Abu Fatima Car Accessories Barka</title>
+<style>
+:root{--nav:#101827;--gold:#d7a84b;--bg:#f3f5f8;--line:#e5e9f0;--muted:#667085}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,Arial;color:#182230}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--nav);color:#fff;padding:22px 15px}
+.brand{font-weight:800;font-size:17px;padding:8px 10px 25px}
+.brand small{display:block;color:#aeb8c8;font-size:11px;font-weight:400}
+.nav button{display:block;width:100%;padding:12px;border:0;background:none;color:#c7cfdb;text-align:left;border-radius:9px;margin:3px 0;cursor:pointer}
+.nav button.active,.nav button:hover{background:#263347;color:#fff}
+.main{min-width:0}.top{min-height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 25px;position:sticky;top:0;z-index:5}
+.top h1{font-size:19px;margin:0}.content{padding:25px;max-width:1300px;margin:auto}
+.notice{background:#fff5dc;border:1px solid #efd69c;border-radius:10px;padding:12px;margin-bottom:18px;font-size:13px}
+.error{background:#fdebea;border:1px solid #f3c2bf;border-radius:10px;padding:12px;margin-bottom:18px;font-size:13px;color:#a62b26}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 5px 20px #1822300a}
+.label{color:var(--muted);font-size:13px}.value{font-size:25px;font-weight:750;margin:6px 0}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:15px}
+.section{display:none}.section.active{display:block}.panel h3{margin:0 0 15px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+td,th{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+th{color:var(--muted)}.wrap{overflow:auto}
+.btn,select,input,textarea{font:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff}
+.btn{cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:var(--nav);color:#fff}.gold{background:var(--gold);border-color:var(--gold);font-weight:700}
+.small{padding:6px 9px;font-size:12px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quick button{text-align:left;padding:13px;border:1px solid var(--line);border-radius:9px;background:#fff;cursor:pointer}
+.quick b,.quick small{display:block;margin-top:5px}.quick small{color:var(--muted)}
+.pill{padding:4px 8px;border-radius:20px;background:#edf1f5;font-size:11px}
+.green{background:#e6f5ee;color:#11734c}.amber{background:#fff3d9;color:#91651a}.red{background:#fdebea;color:#a62b26}.grey{background:#edf1f5;color:#475467}
+.modal{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;padding:15px;z-index:20}
+.modal.open{display:flex}.box{background:#fff;padding:20px;border-radius:14px;width:min(640px,100%);max-height:92vh;overflow:auto}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label{font-size:12px;color:var(--muted)}
+.form input,.form select,.form textarea{width:100%;margin-top:5px}
+.full{grid-column:1/-1}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px;flex-wrap:wrap}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+.muted{color:var(--muted)}.empty{color:var(--muted);padding:18px;text-align:center}
+.itemrow{display:grid;grid-template-columns:2fr .7fr 1fr auto;gap:8px;margin-bottom:8px}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.login-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;width:min(420px,100%);box-shadow:0 12px 40px #18223014}
+.login-card h1{font-size:20px;margin:0 0 4px}.login-card label{display:block;font-size:12px;color:var(--muted);margin-top:14px}
+.login-card input{width:100%;margin-top:5px}.login-card .btn{width:100%;margin-top:18px;padding:12px}
+.linklike{background:none;border:0;color:#8a6420;cursor:pointer;padding:0;font:inherit;text-decoration:underline}
+#printArea{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{position:static;padding:12px}.brand{padding:4px 8px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.content{padding:15px}.top{padding:10px 15px}}
+@media(max-width:560px){.form{grid-template-columns:1fr}.itemrow{grid-template-columns:1fr 1fr}.top h1{font-size:16px}.stats{grid-template-columns:1fr 1fr}}
+@media print{
+  body{background:#fff}.layout,.login-wrap{display:none!important}
+  #printArea{display:block;padding:24px;color:#111;font:14px system-ui,Arial}
+  #printArea h1{font-size:20px;margin:0}#printArea table{white-space:normal}
+  #printArea .tot{text-align:right;font-weight:700}
+}
+</style></head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="loginView">
+  <div class="login-card">
+    <h1>ABF SMART PRO</h1>
+    <div class="muted">Abu Fatima Car Accessories — Barka, Oman<br>Staff billing login</div>
+    <div id="configNotice" class="notice" style="display:none;margin-top:16px">
+      Billing is not connected yet. Add the Supabase URL and anon key in
+      <b>billing-config.js</b> (see SETUP-BILLING.md).
+    </div>
+    <form id="loginForm">
+      <label>Email<input id="loginEmail" type="email" autocomplete="username" required></label>
+      <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+      <div id="loginError" class="error" style="display:none;margin-top:14px"></div>
+      <button class="btn primary" id="loginBtn" type="submit">Sign in</button>
+    </form>
+    <p class="muted" style="font-size:13px;margin-top:14px">
+      Forgot password? <button class="linklike" id="resetBtn" type="button">Email me a reset link</button>
+    </p>
+    <p class="muted" style="font-size:12px">Staff only. There is no public sign-up.</p>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="layout" id="appView" style="display:none">
+  <aside class="side">
+    <div class="brand">ABF SMART PRO<small>Abu Fatima • Barka, Oman</small></div>
+    <nav class="nav">
+      <button class="active" data-page="dashboard">▦ Dashboard</button>
+      <button data-page="invoices">▤ Invoices</button>
+      <button data-page="inventory">▣ Inventory</button>
+      <button data-page="customers">♙ Customers</button>
+      <button data-page="expenses">◈ Expenses</button>
+      <button data-page="reports">▥ Reports</button>
+    </nav>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <h1 id="title">Dashboard</h1>
+      <div>
+        <span class="muted" id="userEmail" style="font-size:13px"></span>
+        <button class="btn small" id="refreshBtn" type="button">↻ Refresh</button>
+        <button class="btn small" id="logoutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+    <div class="content">
+      <div id="appError" class="error" style="display:none"></div>
+
+      <section class="section active" id="dashboard">
+        <h2>Welcome to ABF SMART PRO</h2>
+        <p class="muted">Your business overview at a glance.</p>
+        <div class="stats">
+          <div class="card"><div class="label">Sales today</div><div class="value" id="sales">OMR 0.000</div><small>Issued invoices today</small></div>
+          <div class="card"><div class="label">Invoices</div><div class="value" id="icount">0</div><small>All records</small></div>
+          <div class="card"><div class="label">Products</div><div class="value" id="pcount">0</div><small>Stock items &amp; services</small></div>
+          <div class="card"><div class="label">Low stock</div><div class="value" id="low">0</div><small>At or below threshold</small></div>
+        </div>
+        <div class="grid">
+          <div class="panel"><h3>Recent invoices</h3><div class="wrap"><table>
+            <thead><tr><th>Invoice</th><th>Customer</th><th>Amount</th><th>Balance</th><th>Status</th></tr></thead>
+            <tbody id="recent"></tbody></table></div></div>
+          <div class="panel"><h3>Quick actions</h3><div class="quick">
+            <button data-open="invoiceModal">＋<b>Create invoice</b><small>Billing and payments</small></button>
+            <button data-goto="inventory">▣<b>View stock</b><small>Products and quantities</small></button>
+            <button data-open="customerModal">♙<b>Add customer</b><small>Customer records</small></button>
+            <button data-goto="reports">▥<b>Reports</b><small>Sales summary</small></button>
+          </div></div>
+        </div>
+      </section>
+
+      <section class="section" id="invoices">
+        <h2>Invoices</h2><p class="muted">Draft, issue, take payment, print or void invoices. Issuing deducts stock.</p>
+        <button class="btn gold" data-open="invoiceModal">＋ New invoice</button>
+        <div class="panel" style="margin-top:14px"><div class="wrap"><table>
+          <thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="invoicesRows"></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="inventory">
+        <h2>Inventory</h2><p class="muted">Products, services and stock quantities.</p>
+        <button class="btn gold" data-open="productModal">＋ Add product</button>
+        <div class="panel" style="margin-top:14px"><div class="wrap"><table>
+          <thead><tr><th>Code</th><th>Product</th><th>Category</th><th>Qty</th><th>Price</th><th>Actions</th></tr></thead>
+          <tbody id="productsRows"></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="customers">
+        <h2>Customers</h2><p class="muted">Customer records.</p>
+        <button class="btn gold" data-open="customerModal">＋ Add customer</button>
+        <div class="panel" style="margin-top:14px"><div class="wrap"><table>
+          <thead><tr><th>Name</th><th>Phone</th><th>Vehicle</th></tr></thead>
+          <tbody id="customersRows"></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="expenses">
+        <h2>Expenses</h2><p class="muted">Shop expense records.</p>
+        <button class="btn gold" data-open="expenseModal">＋ Add expense</button>
+        <div class="panel" style="margin-top:14px"><div class="wrap"><table>
+          <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>Amount</th></tr></thead>
+          <tbody id="expensesRows"></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="reports">
+        <h2>Reports</h2>
+        <div class="stats">
+          <div class="card"><div class="label">Issued sales (all time)</div><div class="value" id="rsales">OMR 0.000</div></div>
+          <div class="card"><div class="label">Collected</div><div class="value" id="rpaid">OMR 0.000</div></div>
+          <div class="card"><div class="label">Outstanding balance</div><div class="value" id="ropen">OMR 0.000</div></div>
+          <div class="card"><div class="label">Expenses (all time)</div><div class="value" id="rexp">OMR 0.000</div></div>
+        </div>
+        <div class="panel"><h3>This month</h3><div id="monthReport" class="muted">—</div></div>
+      </section>
+    </div>
+    <div class="footer">ABF SMART PRO • Abu Fatima Car Accessories, Barka, Oman • WhatsApp 94652319 • Call 77182319</div>
+  </main>
+</div>
+
+<!-- MODALS -->
+<div class="modal" id="invoiceModal"><div class="box"><h3>Create invoice</h3>
+  <form id="invoiceForm">
+    <div class="form">
+      <label class="full">Customer<select id="icustomer"></select></label>
+    </div>
+    <h4 style="margin:16px 0 8px">Items</h4>
+    <div id="itemRows"></div>
+    <button type="button" class="btn small" id="addItemBtn">＋ Add item</button>
+    <div class="form" style="margin-top:12px">
+      <label class="full">Notes<textarea id="inotes" rows="2"></textarea></label>
+    </div>
+    <p style="text-align:right;font-weight:700" id="invoiceTotal">Total: OMR 0.000</p>
+    <p class="muted" style="font-size:13px">Issuing assigns the invoice number (ABF-YYYY-000001) and deducts stock. Drafts do not deduct stock.</p>
+    <div class="actions">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button class="btn" id="saveDraftBtn" type="submit">Save draft</button>
+      <button type="button" class="btn primary" id="issueBtn">Issue invoice</button>
+    </div>
+  </form></div></div>
+
+<div class="modal" id="paymentModal"><div class="box"><h3>Record payment</h3>
+  <p class="muted" id="paymentInfo"></p>
+  <form id="paymentForm" class="form">
+    <label>Amount OMR<input id="payAmount" type="number" min="0.001" step="0.001" required></label>
+    <label>Method<select id="payMethod">
+      <option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option>
+      <option value="card">Card</option><option value="other">Other</option></select></label>
+    <label>Date<input id="payDate" type="date" required></label>
+    <label>Note<input id="payNote"></label>
+    <div class="actions full"><button type="button" class="btn" data-close>Cancel</button>
+    <button class="btn primary">Save payment</button></div>
+  </form></div></div>
+
+<div class="modal" id="productModal"><div class="box"><h3>Add product / service</h3>
+  <form id="productForm" class="form">
+    <label>Code<input id="pc" placeholder="Optional"></label>
+    <label>Name<input id="pn" required></label>
+    <label>Category<input id="pca" placeholder="e.g. Accessories"></label>
+    <label>Opening quantity<input id="pq" type="number" min="0" step="1" value="0"></label>
+    <label>Price OMR<input id="pp" type="number" min="0" step="0.001" value="0"></label>
+    <label>Low-stock threshold<input id="plow" type="number" min="0" step="1" value="3"></label>
+    <label class="full"><input id="pservice" type="checkbox" style="width:auto"> Service (no stock deduction)</label>
+    <div class="actions full"><button type="button" class="btn" data-close>Cancel</button>
+    <button class="btn primary">Add product</button></div>
+  </form></div></div>
+
+<div class="modal" id="customerModal"><div class="box"><h3>Add customer</h3>
+  <form id="customerForm" class="form">
+    <label>Name<input id="cn" required></label>
+    <label>Phone<input id="cp" inputmode="tel"></label>
+    <label>Vehicle<input id="cv"></label>
+    <label>Notes<input id="cnotes"></label>
+    <div class="actions full"><button type="button" class="btn" data-close>Cancel</button>
+    <button class="btn primary">Add customer</button></div>
+  </form></div></div>
+
+<div class="modal" id="expenseModal"><div class="box"><h3>Add expense</h3>
+  <form id="expenseForm" class="form">
+    <label>Category<input id="ec" placeholder="e.g. Shop supplies"></label>
+    <label>Date<input id="edate" type="date" required></label>
+    <label class="full">Description<input id="ed" required></label>
+    <label>Amount OMR<input id="ea" type="number" min="0" step="0.001" required></label>
+    <div class="actions full"><button type="button" class="btn" data-close>Cancel</button>
+    <button class="btn primary">Add expense</button></div>
+  </form></div></div>
+
+<div id="printArea"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="billing-config.js"></script>
+<script src="billing.js"></script>
+</body></html>
