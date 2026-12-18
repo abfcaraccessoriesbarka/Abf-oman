@@ -95,11 +95,19 @@ body{padding-bottom:76px}}
 .gcap{display:block;padding:9px 10px;color:#fff;font-size:13px;line-height:1.35;min-height:38px}
 .reel-badge{position:absolute;top:8px;inset-inline-start:8px;background:rgba(0,0,0,.75);color:var(--gold2);font-weight:900;font-size:12px;padding:4px 9px;border-radius:999px}
 @media(max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+/* Interior hero + normal-size emblem 2026-12-18 */
+.brand-wrap{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-logo{width:88px;height:58px;object-fit:cover;border-radius:11px;border:1px solid var(--gold);flex:0 0 auto;background:#000}
+.hero{padding-top:20px}
+.hero-photo{margin:0 auto 20px;width:min(1120px,96vw)}
+.hero-photo img{width:100%;height:clamp(300px,52vw,560px);object-fit:cover;object-position:center 36%;display:block;border-radius:22px;border:2px solid var(--gold);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+@media(max-width:600px){.brand-logo{width:66px;height:44px;border-radius:9px}.brand{font-size:15px}.hero-photo img{height:340px;object-position:center 32%;border-radius:16px}}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div class="brand">ABU FATIMA <span>CAR ACCESSORIES</span><small>مشاريع أبو فاطمة لزينة السيارات — بركاء مقابل الجسر</small></div>
+  <div class="brand-wrap"><img class="brand-logo" src="images/logo.svg" alt="ABU FATIMA CAR ACCESSORIES BARKA, OMAN"><div class="brand">ABU FATIMA <span>CAR ACCESSORIES</span><small>مشاريع أبو فاطمة لزينة السيارات — بركاء مقابل الجسر</small></div></div>
   <div>
     <a class="btn btn-ghost" href="tel:+96877182319" style="padding:8px 14px">📞 Call 77182319</a>
     <button class="langbtn" onclick="toggleLang()" id="langBtn">عربي</button>
@@ -107,7 +115,7 @@ body{padding-bottom:76px}}
 </div>
 
 <header class="hero">
-  <h1 style="margin:0"><img class="logo-hero" src="images/logo.svg" alt="ABU FATIMA CAR ACCESSORIES BARKA, OMAN"></h1>
+  <figure class="hero-photo"><img src="images/shop-interior.svg" alt="Abu Fatima Car Accessories shop interior — Barka, Oman"></figure>
   <div class="badge" style="display:inline-block">🛡️ <b>PREMIUM TINT FILM</b> — Heat Rejection • UV Protection • Warranty</div>
   <div id="t1" style="font-size:clamp(20px,3.5vw,30px);font-weight:800;margin:8px 0">Your Car. <span style="color:var(--gold2)">Your Style.</span> Our Care.</div>
   <div class="loc">📍 Barka, Opposite the Bridge <span>• بركاء مقابل الجسر</span></div><p id="t2">Tint price calculator + instant booking on WhatsApp. No app needed — works on any phone.</p>
