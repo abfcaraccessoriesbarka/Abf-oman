@@ -1,33 +1,26 @@
-# Abu Fatima Car Accessories — Barka, Oman
+# Abu Fatima Car Accessories Barka, Oman
 
-Car tinting, car accessories & car care products. Barka, Oman.
+Car window tinting, car accessories, Android screens, car audio, LED lighting, parking cameras, seat covers, polishing and headlight restoration. Barka, opposite the bridge, Oman.
 
-📞 **+968 94652319** · 📍 Barka, Oman · 🗺️ [Find us on Google Maps](https://maps.app.goo.gl/znpXWMnqMjcuTRhA6?g_st=ic)
+- WhatsApp: 94652319
+- Call: 77182319
+- Instagram: https://www.instagram.com/abf_barka_car_accessories_/
 
-## 🌐 Live Website
+## Live website
 
-**https://abufathimaoman-barka.github.io/Abf-oman/app.html**
+https://abfcaraccessoriesbarka.github.io/Abf-oman/
 
-Business Web App: tint price calculator (Sedan/SUV, Full/Front/Back) + WhatsApp booking + Arabic/English.
+- `index.html` — main site: services, tint price calculator, WhatsApp booking, photo gallery, both branch maps
+- `billing.html` + `billing.js` + `billing-config.js` — Admin / Staff billing login (cloud database, no public sign-up)
+- `maps-config.js` — restricted Google Maps browser key goes here for live reviews/hours; site works without it
+- `images/` — site and gallery images
+- `robots.txt`, `sitemap.xml` — search engine files
 
-## 💰 Tint Prices (OMR)
+## Shop locations
 
-| Film | Sedan Full | SUV Full | Front | Back | Warranty |
-|---|---|---|---|---|---|
-| USA 98% IRR | 80 | 90 | 25 | 25 | 5 Year |
-| USA 70% IRR | 20 | 30 | 15 | 15 | 3 Year |
-| USA 50% IRR | 18 | 25 | 13 | 13 | 2 Year |
-| USA 30% IRR | 12 | 23 | 8 | 8 | 1 Year |
-| GER 10% IRR | 7 | 7 | 7 | 7 | 6 Months |
+- Main branch: https://www.google.com/maps/dir/?api=1&destination=23.667399,57.886085
+- Branch 2: https://maps.app.goo.gl/nFeZpJp8HqJTi3KS9
 
-## 📁 Files
+## Book
 
-- `app.html` — Business Web App (calculator + booking, EN/AR, single file)
-- `prices.json` — price list (edit here to change prices)
-- `index.html` — main site homepage
-- `style.css` — site styles
-- `images/` — site images
-
-## 📲 Book
-
-WhatsApp: https://wa.me/96894652319
+WhatsApp: https://wa.me/message/MT7ONI2PYE3QN1
