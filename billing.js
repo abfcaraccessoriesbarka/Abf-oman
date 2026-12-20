@@ -386,7 +386,8 @@
       "<br>Balance: " + money(Number(inv.total_omr) - Number(inv.paid_omr)) + "</p>" +
       (pays ? "<h3>Payments</h3><table><thead><tr><th>Date</th><th>Method</th><th>Amount</th></tr></thead><tbody>" + pays + "</tbody></table>" : "") +
       (inv.notes ? "<p>" + esc(inv.notes) + "</p>" : "") +
-      "<p>Thank you for your business.</p>";
+      "<p>Thank you for your business.</p>" +
+      '<div class="sealwrap"><img src="images/company-seal.svg" alt="Company seal"></div>';
     window.print();
   }
 
