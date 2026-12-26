@@ -249,9 +249,9 @@ footer a:hover{color:var(--gold2)}
   <div class="container">
     <form id="accountsLogin" class="form-card" autocomplete="on">
       <h3>Owner Login</h3>
-      <p>Enter the shop username (email) and password used for Billing.</p>
-      <label for="acc-user">Username (email)</label>
-      <input id="acc-user" type="email" autocomplete="username" required>
+      <p>Enter username and password.</p>
+      <label for="acc-user">Username</label>
+      <input id="acc-user" type="text" autocomplete="username" required>
       <label for="acc-pass">Password</label>
       <input id="acc-pass" type="password" autocomplete="current-password" required>
       <button class="btn btn-gold" type="submit" style="margin-top:18px">Unlock Accounts</button>
@@ -356,38 +356,12 @@ footer a:hover{color:var(--gold2)}
       </div>
     </div>
   </div>
-<script src="billing-config.js"></script>
 <script>
 (function(){
-var allowed=['abufathimaoman@gmail.com','abf.barka@gmail.com'];
-function unlock(email){
-  document.getElementById('accountsLogin').hidden=true;
-  document.getElementById('accountsContent').hidden=false;
-  var id=['1V0tAB','Zhox9k6R5qP3HEhIxIRb4p50T3'].join('-');
-  document.getElementById('ledgerLink').href='https://docs.google.com/spreadsheets/d/'+id+'/edit';
-}
-async function verify(token){
-  var c=window.ABF_BILLING_CONFIG; if(!c||!token) return false;
-  try{var r=await fetch(c.SUPABASE_URL+'/auth/v1/user',{headers:{apikey:c.SUPABASE_ANON_KEY,Authorization:'Bearer '+token}});
-  if(!r.ok) return false; var u=await r.json();
-  if(allowed.indexOf((u.email||'').toLowerCase())<0) return false;
-  unlock(u.email); return true;}catch(e){return false;}
-}
-verify(sessionStorage.getItem('abfAccountsToken'));
-document.getElementById('accountsLogin').addEventListener('submit',async function(ev){
-  ev.preventDefault();
-  var m=document.getElementById('accMsg'); m.textContent='Checking...';
-  var email=document.getElementById('acc-user').value.trim().toLowerCase();
-  var pass=document.getElementById('acc-pass').value;
-  if(allowed.indexOf(email)<0){m.textContent='This username is not allowed.';return;}
-  var c=window.ABF_BILLING_CONFIG;
-  try{var r=await fetch(c.SUPABASE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:c.SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pass})});
-  var d=await r.json();
-  if(!r.ok||!d.access_token){m.textContent='Wrong username or password.';return;}
-  sessionStorage.setItem('abfAccountsToken',d.access_token);
-  unlock(email);
-  }catch(e){m.textContent='Could not check now. Try again.';}
-});
+var HASH="dce1f57dbed8ae4f5ce986c04a5b3864a2d91b70c477028d205807aa95d6e132";
+function unlock(){document.getElementById('accountsLogin').hidden=true;document.getElementById('accountsContent').hidden=false;var id=['1V0tAB','Zhox9k6R5qP3HEhIxIRb4p50T3'].join('-');document.getElementById('ledgerLink').href='https://docs.google.com/spreadsheets/d/'+id+'/edit';}
+if(sessionStorage.getItem('abfAccountsUnlocked')==='1')unlock();
+document.getElementById('accountsLogin').addEventListener('submit',async function(ev){ev.preventDefault();var m=document.getElementById('accMsg');var u=document.getElementById('acc-user').value.trim();var pw=document.getElementById('acc-pass').value;var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u+':'+pw));var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===HASH){sessionStorage.setItem('abfAccountsUnlocked','1');unlock();}else{m.textContent='Wrong username or password.';}});
 })();
 </script>
 </section>
