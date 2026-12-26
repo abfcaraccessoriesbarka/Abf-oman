@@ -314,6 +314,29 @@ footer a:hover{color:var(--gold2)}
           <a class="btn btn-gold" href="https://docs.google.com/spreadsheets/d/1V0tAB-Zhox9k6R5qP3HEhIxIRb4p50T3/edit" target="_blank" rel="noopener">Open Accounts Ledger</a>
           <a class="btn btn-ghost" href="billing.html">Billing Login</a>
         </div>
+        <h3 style="margin-top:24px">Send Daily Sales Photo</h3>
+        <p>Take a clear photo of today's handwritten sales page, choose it here, then send it. It will be entered into the same Excel ledger.</p>
+        <input type="file" id="salesPhoto" accept="image/*" capture="environment" style="display:block;margin:12px 0;color:inherit">
+        <div class="hero-actions">
+          <button class="btn btn-gold" type="button" onclick="sendSalesPhoto()">Send Photo for Ledger Entry</button>
+          <a class="btn btn-ghost" href="mailto:abf.barka@gmail.com?subject=Daily%20sales%20photo%20for%20ledger%20entry&body=Please%20attach%20today%27s%20handwritten%20sales%20photo%20and%20write%20the%20date.">Send by Email</a>
+        </div>
+        <p id="salesPhotoMsg" aria-live="polite"></p>
+        <script>
+        async function sendSalesPhoto(){
+          var f=document.getElementById('salesPhoto').files[0];
+          var m=document.getElementById('salesPhotoMsg');
+          if(!f){m.textContent='Please choose the sales photo first.';return;}
+          var d=new Date().toISOString().slice(0,10);
+          if(navigator.canShare && navigator.canShare({files:[f]})){
+            try{await navigator.share({files:[f],title:'Daily sales photo '+d,text:'Daily handwritten sales photo for ledger entry - '+d});m.textContent='Photo sent for ledger entry.';return;}catch(e){if(e.name==='AbortError')return;}
+          }
+          m.textContent='Opening WhatsApp - please attach the chosen photo there.';
+          window.open('https://wa.me/96894652319?text='+encodeURIComponent('Daily handwritten sales photo for ledger entry - '+d+'. I will attach the photo now.'),'_blank');
+        }
+        </script>
+        <div class="hero-actions" style="display:none">
+        </div>
       </div>
       <div class="hero-card">
         <h3>Ledger includes</h3>
