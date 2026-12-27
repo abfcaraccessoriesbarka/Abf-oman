@@ -247,17 +247,7 @@ footer a:hover{color:var(--gold2)}
 <!-- VISIT -->
 <section class="block" id="visit">
   <div class="container">
-    <form id="accountsLogin" class="form-card" autocomplete="on">
-      <h3>Owner Login</h3>
-      <p>Enter username and password.</p>
-      <label for="acc-user">Username</label>
-      <input id="acc-user" type="text" autocomplete="username" required>
-      <label for="acc-pass">Password</label>
-      <input id="acc-pass" type="password" autocomplete="current-password" required>
-      <button class="btn btn-gold" type="submit" style="margin-top:18px">Unlock Accounts</button>
-      <p id="accMsg" aria-live="polite"></p>
-    </form>
-    <div class="visit-card" id="accountsContent" hidden>
+    <div class="visit-card">
       <div>
         <p class="eyebrow" style="text-align:left">Visit Us</p>
         <h3>Easy to find — opposite the bridge in Barka</h3>
@@ -315,14 +305,25 @@ footer a:hover{color:var(--gold2)}
   <div class="container">
     <p class="eyebrow">Accounts · الحسابات</p>
     <h2>Daily <span class="gold">Accounts</span></h2>
-    <p class="lead">Open the shop sales and expenses ledger. Sign in with the shop account to view and update entries.</p>
-    <div class="visit-card">
+    <p class="lead">Owner only. Enter username and password.</p>
+    <form id="accountsLogin" class="form-card" autocomplete="on">
+      <h3>Owner Login</h3>
+      <label for="acc-user">Username</label>
+      <input id="acc-user" type="text" autocomplete="username" required>
+      <label for="acc-pass">Password</label>
+      <input id="acc-pass" type="password" autocomplete="current-password" required>
+      <button class="btn btn-gold" type="submit" style="margin-top:18px">Unlock Accounts</button>
+      <p id="accMsg" aria-live="polite"></p>
+    </form>
+    <div class="visit-card" id="accountsContent" hidden>
       <div>
         <h3>Sales &amp; Expenses Ledger</h3>
         <p>Daily sales, cash, bank, mobile payments, credit and expenses — the same ledger on computer and phone.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" id="ledgerLink" href="#" target="_blank" rel="noopener">Open Accounts Ledger</a>
           <a class="btn btn-ghost" href="billing.html">Billing Login</a>
+          <a class="btn btn-gold" href="accounts.html">Open Accounts App</a>
+          <a class="btn btn-ghost" id="inventorySheetLink" href="#" target="_blank" rel="noopener">Open Drive Sheet</a>
         </div>
         <h3 style="margin-top:24px">Send Daily Sales Photo</h3>
         <p>Take a clear photo of today's handwritten sales page, choose it here, then send it. It will be entered into the same Excel ledger.</p>
@@ -359,7 +360,7 @@ footer a:hover{color:var(--gold2)}
 <script>
 (function(){
 var HASH="dce1f57dbed8ae4f5ce986c04a5b3864a2d91b70c477028d205807aa95d6e132";
-function unlock(){document.getElementById('accountsLogin').hidden=true;document.getElementById('accountsContent').hidden=false;var id=['1V0tAB','Zhox9k6R5qP3HEhIxIRb4p50T3'].join('-');document.getElementById('ledgerLink').href='https://docs.google.com/spreadsheets/d/'+id+'/edit';}
+function unlock(){document.getElementById('accountsLogin').hidden=true;document.getElementById('accountsContent').hidden=false;var id=['1V0tAB','Zhox9k6R5qP3HEhIxIRb4p50T3'].join('-');document.getElementById('ledgerLink').href='https://docs.google.com/spreadsheets/d/'+id+'/edit';var sid=['1lAdd','vuFWdudHkxWgbdwwjFcJWj_0ER47TsHxhyYyik'].join('-');document.getElementById('inventorySheetLink').href='https://docs.google.com/spreadsheets/d/'+sid+'/edit';}
 if(sessionStorage.getItem('abfAccountsUnlocked')==='1')unlock();
 document.getElementById('accountsLogin').addEventListener('submit',async function(ev){ev.preventDefault();var m=document.getElementById('accMsg');var u=document.getElementById('acc-user').value.trim();var pw=document.getElementById('acc-pass').value;var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u+':'+pw));var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===HASH){sessionStorage.setItem('abfAccountsUnlocked','1');unlock();}else{m.textContent='Wrong username or password.';}});
 })();

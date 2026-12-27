@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>ABU FATIMA — Accounts</title>
+<style>
+:root{--bg:#10100e;--panel:#1b1a16;--gold:#d7b66a;--gold2:#f0d38b;--text:#f5efe2;--muted:#b8b0a0;--line:#3a3527}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:18px}h1{margin:0;letter-spacing:.08em}h1 span{color:var(--gold)}
+.sub{color:var(--muted);letter-spacing:.25em;font-size:12px;margin:4px 0 16px}
+button,.btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;font-size:15px;text-decoration:none;display:inline-block}
+button.gold,.btn.gold{background:var(--gold);color:#171510;font-weight:700;border-color:var(--gold)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.box{cursor:pointer}.box b{font-size:20px;color:var(--gold2)}.box .tot{font-size:24px;margin-top:8px}
+input,select,textarea{width:100%;padding:11px;margin:6px 0 12px;background:#0c0c0a;color:var(--text);border:1px solid var(--line);border-radius:8px;font-size:16px}
+label{color:var(--muted);font-size:13px}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.mut{color:var(--muted)}[hidden]{display:none!important}
+@media print{.bar,button{display:none}body{background:#fff;color:#000}.card{border-color:#999;background:#fff}}
+</style></head><body><div class="wrap">
+<h1>ABU <span>FATIMA</span></h1><p class="sub">CAR ACCESSORIES • BARKA</p>
+
+<form id="login" class="card" autocomplete="on"><h3>Owner Login</h3>
+<label>Username<input id="u" autocomplete="username" required></label>
+<label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+<button class="gold" type="submit">Unlock Accounts</button><p id="lmsg" aria-live="polite"></p></form>
+
+<div id="app" hidden>
+<div class="bar">
+<button id="backup">⬇ Backup Now (JSON)</button>
+<label class="btn">⬆ Restore Backup<input id="restore" type="file" accept="application/json,.json" hidden></label>
+<button id="home">🏠 Home — All Boxes</button>
+<span id="cloud">☁️ checking…</span>
+</div>
+<div class="bar">
+<button id="planBtn">📈 6-Month Plan</button>
+<button id="newSale" class="gold">+ New Sale</button>
+<button id="printBtn">🖨 Print</button>
+<span id="cloud2">☁️ checking…</span>
+<button id="syncNow">Sync now</button>
+<button id="settingsBtn">Settings</button>
+</div>
+<p class="mut">Sheet: My App - Accounts (Abu-Fatima-INVENTORY) · <a id="sheetLink" href="#" target="_blank" rel="noopener" style="color:var(--gold2)">Open Drive Sheet</a></p>
+<p>👇 എല്ലാ അക്കൗണ്ടും താഴെ ബോക്സുകളിലുണ്ട് — ബോക്സിൽ ക്ലിക്ക് ചെയ്താൽ ആ പേജ് തുറക്കും. എല്ലാ ഡേറ്റയും Google Sheet-ലേക്ക് Push/Pull ചെയ്യാം (Settings).</p>
+<p id="msg" aria-live="polite"></p>
+
+<section id="viewHome">
+<div class="bar"><button id="addBox" class="gold">+ Add Box</button></div>
+<div id="boxes" class="grid"></div>
+<p id="empty" class="mut">ഇതുവരെ ബോക്സ് ഇല്ല. + Add Box അമർത്തി ആദ്യത്തെ അക്കൗണ്ട് ബോക്സ് ഉണ്ടാക്കൂ.</p>
+</section>
+
+<section id="viewBox" hidden><div class="card"><h2 id="boxTitle"></h2><div id="boxRows"></div></div></section>
+
+<section id="viewSale" hidden><form id="saleForm" class="card"><h2>+ New Sale</h2>
+<label>Date<input id="sDate" type="date" required></label>
+<label>Box<select id="sBox" required></select></label>
+<label>Item / details<input id="sItem" required></label>
+<label>Amount (OMR)<input id="sAmt" type="number" step="0.001" min="0" required></label>
+<label>Payment<select id="sPay"><option>Cash</option><option>Bank</option><option>Mobile</option><option>Credit</option></select></label>
+<label>Note<input id="sNote"></label>
+<button class="gold" type="submit">Save Sale</button></form></section>
+
+<section id="viewPlan" hidden><div class="card"><h2>📅 Last 6 months — Actual</h2><div id="actual"></div>
+<h2>🔮 Next months — Rolling Plan ∞</h2><div id="rolling"></div>
+<p class="mut">Settings-ലെ 6Month Plan കാണുക / എഡിറ്റ് ചെയ്യുക.</p></div></section>
+
+<section id="viewSettings" hidden><div class="card"><h2>Settings</h2>
+<label>Sync Web App URL (Google Sheet-ൽ നിന്ന് കിട്ടുന്നത്)<input id="syncUrl" placeholder="https://script.google.com/macros/s/…/exec"></label>
+<div class="bar"><button id="saveSettings" class="gold">Save Settings</button>
+<button id="pushBtn">Push to Sheet</button><button id="pullBtn">Pull from Sheet</button></div>
+<p class="mut">ഒറ്റത്തവണ സജ്ജീകരണം: Drive Sheet തുറക്കൂ → Extensions → Apps Script → <a href="accounts-sync.gs" style="color:var(--gold2)">accounts-sync.gs</a>-ലെ കോഡ് പകർത്തി ഒട്ടിക്കൂ → Deploy → Web app → Execute as: Me, Access: Anyone → കിട്ടുന്ന URL മുകളിൽ ഒട്ടിച്ച് Save ചെയ്യൂ. അതിനുശേഷം Push/Pull പ്രവർത്തിക്കും. URL ഇല്ലാത്തപ്പോൾ ഡേറ്റ ഈ ബ്രൗസറിലും Backup JSON-ലും മാത്രം സൂക്ഷിക്കും.</p>
+<h3>6Month Plan — അടുത്ത 6 മാസത്തെ ലക്ഷ്യം (OMR)</h3><div id="planEdit"></div>
+<button id="savePlan" class="gold">Save Plan</button>
+</div></section>
+</div></div>
+<script>
+var HASH="dce1f57dbed8ae4f5ce986c04a5b3864a2d91b70c477028d205807aa95d6e132";
+var KEY="abfAccountsAppV1";
+var data=JSON.parse(localStorage.getItem(KEY)||'{"boxes":[],"sales":[],"plan":{},"settings":{"syncUrl":""}}');
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function msg(t){document.getElementById('msg').textContent=t;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function omr(n){return Number(n||0).toFixed(3)+' OMR';}
+function unlock(){document.getElementById('login').hidden=true;document.getElementById('app').hidden=false;
+ var sid=['1lAdd','vuFWdudHkxWgbdwwjFcJWj_0ER47TsHxhyYyik'].join('-');
+ document.getElementById('sheetLink').href='https://docs.google.com/spreadsheets/d/'+sid+'/edit';
+ render();checkCloud();}
+if(sessionStorage.getItem('abfAccountsUnlocked')==='1')unlock();
+document.getElementById('login').addEventListener('submit',async function(ev){ev.preventDefault();
+ var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('u').value.trim()+':'+document.getElementById('pw').value));
+ var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ if(hex===HASH){sessionStorage.setItem('abfAccountsUnlocked','1');unlock();}
+ else document.getElementById('lmsg').textContent='Wrong username or password.';});
+function show(id){['viewHome','viewBox','viewSale','viewPlan','viewSettings'].forEach(function(v){document.getElementById(v).hidden=v!==id;});}
+function boxTotal(name){return data.sales.filter(function(s){return s.box===name;}).reduce(function(a,s){return a+Number(s.amount||0);},0);}
+function render(){
+ var b=document.getElementById('boxes');b.innerHTML='';
+ document.getElementById('empty').hidden=data.boxes.length>0;
+ data.boxes.forEach(function(name){var d=document.createElement('div');d.className='card box';
+  d.innerHTML='<b>'+esc(name)+'</b><div class="tot">'+omr(boxTotal(name))+'</div><p class="mut">'+data.sales.filter(function(s){return s.box===name;}).length+' sales</p>';
+  d.onclick=function(){openBox(name);};b.appendChild(d);});
+ var sel=document.getElementById('sBox');sel.innerHTML=data.boxes.map(function(n){return '<option>'+esc(n)+'</option>';}).join('');
+ document.getElementById('syncUrl').value=data.settings.syncUrl||'';
+ renderPlan();renderPlanEdit();}
+function openBox(name){show('viewBox');document.getElementById('boxTitle').textContent=name+' — '+omr(boxTotal(name));
+ var rows=data.sales.filter(function(s){return s.box===name;}).slice().reverse();
+ document.getElementById('boxRows').innerHTML=rows.length?'<table><tr><th>Date</th><th>Item</th><th>Payment</th><th>Amount</th></tr>'+rows.map(function(s){return '<tr><td>'+esc(s.date)+'</td><td>'+esc(s.item)+(s.note?' <span class="mut">'+esc(s.note)+'</span>':'')+'</td><td>'+esc(s.payment)+'</td><td>'+omr(s.amount)+'</td></tr>';}).join('')+'</table>':'<p class="mut">ഈ ബോക്സിൽ വിൽപ്പന ഇല്ല.</p>';}
+function months(offset,count){var out=[],d=new Date();d.setDate(1);d.setMonth(d.getMonth()+offset);
+ for(var i=0;i<count;i++){out.push(d.toISOString().slice(0,7));d.setMonth(d.getMonth()+1);}return out;}
+function monthTotal(m){return data.sales.filter(function(s){return (s.date||'').slice(0,7)===m;}).reduce(function(a,s){return a+Number(s.amount||0);},0);}
+function renderPlan(){
+ document.getElementById('actual').innerHTML='<table><tr><th>Month</th><th>Actual</th></tr>'+months(-5,6).map(function(m){return '<tr><td>'+m+'</td><td>'+omr(monthTotal(m))+'</td></tr>';}).join('')+'</table>';
+ document.getElementById('rolling').innerHTML='<table><tr><th>Month</th><th>Plan</th><th>Actual</th></tr>'+months(0,6).map(function(m){return '<tr><td>'+m+'</td><td>'+omr(data.plan[m]||0)+'</td><td>'+omr(monthTotal(m))+'</td></tr>';}).join('')+'</table>';}
+function renderPlanEdit(){document.getElementById('planEdit').innerHTML=months(0,6).map(function(m){
+ return '<label>'+m+'<input type="number" step="0.001" min="0" data-plan="'+m+'" value="'+esc(data.plan[m]||'')+'"></label>';}).join('');}
+document.getElementById('home').onclick=function(){show('viewHome');render();};
+document.getElementById('planBtn').onclick=function(){show('viewPlan');renderPlan();};
+document.getElementById('settingsBtn').onclick=function(){show('viewSettings');render();};
+document.getElementById('printBtn').onclick=function(){window.print();};
+document.getElementById('addBox').onclick=function(){var n=prompt('Box / account name');if(!n)return;n=n.trim();
+ if(data.boxes.indexOf(n)>=0){msg('ഈ ബോക്സ് ഇതിനകം ഉണ്ട്.');return;}data.boxes.push(n);save();render();msg('ബോക്സ് ചേർത്തു: '+n);};
+document.getElementById('newSale').onclick=function(){if(!data.boxes.length){msg('ആദ്യം ഒരു ബോക്സ് ഉണ്ടാക്കൂ.');show('viewHome');return;}
+ document.getElementById('sDate').value=new Date().toISOString().slice(0,10);show('viewSale');render();};
+document.getElementById('saleForm').addEventListener('submit',function(ev){ev.preventDefault();
+ data.sales.push({date:document.getElementById('sDate').value,box:document.getElementById('sBox').value,
+ item:document.getElementById('sItem').value.trim(),amount:Number(document.getElementById('sAmt').value),
+ payment:document.getElementById('sPay').value,note:document.getElementById('sNote').value.trim()});
+ save();ev.target.reset();show('viewHome');render();msg('വിൽപ്പന സൂക്ഷിച്ചു. Sheet-ലേക്ക് Push ചെയ്യാൻ Sync now അമർത്തൂ.');});
+document.getElementById('backup').onclick=function(){var a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ a.download='abf-accounts-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();};
+document.getElementById('restore').addEventListener('change',function(ev){var f=ev.target.files[0];if(!f)return;
+ f.text().then(function(t){var d=JSON.parse(t);if(!Array.isArray(d.boxes)||!Array.isArray(d.sales))throw 0;
+  data={boxes:d.boxes,sales:d.sales,plan:d.plan||{},settings:d.settings||{syncUrl:''}};save();render();show('viewHome');msg('Backup തിരികെ വെച്ചു.');})
+ .catch(function(){msg('ഈ ഫയൽ ശരിയല്ല.');});});
+document.getElementById('saveSettings').onclick=function(){data.settings.syncUrl=document.getElementById('syncUrl').value.trim();save();checkCloud();msg('Settings സൂക്ഷിച്ചു.');};
+document.getElementById('savePlan').onclick=function(){document.querySelectorAll('[data-plan]').forEach(function(i){data.plan[i.dataset.plan]=Number(i.value||0);});save();renderPlan();msg('Plan സൂക്ഷിച്ചു.');};
+function setCloud(t){document.getElementById('cloud').textContent=t;document.getElementById('cloud2').textContent=t;}
+async function checkCloud(){if(!data.settings.syncUrl){setCloud('☁️ Sync URL ഇല്ല — Settings കാണുക');return;}
+ try{var r=await fetch(data.settings.syncUrl+'?action=ping');var j=await r.json();
+  setCloud(j&&j.ok?'☁️ Sheet ബന്ധിപ്പിച്ചു':'☁️ Sheet മറുപടി ശരിയല്ല');}
+ catch(e){setCloud('☁️ Sheet ബന്ധം കിട്ടിയില്ല');}}
+async function push(){if(!data.settings.syncUrl){show('viewSettings');msg('ആദ്യം Settings-ൽ Sync URL ഒട്ടിക്കൂ.');return;}
+ setCloud('☁️ Push ചെയ്യുന്നു…');
+ try{var r=await fetch(data.settings.syncUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'push',data:data})});
+  var j=await r.json();if(!j.ok)throw 0;setCloud('☁️ Sheet-ലേക്ക് സൂക്ഷിച്ചു');msg('Google Sheet-ലേക്ക് Push കഴിഞ്ഞു.');}
+ catch(e){setCloud('☁️ Push നടന്നില്ല');msg('Push നടന്നില്ല. URL പരിശോധിക്കൂ.');}}
+async function pull(){if(!data.settings.syncUrl){show('viewSettings');msg('ആദ്യം Settings-ൽ Sync URL ഒട്ടിക്കൂ.');return;}
+ try{var r=await fetch(data.settings.syncUrl+'?action=pull');var j=await r.json();if(!j.ok||!j.data)throw 0;
+  var keep=data.settings.syncUrl;data=j.data;data.settings=data.settings||{};data.settings.syncUrl=keep;
+  save();render();show('viewHome');msg('Sheet-ൽ നിന്ന് Pull കഴിഞ്ഞു.');}
+ catch(e){msg('Pull നടന്നില്ല. URL പരിശോധിക്കൂ.');}}
+document.getElementById('syncNow').onclick=push;
+document.getElementById('pushBtn').onclick=push;
+document.getElementById('pullBtn').onclick=pull;
+</script></body></html>
