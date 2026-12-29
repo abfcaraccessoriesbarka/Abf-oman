@@ -214,6 +214,73 @@ nav.main a:hover{color:var(--gold2);background:rgba(215,182,106,.10);box-shadow:
   .brands-set[aria-hidden="true"]{display:none}
   .brand-logo{padding:6px 18px}
 }
+
+/* Tint price & booking (poster design) */
+#tint{scroll-margin-top:110px}
+.tint-wrap{background:radial-gradient(900px 420px at 85% -10%,rgba(215,182,106,.16),transparent 60%),linear-gradient(160deg,#141310,#0a0a09 55%,#12110d);border:1px solid rgba(215,182,106,.45);border-radius:14px;padding:34px 30px 30px;box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.6)}
+.tint-top{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:flex-start;border-bottom:1px solid rgba(215,182,106,.35);padding-bottom:18px}
+.tint-brand{font-family:'Noto Kufi Arabic',sans-serif;color:var(--gold2);font-weight:800;font-size:26px;line-height:1.25}
+.tint-brand small{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.tint-contact{font-size:14.5px;color:var(--muted);text-align:right}
+.tint-contact a{color:var(--gold2);font-weight:800;white-space:nowrap}
+.tint-title{font-family:'Noto Kufi Arabic',sans-serif;text-align:center;font-size:clamp(38px,6vw,64px);font-weight:800;line-height:1.25;margin:22px 0 2px;color:#fff}
+.tint-title .g{color:var(--gold2)}
+.tint-sub{font-family:'Noto Kufi Arabic',sans-serif;text-align:center;color:var(--ink);font-size:clamp(16px,2.4vw,21px);font-weight:600}
+.tint-sub-en{text-align:center;color:var(--muted);font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.tint-features{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid rgba(215,182,106,.4);border-radius:10px;margin:24px 0 8px;overflow:hidden}
+.tint-feature{padding:14px 8px;text-align:center;border-inline-end:1px solid rgba(215,182,106,.25)}
+.tint-feature:last-child{border-inline-end:none}
+.tint-feature svg{width:30px;height:30px;stroke:var(--gold2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 6px}
+.tint-feature b{display:block;font-family:'Noto Kufi Arabic',sans-serif;font-size:13.5px;color:#fff;line-height:1.5}
+.tint-feature span{display:block;font-size:11px;color:var(--muted);letter-spacing:.04em}
+.tint-ribbon{display:flex;align-items:center;gap:14px;margin:26px 0 18px}
+.tint-ribbon:before,.tint-ribbon:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.tint-ribbon span{font-family:'Noto Kufi Arabic',sans-serif;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1400;font-weight:800;font-size:20px;padding:6px 34px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.tint-step{font-family:'Noto Kufi Arabic',sans-serif;color:var(--gold2);font-weight:700;font-size:17px;margin:22px 0 12px}
+.tint-step small{font-family:'Inter',sans-serif;color:var(--muted);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-inline-start:8px}
+.tint-films{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:14px}
+.tint-film{position:relative;text-align:start;background:linear-gradient(165deg,#1c1b16,#100f0d);border:1px solid rgba(215,182,106,.35);border-radius:12px;padding:18px 16px 16px;color:var(--ink);cursor:pointer;font-family:inherit;transition:.18s;width:100%}
+.tint-film:hover{border-color:rgba(240,211,139,.8);transform:translateY(-2px)}
+.tint-film:focus-visible,.tint-toggle button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.tint-film[aria-pressed="true"]{border:2px solid var(--gold2);background:linear-gradient(165deg,#2b2517,#171410);box-shadow:0 0 0 3px rgba(215,182,106,.18),0 14px 30px rgba(0,0,0,.4)}
+.tint-film[aria-pressed="true"]:after{content:"✓";position:absolute;top:10px;inset-inline-end:12px;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1400;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.tint-film .fname{font-family:'Noto Kufi Arabic',sans-serif;font-size:21px;font-weight:800;color:var(--gold2);line-height:1.4}
+.tint-film .fins{font-family:'Noto Kufi Arabic',sans-serif;font-size:17px;font-weight:700;color:#fff}
+.tint-film .fen{display:block;font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin:2px 0 12px}
+.tint-film .fprices{border-top:1px dashed rgba(215,182,106,.3);padding-top:10px;font-size:13.5px;color:var(--muted);line-height:1.9}
+.tint-film .fprices b{color:#fff;font-size:16px}
+.tint-film .fcars{display:block;font-size:12px;color:var(--muted)}
+.tint-shield{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;padding:7px 6px 12px;margin-top:12px;background:linear-gradient(165deg,#241f13,#12100b);border:1px solid var(--gold);color:var(--gold2);clip-path:polygon(50% 0,100% 12%,100% 62%,50% 100%,0 62%,0 12%);text-align:center}
+.tint-shield b{font-size:21px;line-height:1;color:#fff}
+.tint-shield span{font-family:'Noto Kufi Arabic',sans-serif;font-size:10.5px;line-height:1.35}
+.tint-toggle{display:flex;gap:10px;flex-wrap:wrap}
+.tint-toggle button{flex:1 1 150px;min-height:58px;padding:10px 14px;border-radius:10px;border:1px solid rgba(215,182,106,.4);background:#161511;color:var(--ink);cursor:pointer;font-family:inherit;font-size:15px;transition:.18s}
+.tint-toggle button .ar2{font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;color:#fff;display:block;font-size:16.5px}
+.tint-toggle button small{color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.tint-toggle button:hover{border-color:rgba(240,211,139,.85)}
+.tint-toggle button[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:var(--gold2);color:#1a1400;box-shadow:0 10px 24px rgba(215,182,106,.22)}
+.tint-toggle button[aria-pressed="true"] .ar2{color:#1a1400}
+.tint-toggle button[aria-pressed="true"] small{color:#4a3a10}
+.tint-toggle button:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.tint-allcars{font-family:'Noto Kufi Arabic',sans-serif;color:var(--gold2);font-weight:700;margin-top:10px;display:none}
+.tint-total{margin-top:26px;border:1px solid rgba(215,182,106,.5);border-radius:12px;background:linear-gradient(150deg,#211c11,#100f0c);padding:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.tint-summary{font-family:'Noto Kufi Arabic',sans-serif;font-size:16.5px;color:#fff;line-height:1.8;max-width:560px}
+.tint-summary small{display:block;font-family:'Inter',sans-serif;color:var(--muted);font-size:13px}
+.tint-price{text-align:center}
+.tint-price small{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.tint-price b{font-size:clamp(34px,5vw,48px);color:var(--gold2);line-height:1.15;white-space:nowrap}
+.tint-price span{color:var(--muted);font-weight:700}
+.tint-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.tint-actions .btn{flex:1 1 230px;justify-content:center;min-height:58px;font-size:16.5px;border-radius:10px}
+.tint-note{margin-top:18px;border:1px solid rgba(215,182,106,.35);border-radius:10px;padding:13px 16px;text-align:center}
+.tint-note .ar3{font-family:'Noto Kufi Arabic',sans-serif;color:#fff;font-size:15.5px}
+.tint-note p{color:var(--muted);font-size:13px;margin-top:4px}
+.tint-slogan{font-family:'Noto Kufi Arabic',sans-serif;text-align:center;color:var(--gold2);font-weight:800;font-size:clamp(18px,3vw,24px);margin-top:20px}
+a.card{display:block}
+.card .card-cta{display:inline-block;margin-top:12px;color:var(--gold2);font-weight:800;font-size:14px}
+@media(max-width:760px){.tint-wrap{padding:24px 16px 22px}.tint-features{grid-template-columns:repeat(2,1fr)}.tint-feature{border-bottom:1px solid rgba(215,182,106,.2)}.tint-feature:last-child{grid-column:1/-1}.tint-contact{text-align:start}.tint-total{flex-direction:column;text-align:center}.tint-summary{text-align:center}}
+@media(prefers-reduced-motion:reduce){.tint-film,.tint-toggle button{transition:none}.tint-film:hover{transform:none}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -314,7 +381,7 @@ nav.main a:hover{color:var(--gold2);background:rgba(215,182,106,.10);box-shadow:
     <h2>Professional fitting, right here in Barka</h2>
     <p class="lead">From tinting and protection film to screens, sound and lighting — tell us your car model on WhatsApp and we'll confirm availability and fitting time.</p>
     <div class="grid grid-3">
-      <div class="card"><div class="icon">🪟</div><h3>Window Tinting</h3><p>Professional car window tinting for heat, glare and privacy — clean fitting by our Barka team.</p><p class="ar">تظليل زجاج السيارات</p></div>
+      <a class="card" href="#tint"><div class="icon">🪟</div><h3>Window Tinting</h3><p>Professional car window tinting for heat, glare and privacy — clean fitting by our Barka team.</p><p class="ar">تظليل زجاج السيارات</p><span class="card-cta">قائمة الأسعار والحجز · See prices &amp; book ↓</span></a>
       <div class="card"><div class="icon">🛡️</div><h3>Protection Film</h3><p>Paint protection film (جلاد الحماية) to keep your car's paint looking new.</p><p class="ar">جلاد الحماية</p></div>
       <div class="card"><div class="icon">📺</div><h3>Screens &amp; Displays</h3><p>Android screens and displays, fitted and set up for your car.</p><p class="ar">شاشات السيارات</p></div>
       <div class="card"><div class="icon">🔊</div><h3>Audio &amp; Speakers</h3><p>Car audio systems, speakers and accessories for better sound.</p><p class="ar">أنظمة صوتية</p></div>
@@ -323,6 +390,110 @@ nav.main a:hover{color:var(--gold2);background:rgba(215,182,106,.10);box-shadow:
       <div class="card"><div class="icon">✨</div><h3>Accessories &amp; Styling</h3><p>Wheel centre caps, trims and complete car accessories — “upgrade your wheels” with styles in black, chrome and gold.</p><p class="ar">زينة واكسسوارات سيارات</p></div>
       <div class="card"><div class="icon">🏷️</div><h3>Custom Stickers &amp; Printing</h3><p>Custom designs and Oman National Day car sticker printing &amp; installation with high-quality materials.</p><p class="ar">طباعة ملصقات مخصصة</p></div>
       <div class="card"><div class="icon">🔧</div><h3>Fitting &amp; Installation</h3><p>Everything bought in-store is fitted by our team — visit us opposite the bridge in Barka.</p><p class="ar">تركيب احترافي</p></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TINT PRICE & BOOKING -->
+<section class="block" id="tint">
+  <div class="container">
+    <div class="tint-wrap">
+      <div class="tint-top">
+        <div class="tint-brand">أبو فاطمة<small>إكسسوارات السيارات أبو فاطمة · ABU FATIMA CAR ACCESSORIES</small></div>
+        <div class="tint-contact">📍 بركاء - سلطنة عمان · Barka, Oman<br>📞 <a href="tel:+96894652319">+968 9465 2319</a></div>
+      </div>
+      <h2 class="tint-title" dir="rtl">تظليل <span class="g">عازل للحرارة</span></h2>
+      <p class="tint-sub" dir="rtl">حلول احترافية لحماية سيارتك</p>
+      <p class="tint-sub-en">Heat-Insulation Window Tinting · Prices &amp; Booking</p>
+      <div class="tint-features" dir="rtl">
+        <div class="tint-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.5 4.5l1.4 1.4M18.1 18.1l1.4 1.4M19.5 4.5l-1.4 1.4M5.9 18.1l-1.4 1.4"/></svg><b>عزل حراري فعال</b><span>Heat insulation</span></div>
+        <div class="tint-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><b>حماية من الأشعة فوق البنفسجية</b><span>UV protection</span></div>
+        <div class="tint-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg><b>رؤية واضحة أكثر أماناً</b><span>Clear vision &amp; safety</span></div>
+        <div class="tint-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>خصوصية أعلى</b><span>More privacy</span></div>
+        <div class="tint-feature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l2.5-6M12 21l4-12-2.5-6"/></svg><b>متانة تدوم طويلاً</b><span>Long durability</span></div>
+      </div>
+
+      <div class="tint-ribbon"><span>قائمة الأسعار</span></div>
+
+      <p class="tint-step" dir="rtl">١ · اختر نوع الفيلم <small>Choose your film</small></p>
+      <div class="tint-films" id="tintFilms">
+          <button type="button" class="tint-film" data-film="0" aria-pressed="true">
+            <span class="fname">أمريكي</span><br>
+            <span class="fins">عزل 98%</span>
+            <span class="fen">American film · 98% insulation</span>
+            <span class="fprices">الزجاج الأمامي Front: <b>25.000</b> ر.ع<br>الزجاج الخلفي Rear: <b>25.000</b> ر.ع
+            <span class="fcars">سيدان / دفع رباعي · Sedan / SUV</span></span>
+            <span class="tint-shield"><b>5</b><span>سنوات<br>ضمان</span></span>
+            <span class="fcars" style="margin-top:6px">Warranty 5 years</span>
+          </button>
+          <button type="button" class="tint-film" data-film="1" aria-pressed="false">
+            <span class="fname">أمريكي</span><br>
+            <span class="fins">عزل 70%</span>
+            <span class="fen">American film · 70% insulation</span>
+            <span class="fprices">الزجاج الأمامي Front: <b>15.000</b> ر.ع<br>الزجاج الخلفي Rear: <b>15.000</b> ر.ع
+            <span class="fcars">سيدان / دفع رباعي · Sedan / SUV</span></span>
+            <span class="tint-shield"><b>3</b><span>سنوات<br>ضمان</span></span>
+            <span class="fcars" style="margin-top:6px">Warranty 3 years</span>
+          </button>
+          <button type="button" class="tint-film" data-film="2" aria-pressed="false">
+            <span class="fname">أمريكي</span><br>
+            <span class="fins">عزل 50%</span>
+            <span class="fen">American film · 50% insulation</span>
+            <span class="fprices">الزجاج الأمامي Front: <b>13.000</b> ر.ع<br>الزجاج الخلفي Rear: <b>13.000</b> ر.ع
+            <span class="fcars">سيدان / دفع رباعي · Sedan / SUV</span></span>
+            <span class="tint-shield"><b>2</b><span>سنوات<br>ضمان</span></span>
+            <span class="fcars" style="margin-top:6px">Warranty 2 years</span>
+          </button>
+          <button type="button" class="tint-film" data-film="3" aria-pressed="false">
+            <span class="fname">أمريكي</span><br>
+            <span class="fins">عزل 30%</span>
+            <span class="fen">American film · 30% insulation</span>
+            <span class="fprices">الزجاج الأمامي Front: <b>8.000</b> ر.ع<br>الزجاج الخلفي Rear: <b>8.000</b> ر.ع
+            <span class="fcars">سيدان / دفع رباعي · Sedan / SUV</span></span>
+            <span class="tint-shield"><b>1</b><span>سنة واحدة<br>ضمان</span></span>
+            <span class="fcars" style="margin-top:6px">Warranty 1 year</span>
+          </button>
+          <button type="button" class="tint-film" data-film="4" aria-pressed="false">
+            <span class="fname">ألماني</span><br>
+            <span class="fins">عزل 10%</span>
+            <span class="fen">German film · 10% insulation</span>
+            <span class="fprices">الزجاج الأمامي Front: <b>7.000</b> ر.ع<br>الزجاج الخلفي Rear: <b>7.000</b> ر.ع
+            <span class="fcars">جميع أنواع السيارات · All car types</span></span>
+            <span class="tint-shield"><b>6</b><span>أشهر<br>ضمان</span></span>
+            <span class="fcars" style="margin-top:6px">Warranty 6 months</span>
+          </button>
+      </div>
+
+      <p class="tint-step" dir="rtl">٢ · نوع السيارة <small>Car type</small></p>
+      <div class="tint-toggle" id="tintCar">
+        <button type="button" data-car="sedan" aria-pressed="true"><span class="ar2">سيدان</span><small>Sedan</small></button>
+        <button type="button" data-car="suv" aria-pressed="false"><span class="ar2">دفع رباعي</span><small>SUV</small></button>
+      </div>
+      <p class="tint-allcars" id="tintAllCars" dir="rtl">هذا الفيلم لجميع أنواع السيارات · This film is for all car types</p>
+
+      <p class="tint-step" dir="rtl">٣ · الزجاج <small>Glass</small></p>
+      <div class="tint-toggle" id="tintGlass">
+        <button type="button" data-glass="front" aria-pressed="false"><span class="ar2">الزجاج الأمامي</span><small>Front glass</small></button>
+        <button type="button" data-glass="rear" aria-pressed="false"><span class="ar2">الزجاج الخلفي</span><small>Rear glass</small></button>
+        <button type="button" data-glass="both" aria-pressed="true"><span class="ar2">الأمامي + الخلفي</span><small>Front + Rear</small></button>
+      </div>
+
+      <div class="tint-total" aria-live="polite">
+        <div class="tint-summary"><span id="tintSummaryAr" dir="rtl">أمريكي عزل 98% · سيدان · الأمامي + الخلفي · ضمان 5 سنوات</span><small id="tintSummaryEn">American film 98% · Sedan · Front + Rear glass · 5 years warranty</small></div>
+        <div class="tint-price"><small>المجموع · Total</small><b id="tintTotal">50.000</b> <span>OMR ر.ع</span></div>
+      </div>
+
+      <div class="tint-actions">
+        <a class="btn btn-wa" id="tintWhatsApp" href="https://wa.me/96894652319?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%A8%D9%88%20%D9%81%D8%A7%D8%B7%D9%85%D8%A9%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D8%AA%D8%B8%D9%84%D9%8A%D9%84%20%D8%B9%D8%A7%D8%B2%D9%84%20%D9%84%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9.%0A%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D9%81%D9%8A%D9%84%D9%85%3A%20%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%20%D8%B9%D8%B2%D9%84%2098%25%0A%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%3A%20%D8%B3%D9%8A%D8%AF%D8%A7%D9%86%0A%D8%A7%D9%84%D8%B2%D8%AC%D8%A7%D8%AC%3A%20%D8%A7%D9%84%D8%A3%D9%85%D8%A7%D9%85%D9%8A%20%2B%20%D8%A7%D9%84%D8%AE%D9%84%D9%81%D9%8A%0A%D8%A7%D9%84%D8%B6%D9%85%D8%A7%D9%86%3A%205%20%D8%B3%D9%86%D9%88%D8%A7%D8%AA%0A%D8%A7%D9%84%D9%85%D8%AC%D9%85%D9%88%D8%B9%3A%2050.000%20%D8%B1.%D8%B9%0AHello%20Abu%20Fatima%2C%20I%20would%20like%20to%20book%20heat-insulation%20tinting%3A%20American%20film%2098%25%2C%20Sedan%2C%20Front%20%2B%20Rear%20glass%2C%205%20years%20warranty%2C%20Total%2050.000%20OMR." target="_blank" rel="noopener">💬 احجز عبر واتساب · Book on WhatsApp</a>
+        <a class="btn btn-gold" href="tel:+96877182319">📞 اتصل · Call 7718 2319</a>
+      </div>
+
+      <div class="tint-note">
+        <p class="ar3" dir="rtl">ملاحظة: الأسعار تشمل التركيب والمواد عالية الجودة · جودة مضمونة، راحة تدوم</p>
+        <p>Prices include installation and high-quality materials. Booking and payment are confirmed on WhatsApp or in the shop — no online payment on this website.</p>
+      </div>
+      <p class="tint-slogan" dir="rtl">قُد بأناقة .. احمِ سيارتك .. استمتع بالراحة</p>
     </div>
   </div>
 </section>
@@ -604,6 +775,59 @@ document.getElementById('accountsClose').addEventListener('click',closeAccounts)
 modal.addEventListener('click',function(e){if(e.target===modal)closeAccounts();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMenu();closeAccounts();}});
 if(location.hash==='#accounts')openAccounts();
+})();
+</script>
+
+<script>
+(function(){
+var FILMS=[
+ {ar:'أمريكي',en:'American',ins:98,warAr:'5 سنوات',warEn:'5 years',front:25,rear:25,allCars:false},
+ {ar:'أمريكي',en:'American',ins:70,warAr:'3 سنوات',warEn:'3 years',front:15,rear:15,allCars:false},
+ {ar:'أمريكي',en:'American',ins:50,warAr:'2 سنوات',warEn:'2 years',front:13,rear:13,allCars:false},
+ {ar:'أمريكي',en:'American',ins:30,warAr:'1 سنة واحدة',warEn:'1 year',front:8,rear:8,allCars:false},
+ {ar:'ألماني',en:'German',ins:10,warAr:'6 أشهر',warEn:'6 months',front:7,rear:7,allCars:true}
+];
+var CARS={sedan:{ar:'سيدان',en:'Sedan'},suv:{ar:'دفع رباعي',en:'SUV'}};
+var GLASS={front:{ar:'الزجاج الأمامي',en:'Front glass'},rear:{ar:'الزجاج الخلفي',en:'Rear glass'},both:{ar:'الأمامي + الخلفي',en:'Front + Rear glass'}};
+var sel={film:0,car:'sedan',glass:'both'};
+function press(containerId,attr,value){
+  var btns=document.querySelectorAll('#'+containerId+' button');
+  for(var i=0;i<btns.length;i++){btns[i].setAttribute('aria-pressed',btns[i].getAttribute(attr)===String(value)?'true':'false');}
+}
+function update(){
+  var f=FILMS[sel.film];
+  var total=sel.glass==='front'?f.front:sel.glass==='rear'?f.rear:f.front+f.rear;
+  var totalTxt=total.toFixed(3);
+  var carAr=f.allCars?'جميع أنواع السيارات':CARS[sel.car].ar;
+  var carEn=f.allCars?'All car types':CARS[sel.car].en;
+  document.getElementById('tintTotal').textContent=totalTxt;
+  document.getElementById('tintSummaryAr').textContent=f.ar+' عزل '+f.ins+'% · '+carAr+' · '+GLASS[sel.glass].ar+' · ضمان '+f.warAr;
+  document.getElementById('tintSummaryEn').textContent=f.en+' film '+f.ins+'% · '+carEn+' · '+GLASS[sel.glass].en+' · '+f.warEn+' warranty';
+  var msg='السلام عليكم أبو فاطمة، أرغب بحجز تظليل عازل للحرارة.\n'
+    +'نوع الفيلم: '+f.ar+' عزل '+f.ins+'%\n'
+    +'نوع السيارة: '+carAr+'\n'
+    +'الزجاج: '+GLASS[sel.glass].ar+'\n'
+    +'الضمان: '+f.warAr+'\n'
+    +'المجموع: '+totalTxt+' ر.ع\n'
+    +'Hello Abu Fatima, I would like to book heat-insulation tinting: '+f.en+' film '+f.ins+'%, '+carEn+', '+GLASS[sel.glass].en+', '+f.warEn+' warranty, Total '+totalTxt+' OMR.';
+  document.getElementById('tintWhatsApp').href='https://wa.me/96894652319?text='+encodeURIComponent(msg);
+  var carBtns=document.querySelectorAll('#tintCar button');
+  for(var i=0;i<carBtns.length;i++){carBtns[i].disabled=f.allCars;}
+  document.getElementById('tintAllCars').style.display=f.allCars?'block':'none';
+}
+document.getElementById('tintFilms').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-film]');if(!b)return;
+  sel.film=parseInt(b.getAttribute('data-film'),10);press('tintFilms','data-film',sel.film);update();
+});
+document.getElementById('tintCar').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-car]');if(!b||b.disabled)return;
+  sel.car=b.getAttribute('data-car');press('tintCar','data-car',sel.car);update();
+});
+document.getElementById('tintGlass').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-glass]');if(!b)return;
+  sel.glass=b.getAttribute('data-glass');press('tintGlass','data-glass',sel.glass);update();
+});
+update();
 })();
 </script>
 </body>
