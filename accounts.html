@@ -88,7 +88,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{background:var(--b
 @media(max-width:700px){.inv-choose{grid-template-columns:1fr}.inv-meta{grid-template-columns:1fr}.inv-lower,.inv-warr{grid-template-columns:1fr}.inv-head{flex-wrap:wrap}.inv-title h2{font-size:28px}}
 @media print{body.printing-invoice .side,body.printing-invoice .top,body.printing-invoice .no-print{display:none!important}body.printing-invoice .main{padding:0;max-width:none}body.printing-invoice .inv-sheet{box-shadow:none;border:0;max-width:none}.inv-del{display:none!important}@page{size:A4;margin:8mm}}
 </style><style>#abfGate{position:fixed;inset:0;background:#10100e;z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px}#abfGate .box{background:#1b1a16;color:#f5efe2;border:1px solid #3a3527;border-radius:18px;padding:24px;max-width:380px;width:100%}#abfGate h1{margin:0;letter-spacing:.08em}#abfGate h1 span{color:#d7b66a}#abfGate .sub{color:#b8b0a0;letter-spacing:.25em;font-size:12px;margin:4px 0 16px}#abfGate label{color:#b8b0a0;font-size:13px}#abfGate input{width:100%;padding:11px;margin:6px 0 12px;background:#0c0c0a;color:#f5efe2;border:1px solid #3a3527;border-radius:8px;font-size:16px;box-sizing:border-box}#abfGate button{width:100%;background:#d7b66a;color:#171510;font-weight:700;border:0;border-radius:8px;padding:12px;font-size:15px;cursor:pointer}#abfGateMsg{color:#f0a3a3;min-height:18px}body.abf-locked .shell{visibility:hidden}</style></head><body>
-<div id="abfGate"><form class="box" id="abfGateForm" autocomplete="on"><h1>ABU <span>FATIMA</span></h1><p class="sub">CAR ACCESSORIES • BARKA</p><h3>Owner Login</h3><label>Username<input id="abfGateUser" autocomplete="username" required></label><label>Password<input id="abfGatePass" type="password" autocomplete="current-password" required></label><button type="submit">Unlock Accounts</button><p id="abfGateMsg" aria-live="polite"></p></form></div>
+<div id="abfGate"><form class="box" id="abfGateForm" autocomplete="on"><h1>ABU <span>FATIMA</span></h1><p class="sub">CAR ACCESSORIES • BARKA</p><h3>Owner Login</h3><label>Username<input id="abfGateUser" autocomplete="username" required></label><label>Password<input id="abfGatePass" type="password" autocomplete="current-password" required></label><button type="submit">Unlock Accounts</button><p id="abfGateMsg" aria-live="polite"></p><button type="button" class="abf-install-btn" style="margin-top:6px;background:transparent;color:#d7b66a;border:1px solid #d7b66a">📲 Install App</button><p style="color:#b8b0a0;font-size:12px;text-align:center;margin:8px 0 0">Put Abu Fatima Accounts on this phone / computer</p></form></div>
 <script>(function(){
 var HASH="dce1f57dbed8ae4f5ce986c04a5b3864a2d91b70c477028d205807aa95d6e132";
 var unlocked=false;
@@ -262,6 +262,7 @@ document.getElementById('abfGateForm').addEventListener('submit',async function(
 <div id="reportOut" style="margin-top:14px"></div></div></section>
 
 <section id="v-settings" class="view">
+<div class="card"><h3 style="margin-top:0">📲 Install App on This Device</h3><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="accounts-icon.svg" alt="Abu Fatima Accounts" width="72" height="72" style="border-radius:50%;background:#141414"><div style="flex:1;min-width:220px"><div class="help">Install <b>Abu Fatima Accounts</b> on this computer or phone. The round logo will open Accounts directly — then enter only your username + password.</div><div style="margin-top:10px"><button type="button" class="btn primary abf-install-btn">📲 Install App</button></div></div></div></div>
 <div class="card"><h3 style="margin-top:0">☁️ Google Sheet Link — all accounts are stored there</h3>
 <div class="help">Sheet ID: <b></b> • Tabs: <b>Stock, Invoices, InvoiceBackup</b>. <br>One time only: Sheet → Extensions → Apps Script → <a href="accounts-sync.gs" target="_blank">accounts-sync.gs</a> (safe version; set SYNC_SECRET + SHEET_ID in Script Properties), paste it → Deploy → Web app (Me / Anyone) → paste the /exec URL below → Push stock + Push now.</div>
 <div class="grid g3" style="margin-top:10px"><div><label class="f">Web App URL (/exec)</label><input id="sCloud" placeholder="https://script.google.com/macros/s/.../exec"></div><div><label class="f">Sheet ID</label><input id="sSheetId"></div><div><label class="f">Secret phrase (browser only)</label><input id="sSecret" type="password" autocomplete="off"></div><div><label class="f">Auto cloud</label><select id="sAuto"><option value="on">ON</option><option value="off">OFF</option></select></div></div>
@@ -1014,4 +1015,62 @@ function renderReports(){renderReportsOld();if(!$('reportOut'))return;const from
   <p id="pinMsg" style="color:#d9534f;font-size:13px;min-height:18px;margin:6px 0 0"></p>
  </div>
 </div>
+
+<style>
+#abfInstallPop{position:fixed;inset:0;background:rgba(10,10,8,.72);z-index:10001;display:none;align-items:center;justify-content:center;padding:18px}
+#abfInstallPop.on{display:flex}
+#abfInstallPop .box{background:#1b1a16;color:#f5efe2;border:1px solid #3a3527;border-radius:18px;padding:22px;max-width:400px;width:100%;box-sizing:border-box;max-height:90vh;overflow:auto}
+#abfInstallPop h3{margin:10px 0 8px;color:#f0d38b}
+#abfInstallPop ol{margin:8px 0;padding-left:22px;line-height:1.65}
+#abfInstallPop p{line-height:1.55;color:#e8e0cd}
+#abfInstallPop .close{width:100%;background:#d7b66a;color:#171510;font-weight:700;border:0;border-radius:8px;padding:12px;font-size:15px;cursor:pointer;margin-top:14px}
+</style>
+<div id="abfInstallPop" role="dialog" aria-modal="true" aria-labelledby="abfInstallTitle"><div class="box">
+<div style="text-align:center"><img src="accounts-icon.svg" alt="Abu Fatima Accounts" width="96" height="96" style="border-radius:50%;background:#141414"></div>
+<h3 id="abfInstallTitle" style="text-align:center">📲 Install Abu Fatima Accounts</h3>
+<div id="abfInstallBody"></div>
+<button type="button" class="close" id="abfInstallClose">Close</button>
+</div></div>
+<script>
+(function(){
+var deferredPrompt=null;
+function isStandalone(){try{return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;}catch(e){return false;}}
+function isIOS(){var ua=navigator.userAgent||'';return /iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function buttons(){return document.querySelectorAll('.abf-install-btn');}
+function refreshLabels(){var label=isStandalone()?'✅ App Installed':'📲 Install App';buttons().forEach(function(b){b.textContent=label;});}
+function showPop(html){var body=document.getElementById('abfInstallBody');if(body)body.innerHTML=html;var pop=document.getElementById('abfInstallPop');if(pop)pop.classList.add('on');}
+function hidePop(){var pop=document.getElementById('abfInstallPop');if(pop)pop.classList.remove('on');}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;refreshLabels();});
+window.addEventListener('appinstalled',function(){deferredPrompt=null;refreshLabels();showPop('<p>✅ <b>Installed.</b> The round Abu Fatima Accounts logo is now on this device. Tap it any time to open Accounts, then enter only your username + password.</p>');});
+async function onInstallClick(){
+  if(isStandalone()){showPop('<p>✅ <b>App already installed on this device.</b></p><p>You are using the installed Abu Fatima Accounts app now. The round logo on your home screen / desktop opens it directly.</p>');return;}
+  if(deferredPrompt){
+    var p=deferredPrompt;deferredPrompt=null;
+    try{p.prompt();var choice=await p.userChoice;
+      if(choice&&choice.outcome==='accepted'){refreshLabels();}
+      else{showPop('<p>Install was cancelled. Tap <b>📲 Install App</b> again whenever you are ready.</p>');}
+    }catch(e){showPop(desktopSteps());}
+    return;
+  }
+  if(isIOS()){
+    showPop('<p>On iPhone / iPad, add it from Safari:</p><ol><li>Tap the <b>Share</b> button (square with arrow up) at the bottom of Safari.</li><li>Tap <b>Add to Home Screen</b>.</li><li>Keep the name <b>ABF Accounts</b>.</li><li>Tap <b>Add</b>.</li></ol><p>The round logo will sit on your home screen and open Accounts directly.</p>');
+    return;
+  }
+  showPop(desktopSteps());
+}
+function desktopSteps(){
+  return '<p>On this computer, install it from the browser:</p><ol><li>Look at the right end of the address bar and click the <b>install icon</b> (computer with a down arrow), <b>or</b></li><li>Open the browser menu (<b>⋮</b> in Chrome / <b>⋯</b> in Edge) and choose <b>Install Abu Fatima Accounts</b> (Edge: <b>Apps → Install this site as an app</b>).</li><li>Click <b>Install</b>.</li></ol><p>The round logo will appear on your desktop / taskbar and open Accounts directly. If you do not see the install option, close and reopen this page once, then tap <b>📲 Install App</b> again.</p>';
+}
+function wire(){
+  buttons().forEach(function(b){b.addEventListener('click',onInstallClick);});
+  var c=document.getElementById('abfInstallClose');if(c)c.addEventListener('click',hidePop);
+  var pop=document.getElementById('abfInstallPop');if(pop)pop.addEventListener('click',function(e){if(e.target===pop)hidePop();});
+  refreshLabels();
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',wire);}else{wire();}
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('accounts-sw.js').catch(function(){});});
+}
+})();
+</script>
 </body></html>
