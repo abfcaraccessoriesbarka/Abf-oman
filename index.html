@@ -343,54 +343,83 @@ footer a:hover{color:var(--gold2)}
       <button class="btn btn-gold" type="submit" style="margin-top:18px">Unlock Accounts</button>
       <p id="accMsg" aria-live="polite"></p>
     </form>
-    <div class="visit-card" id="accountsContent" hidden>
-      <div>
-        <h3>Sales &amp; Expenses Ledger</h3>
-        <p>Daily sales, cash, bank, mobile payments, credit and expenses — the same ledger on computer and phone.</p>
-        <div class="hero-actions">
-          <a class="btn btn-gold" id="ledgerLink" href="#" target="_blank" rel="noopener">Open Accounts Ledger</a>
-          <a class="btn btn-ghost" href="billing.html">Billing Login</a>
-          <a class="btn btn-gold" href="accounts.html">Open Accounts App</a>
-          <a class="btn btn-ghost" id="inventorySheetLink" href="#" target="_blank" rel="noopener">Open Drive Sheet</a>
-        </div>
-        <h3 style="margin-top:24px">Send Daily Sales Photo</h3>
-        <p>Take a clear photo of today's handwritten sales page, choose it here, then send it. It will be entered into the same Excel ledger.</p>
-        <input type="file" id="salesPhoto" accept="image/*" capture="environment" style="display:block;margin:12px 0;color:inherit">
-        <div class="hero-actions">
-          <button class="btn btn-gold" type="button" onclick="sendSalesPhoto()">Send Photo for Ledger Entry</button>
-          <a class="btn btn-ghost" href="mailto:abf.barka@gmail.com?subject=Daily%20sales%20photo%20for%20ledger%20entry&body=Please%20attach%20today%27s%20handwritten%20sales%20photo%20and%20write%20the%20date.">Send by Email</a>
-        </div>
-        <p id="salesPhotoMsg" aria-live="polite"></p>
-        <script>
-        async function sendSalesPhoto(){
-          var f=document.getElementById('salesPhoto').files[0];
-          var m=document.getElementById('salesPhotoMsg');
-          if(!f){m.textContent='Please choose the sales photo first.';return;}
-          var d=new Date().toISOString().slice(0,10);
-          if(navigator.canShare && navigator.canShare({files:[f]})){
-            try{await navigator.share({files:[f],title:'Daily sales photo '+d,text:'Daily handwritten sales photo for ledger entry - '+d});m.textContent='Photo sent for ledger entry.';return;}catch(e){if(e.name==='AbortError')return;}
-          }
-          m.textContent='Opening WhatsApp - please attach the chosen photo there.';
-          window.open('https://wa.me/96894652319?text='+encodeURIComponent('Daily handwritten sales photo for ledger entry - '+d+'. I will attach the photo now.'),'_blank');
-        }
-        </script>
-        <div class="hero-actions" style="display:none">
-        </div>
-      </div>
-      <div class="hero-card">
-        <h3>Ledger includes</h3>
-        <div class="hours-row"><span>Daily sales</span><b>Cash · Bank · Mobile · Credit</b></div>
-        <div class="hours-row"><span>Expenses</span><b>Separate sheet</b></div>
-        <div class="hours-row"><span>Access</span><b>Shop account sign-in</b></div>
-      </div>
-    </div>
+    <div id="accountsContentMount"></div>
   </div>
 <script>
 (function(){
 var HASH="dce1f57dbed8ae4f5ce986c04a5b3864a2d91b70c477028d205807aa95d6e132";
-function unlock(){document.getElementById('accountsLogin').hidden=true;document.getElementById('accountsContent').hidden=false;var id=['1V0tAB','Zhox9k6R5qP3HEhIxIRb4p50T3'].join('-');document.getElementById('ledgerLink').href='https://docs.google.com/spreadsheets/d/'+id+'/edit';var sid=['1lAdd','vuFWdudHkxWgbdwwjFcJWj_0ER47TsHxhyYyik'].join('-');document.getElementById('inventorySheetLink').href='https://docs.google.com/spreadsheets/d/'+sid+'/edit';}
-if(sessionStorage.getItem('abfAccountsUnlocked')==='1')unlock();
-document.getElementById('accountsLogin').addEventListener('submit',async function(ev){ev.preventDefault();var m=document.getElementById('accMsg');var u=document.getElementById('acc-user').value.trim();var pw=document.getElementById('acc-pass').value;var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u+':'+pw));var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===HASH){sessionStorage.setItem('abfAccountsUnlocked','1');unlock();}else{m.textContent='Wrong username or password.';}});
+// Clear any stale unlock from earlier versions: login is required every time.
+try{sessionStorage.removeItem('abfAccountsUnlocked');sessionStorage.removeItem('abfAccountsHandoff');}catch(e){}
+var mount=document.getElementById('accountsContentMount');
+var login=document.getElementById('accountsLogin');
+async function sendSalesPhoto(){
+  var f=document.getElementById('salesPhoto').files[0];
+  var m=document.getElementById('salesPhotoMsg');
+  if(!f){m.textContent='Please choose the sales photo first.';return;}
+  var d=new Date().toISOString().slice(0,10);
+  if(navigator.canShare && navigator.canShare({files:[f]})){
+    try{await navigator.share({files:[f],title:'Daily sales photo '+d,text:'Daily handwritten sales photo for ledger entry - '+d});m.textContent='Photo sent for ledger entry.';return;}catch(e){if(e.name==='AbortError')return;}
+  }
+  m.textContent='Opening WhatsApp - please attach the chosen photo there.';
+  window.open('https://wa.me/96894652319?text='+encodeURIComponent('Daily handwritten sales photo for ledger entry - '+d+'. I will attach the photo now.'),'_blank');
+}
+function buildContent(){
+  var id=['1V0tAB','Zhox9k6R5qP3HEhIxIRb4p50T3'].join('-');
+  var sid=['1lAdd','vuFWdudHkxWgbdwwjFcJWj_0ER47TsHxhyYyik'].join('-');
+  mount.innerHTML=
+  '<div class="visit-card" id="accountsContent">'
+  +'<div>'
+  +'<h3>Sales &amp; Expenses Ledger</h3>'
+  +'<p>Daily sales, cash, bank, mobile payments, credit and expenses — the same ledger on computer and phone.</p>'
+  +'<div class="hero-actions">'
+  +'<a class="btn btn-gold" href="https://docs.google.com/spreadsheets/d/'+id+'/edit" target="_blank" rel="noopener">Open Accounts Ledger</a>'
+  +'<a class="btn btn-ghost" href="billing.html">Billing Login</a>'
+  +'<a class="btn btn-gold" href="accounts.html">Open Accounts App</a>'
+  +'<a class="btn btn-ghost" href="https://docs.google.com/spreadsheets/d/'+sid+'/edit" target="_blank" rel="noopener">Open Drive Sheet</a>'
+  +'</div>'
+  +'<h3 style="margin-top:24px">Send Daily Sales Photo</h3>'
+  +'<p>Take a clear photo of today\'s handwritten sales page, choose it here, then send it. It will be entered into the same Excel ledger.</p>'
+  +'<input type="file" id="salesPhoto" accept="image/*" capture="environment" style="display:block;margin:12px 0;color:inherit">'
+  +'<div class="hero-actions">'
+  +'<button class="btn btn-gold" type="button" id="sendSalesPhotoBtn">Send Photo for Ledger Entry</button>'
+  +'<a class="btn btn-ghost" href="mailto:abf.barka@gmail.com?subject=Daily%20sales%20photo%20for%20ledger%20entry&amp;body=Please%20attach%20today%27s%20handwritten%20sales%20photo%20and%20write%20the%20date.">Send by Email</a>'
+  +'</div>'
+  +'<p id="salesPhotoMsg" aria-live="polite"></p>'
+  +'</div>'
+  +'<div class="hero-card">'
+  +'<h3>Ledger includes</h3>'
+  +'<div class="hours-row"><span>Daily sales</span><b>Cash · Bank · Mobile · Credit</b></div>'
+  +'<div class="hours-row"><span>Expenses</span><b>Separate sheet</b></div>'
+  +'<div class="hours-row"><span>Access</span><b>Shop account sign-in</b></div>'
+  +'</div>'
+  +'</div>';
+  document.getElementById('sendSalesPhotoBtn').addEventListener('click',sendSalesPhoto);
+}
+function lock(){
+  mount.innerHTML='';
+  login.hidden=false;
+  var pw=document.getElementById('acc-pass'); if(pw)pw.value='';
+  var m=document.getElementById('accMsg'); if(m)m.textContent='';
+  try{sessionStorage.removeItem('abfAccountsUnlocked');sessionStorage.removeItem('abfAccountsHandoff');}catch(e){}
+}
+window.__abfLockAccounts=lock;
+window.addEventListener('pageshow',function(e){
+  if(e.persisted){lock();var modal=document.getElementById('accounts');if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}document.body.style.overflow='';}
+});
+login.addEventListener('submit',async function(ev){
+  ev.preventDefault();
+  var m=document.getElementById('accMsg');
+  var u=document.getElementById('acc-user').value.trim();
+  var pw=document.getElementById('acc-pass').value;
+  var buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u+':'+pw));
+  var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hex===HASH){
+    // One-time, short-lived handoff so the Accounts App opens without a second login.
+    try{sessionStorage.setItem('abfAccountsHandoff',String(Date.now()));}catch(e){}
+    login.hidden=true;
+    buildContent();
+  }else{m.textContent='Wrong username or password.';}
+});
 })();
 </script>
  </div>
@@ -495,8 +524,8 @@ var btn=document.getElementById('topMenuBtn'),menu=document.getElementById('topM
 function closeMenu(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');}
 btn.addEventListener('click',function(e){e.stopPropagation();var open=menu.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');});
 document.addEventListener('click',function(e){if(!menu.contains(e.target))closeMenu();});
-function openAccounts(){closeMenu();modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';var u=document.getElementById('acc-user');if(u&&!document.getElementById('accountsLogin').hidden)u.focus();}
-function closeAccounts(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function openAccounts(){closeMenu();if(window.__abfLockAccounts)window.__abfLockAccounts();modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';var u=document.getElementById('acc-user');if(u&&!document.getElementById('accountsLogin').hidden)u.focus();}
+function closeAccounts(){if(window.__abfLockAccounts)window.__abfLockAccounts();modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
 document.getElementById('accountsOpen').addEventListener('click',openAccounts);
 document.getElementById('accountsClose').addEventListener('click',closeAccounts);
 modal.addEventListener('click',function(e){if(e.target===modal)closeAccounts();});
