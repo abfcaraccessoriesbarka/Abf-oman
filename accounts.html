@@ -36,11 +36,11 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{background:var(--b
 
 <section id="v-home" class="view on">
 <div class="grid g4" id="kpis"></div>
-<div class="help" style="margin:8px 0 14px">👇 എല്ലാ അക്കൗണ്ടും താഴെ ബോക്സുകളിലുണ്ട് — ബോക്സിൽ ക്ലിക്ക് ചെയ്താൽ ആ പേജ് തുറക്കും. എല്ലാ ഡേറ്റയും Google Sheet-ലേക്ക് Push/Pull ചെയ്യാം (Settings).</div>
+<div class="help" style="margin:8px 0 14px">👇 All accounts are in the boxes below — click a box to open that page. All data can be pushed to / pulled from the Google Sheet (Settings).</div>
 <div class="grid g3" id="boxGrid"></div>
 <div class="grid g2" style="margin-top:12px">
 <div class="card"><h3 style="margin-top:0">📅 Last 6 months — Actual</h3><div id="sixActual"></div></div>
-<div class="card"><h3 style="margin-top:0">🔮 Next months — Rolling Plan ∞</h3><div id="sixFore"></div><div class="help">Settings-ലെ 6Month Plan കാണുക / എഡിറ്റ് ചെയ്യുക.</div></div>
+<div class="card"><h3 style="margin-top:0">🔮 Next months — Rolling Plan ∞</h3><div id="sixFore"></div><div class="help">View / edit the 6-Month Plan in Settings.</div></div>
 </div>
 </section>
 
@@ -70,7 +70,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{background:var(--b
 <div class="grid g2" style="margin-top:8px"><div><label class="f">Amount R.O.</label><input type="number" id="mAmt" step="0.001"></div><div><label class="f">Method / Note</label><input id="mNote"></div></div>
 <button class="btn green" style="margin-top:10px" onclick="saveMoney()">💾 Save</button></div><div class="card"><h3 style="margin-top:0">Collections</h3><div id="moneyRows"></div></div></section>
 
-<section id="v-stock" class="view"><div class="card"><h3 style="margin-top:0">📦 Stock — 689 items (Sheet-ൽ നിന്ന്)</h3>
+<section id="v-stock" class="view"><div class="card"><h3 style="margin-top:0">📦 Stock — 689 items (from Sheet)</h3>
 <div class="help" id="stockSummary"></div>
 <div class="grid g3" style="margin-top:10px"><div><label class="f">Search</label><input id="qStock" oninput="renderStock()" placeholder="🔍 Name/BRAND…"></div><div><label class="f">Category</label><select id="qCat" onchange="renderStock()"></select></div><div><label class="f">Sort</label><select id="qSort" onchange="renderStock()"><option value="sl">Sl</option><option value="name">Name</option><option value="net">NET high</option><option value="value">Value high</option></select></div></div>
 <div class="grid g2" style="margin-top:10px"><div><label class="f">Product Name *</label><input id="stName"></div><div><label class="f">Brand</label><input id="stBrand"></div></div>
@@ -81,7 +81,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{background:var(--b
 <section id="v-party" class="view"><div class="grid g2"><div class="card"><h3 style="margin-top:0">👥 Customers owe you</h3><div id="custRows"></div></div><div class="card"><h3 style="margin-top:0">🚚 Suppliers you owe</h3><div id="supRows"></div></div></div></section>
 
 <section id="v-ledger" class="view"><div class="card"><h3 style="margin-top:0">📒 Ledger Summary (Sheet format)</h3><div id="ledgerSummary"></div><h4>Invoice-wise Detail</h4><div id="ledgerDetail"></div></div>
-<div class="card"><h3 style="margin-top:0">📒 Daily Ledger — കൈകൊണ്ട് എഴുതുന്നതുപോലെ</h3>
+<div class="card"><h3 style="margin-top:0">📒 Daily Ledger — like a handwritten book</h3>
 <div class="grid g3"><div><label class="f">Date</label><input type="date" id="dDate"></div><div><label class="f">Party</label><input id="dParty" list="partyList"></div><div><label class="f">Type</label><select id="dType"><option>Sale (Debit)</option><option>Receipt (Credit)</option><option>Purchase (Debit)</option><option>Payment (Credit)</option><option>Expense</option><option>Opening Balance</option></select></div></div>
 <div class="grid g3" style="margin-top:8px"><div><label class="f">Invoice/Ref</label><input id="dRef"></div><div><label class="f">Particulars</label><input id="dPart"></div><div><label class="f">Method</label><input id="dMethod" list="methList"></div></div>
 <div class="grid g2" style="margin-top:8px"><div><label class="f">Debit (Sale/Purchase)</label><input type="number" id="dDebit" step="0.001" value="0"></div><div><label class="f">Credit (Paid/Received)</label><input type="number" id="dCredit" step="0.001" value="0"></div></div>
@@ -94,7 +94,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{background:var(--b
 
 <section id="v-forecast" class="view"><div class="card"><h3 style="margin-top:0">📈 Monthly Plan vs Actual — UNLIMITED ∞</h3>
 <div class="help">Yellow cells = plan. Actuals auto from Sales/Purchases/Expenses.</div>
-<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" onclick="saveForecast()">💾 Save plan</button><button class="btn white" onclick="fillFromAvg()">Fill from last-3-month avg</button><button class="btn white" onclick="addMonths()">+12 മാസം കൂടി ചേർക്കുക ∞</button><button class="btn white" onclick="window.print()">🖨 Print</button></div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" onclick="saveForecast()">💾 Save plan</button><button class="btn white" onclick="fillFromAvg()">Fill from last-3-month avg</button><button class="btn white" onclick="addMonths()">+ Add 12 more months ∞</button><button class="btn white" onclick="window.print()">🖨 Print</button></div>
 <div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Month</th><th>Plan Sales</th><th>Plan Purch.</th><th>Plan Exp.</th><th>Act Sales</th><th>Act Purch.</th><th>Act Exp.</th><th>Net</th><th>Cumulative</th></tr></thead><tbody id="foreRows"></tbody></table></div><div id="foreBars" style="margin-top:14px"></div><div class="help" id="foreNote"></div></div></section>
 
 
@@ -102,18 +102,18 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{background:var(--b
 <div class="card" style="border:2px solid #101317">
 <div style="background:#101317;color:#fff;padding:14px 16px;border-radius:8px;margin:-16px -16px 14px">
 <div style="font-weight:900;font-size:18px">ABU FATIMA <span style="color:#f7941d">•</span> LEDGER BOOK — STAFF</div>
-<div style="font-size:12.5px;color:#cbd5e1">നിങ്ങളുടെ Excel ഷീറ്റിലെ അതേ രൂപം • ഓരോ Sale-ഉം ഇവിടെ ഓട്ടോമാറ്റിക്കായി എഴുതപ്പെടും • കൈകൊണ്ട് തിരുത്തേണ്ടതില്ല</div>
+<div style="font-size:12.5px;color:#cbd5e1">Same format as your Excel sheet • Every sale is written here automatically • No manual correction needed</div>
 </div>
 
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px">
-  <div style="width:190px"><label class="f">Party / Customer (സ്റ്റാഫ് തിരഞ്ഞെടുക്കുക)</label><select id="bookParty" onchange="renderBook()"></select></div>
-  <div style="width:170px"><label class="f">മാസം</label><input type="month" id="bookMonth" onchange="renderBook()"></div>
+  <div style="width:190px"><label class="f">Party / Customer (select staff)</label><select id="bookParty" onchange="renderBook()"></select></div>
+  <div style="width:170px"><label class="f">Month</label><input type="month" id="bookMonth" onchange="renderBook()"></div>
   <button class="btn dark" onclick="renderBook()">🔄 Refresh</button>
   <button class="btn white" onclick="window.print()">🖨 Print Ledger Book</button>
-  <span class="help">Sale ചെയ്താൽ ഈ ബുക്കിൽ പുതിയ വരി വരും →</span>
+  <span class="help">A new line will appear in this book when a sale is made →</span>
 </div>
 
-<h3 style="margin:0 0 8px">✍️ Staff Entry — പുതിയ Receipt / Payment ഇവിടെ മാത്രം എഴുതുക</h3>
+<h3 style="margin:0 0 8px">✍️ Staff Entry — write new Receipt / Payment entries here only</h3>
 <div class="grid g3">
   <div><label class="f">Date</label><input type="date" id="bkDate"></div>
   <div><label class="f">Party Name</label><input id="bkParty" list="partyList" placeholder="Mubarak Al Hinai"></div>
@@ -123,23 +123,23 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{background:var(--b
   <div><label class="f">Method</label><input id="bkMethod" list="methList" placeholder="Cash"></div>
   <div><label class="f">Debit R.O. (Sale)</label><input type="number" id="bkDebit" step="0.001" value="0"></div>
   <div><label class="f">Credit R.O. (Receipt)</label><input type="number" id="bkCredit" step="0.001" value="0"></div>
-  <div><label class="f">&nbsp;</label><button class="btn green" style="width:100%" onclick="saveBookEntry()">💾 ബുക്കിൽ എഴുതുക</button></div>
+  <div><label class="f">&nbsp;</label><button class="btn green" style="width:100%" onclick="saveBookEntry()">💾 Write in book</button></div>
 </div>
 
 <h3 style="margin:18px 0 8px">📒 Ledger Book Page <span class="help">(Excel format — Debit / Credit / Balance)</span></h3>
 <div id="bookContent"></div>
-<p class="help">സൂത്രം: Balance = ആകെ Debit − ആകെ Credit. Sale ചെയ്താൽ Debit വരും, പണം കിട്ടിയാൽ Credit വരും. </p>
+<p class="help">Formula: Balance = Total Debit − Total Credit. A sale adds a Debit; money received adds a Credit. </p>
 </div>
 </section>
 
 <section id="v-settings" class="view">
-<div class="card"><h3 style="margin-top:0">☁️ Google Sheet Link — എല്ലാ അക്കൗണ്ടും അവിടെയാണ്</h3>
-<div class="help">Sheet ID: <b></b> • Tabs: <b>Stock, Invoices, InvoiceBackup</b>. <br>ഒരിക്കൽ മാത്രം: Sheet → Extensions → Apps Script → <a href="accounts-sync.gs" target="_blank">accounts-sync.gs</a> (safe version; Script Properties-ൽ SYNC_SECRET + SHEET_ID സെറ്റ് ചെയ്യുക) ഒട്ടിക്കുക → Deploy → Web app (Me / Anyone) → /exec URL താഴെ ഒട്ടിക്കുക → Push stock + Push now.</div>
+<div class="card"><h3 style="margin-top:0">☁️ Google Sheet Link — all accounts are stored there</h3>
+<div class="help">Sheet ID: <b></b> • Tabs: <b>Stock, Invoices, InvoiceBackup</b>. <br>One time only: Sheet → Extensions → Apps Script → <a href="accounts-sync.gs" target="_blank">accounts-sync.gs</a> (safe version; set SYNC_SECRET + SHEET_ID in Script Properties), paste it → Deploy → Web app (Me / Anyone) → paste the /exec URL below → Push stock + Push now.</div>
 <div class="grid g3" style="margin-top:10px"><div><label class="f">Web App URL (/exec)</label><input id="sCloud" placeholder="https://script.google.com/macros/s/.../exec"></div><div><label class="f">Sheet ID</label><input id="sSheetId"></div><div><label class="f">Secret phrase (browser only)</label><input id="sSecret" type="password" autocomplete="off"></div><div><label class="f">Auto cloud</label><select id="sAuto"><option value="on">ON</option><option value="off">OFF</option></select></div></div>
-<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" onclick="saveCloudCfg()">Save cloud</button><button class="btn white" onclick="cloudSyncNow()">☁️ Push now (Invoices+Stock)</button><button class="btn white" onclick="cloudStockPush()">📦 Push stock (689)</button><button class="btn white" onclick="cloudPullNow()">⬇ Pull from Sheet (എല്ലാ PC-യിലും)</button><button class="btn white" onclick="cloudDiag()">Diagnose</button></div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" onclick="saveCloudCfg()">Save cloud</button><button class="btn white" onclick="cloudSyncNow()">☁️ Push now (Invoices+Stock)</button><button class="btn white" onclick="cloudStockPush()">📦 Push stock (689)</button><button class="btn white" onclick="cloudPullNow()">⬇ Pull from Sheet (on every PC)</button><button class="btn white" onclick="cloudDiag()">Diagnose</button></div>
 <div id="cloudStatus" class="help" style="margin-top:8px">Status: checking…</div>
-<div class="help">Sheet തുറക്കുക: <a href="https://docs.google.com/spreadsheets/d/1lAdd-vuFWdudHkxWgbdwwjFcJWj_0ER47TsHxhyYyik/edit" target="_blank">Open Drive Sheet</a></div></div>
-<div class="card"><h3 style="margin-top:0">🔒 PIN</h3><div class="help">PIN വേണമെങ്കിൽ താഴെ സെറ്റ് ചെയ്യുക. (Set a PIN below if you want one.)</div><div class="grid g3" style="margin-top:8px"><div><label class="f">New PIN</label><input id="pin1" maxlength="4"></div><div><label class="f">Confirm</label><input id="pin2" maxlength="4"></div><div><label class="f">&nbsp;</label><button class="btn primary" onclick="setPin()">Set PIN</button></div></div></div>
+<div class="help">Open Sheet: <a href="https://docs.google.com/spreadsheets/d/1lAdd-vuFWdudHkxWgbdwwjFcJWj_0ER47TsHxhyYyik/edit" target="_blank">Open Drive Sheet</a></div></div>
+<div class="card"><h3 style="margin-top:0">🔒 PIN</h3><div class="help">Set a PIN below if you want one.</div><div class="grid g3" style="margin-top:8px"><div><label class="f">New PIN</label><input id="pin1" maxlength="4"></div><div><label class="f">Confirm</label><input id="pin2" maxlength="4"></div><div><label class="f">&nbsp;</label><button class="btn primary" onclick="setPin()">Set PIN</button></div></div></div>
 <div class="card"><button class="btn red" onclick="wipeAll()">🗑 Erase ALL data on this PC</button></div>
 </section>
 </div></div>
@@ -191,15 +191,15 @@ function renderHome(){const t=todayStr(),mk=t.slice(0,7);
  const mS=sales.filter(x=>(x.date||'').startsWith(mk)).reduce((a,x)=>a+x.total,0),mP=purs.filter(x=>(x.date||'').startsWith(mk)).reduce((a,x)=>a+x.total,0),mE=exps.filter(x=>(x.date||'').startsWith(mk)).reduce((a,x)=>a+x.amt,0);
  const d=partyDues();const boxes=[
  ['sale','🧾 Sales',sales.length+' invoices • '+fmt(sales.reduce((a,x)=>a+x.total,0))+' R.O.','Paid '+fmt(sales.filter(x=>x.status==='Paid').reduce((a,x)=>a+x.total,0))],
- ['purchases','📥 Purchases',purs.length+' purchases','ഇ entries ഇട്ടാൽ Stock കൂടും'],
+ ['purchases','📥 Purchases',purs.length+' purchases','Adding entries increases Stock'],
  ['expenses','💸 Expenses',exps.length+' entries • '+fmt(exps.reduce((a,x)=>a+x.amt,0))+' R.O.',''],
- ['money','💰 Collection / Payments',money.length+' entries','Cash sales ഓട്ടോ collection'],
- ['stock','📦 Stock (689)',stock.length+' items • Value '+fmt(stockVal())+' R.O.','Sheet-ൽ നിന്ന് linked'],
+ ['money','💰 Collection / Payments',money.length+' entries','Cash sales auto-collection'],
+ ['stock','📦 Stock (689)',stock.length+' items • Value '+fmt(stockVal())+' R.O.','Linked from Sheet'],
  ['party','👥 Customers & Suppliers','Due customers '+d.cust.length+' • Suppliers '+d.sup.length,'Owe '+fmt(d.cust.reduce((a,x)=>a+x[1],0))+' R.O.'],
- ['ledger','📒 Ledger + Daily Ledger','Party balance + daily entries','INV-1001/02 Settled • INV-1003 Due'],['book','📗 Staff Ledger Book','Excel-format book — Sale auto-feeds','Staff-നു എഴുതാൻ'],
+ ['ledger','📒 Ledger + Daily Ledger','Party balance + daily entries','INV-1001/02 Settled • INV-1003 Due'],['book','📗 Staff Ledger Book','Excel-format book — Sale auto-feeds','For staff to write'],
  ['daybook','📒 Day Book & Reports','Daily closing + Monthly P&L',''],
  ['forecast','📈 6-Month Advanced','Plan vs Actual','Dec 2026 – May 2027'],
- ['settings','⚙️ Settings & Cloud','Sheet link + Push/Pull','/exec URL ഒട്ടിക്കുക'],
+ ['settings','⚙️ Settings & Cloud','Sheet link + Push/Pull','Paste the /exec URL'],
  ];
  $('kpis').innerHTML=[["Today Sales",fmt(tS)+" R.O.",sales.filter(x=>x.date===t).length+" today"],["Today Collection",fmt(tC),"IN"],["Today Out",fmt(tO),"Purchase+Expense"],["Month Profit (est)",fmt(mS-mP-mE),"Sales−Purch−Exp"]].map(k=>`<div class="stat"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
  $('boxGrid').innerHTML=boxes.map(b=>`<a class="card box-link" href="#" onclick="go('${b[0]}');return false;"><h3 style="margin:0 0 6px">${b[1]}</h3><p style="margin:4px 0">${b[2]}</p><p class="help" style="margin:4px 0">${b[3]||''}</p><span class="mini">Open →</span></a>`).join('');
@@ -216,7 +216,7 @@ function saveSale(printToo){const t=calcSale();const items=[];document.querySele
  if(!items.length){toast('Add item');return;}
  const obj={id:uid(),no:(settings.prefix||'INV-')+(1000+sales.reduce((m,x)=>Math.max(m,parseInt(String(x.no||'').replace(/\D/g,''),10)||1000),1000)-999),date:$('sDate').value||todayStr(),customer:$('sCust').value.trim()||'Walk-in Customer',phone:$('sPhone').value.trim(),pay:$('sPay').value,status:$('sStatus').value,auth:$('sAuth').value.trim(),tid:$('sTid').value.trim(),ref:$('sRef').value.trim(),items,subtotal:t.sub,discount:t.disc,vat:t.tax,total:t.tot};
  items.forEach(it=>{const s=stock.find(x=>x.name.toLowerCase()===it.d.toLowerCase());if(s)s.net=Math.max(0,(s.net||0)-it.q);});save(K.stock,stock);
- sales.unshift(obj);save(K.sale,sales);refreshLists();renderSales();if(document.getElementById('v-book')){initBook();renderBook();}toast('✅ '+obj.no+' saved — Ledger Book-ൽ വന്നു');autoCloudSave();if(printToo)printInvoice(obj);}
+ sales.unshift(obj);save(K.sale,sales);refreshLists();renderSales();if(document.getElementById('v-book')){initBook();renderBook();}toast('✅ '+obj.no+' saved — added to Ledger Book');autoCloudSave();if(printToo)printInvoice(obj);}
 function renderSales(){const q=($('qSale').value||'').toLowerCase();const list=sales.filter(v=>!q||(v.no+' '+v.customer+' '+(v.items||[]).map(i=>i.d).join(' ')).toLowerCase().includes(q));
  $('saleRows').innerHTML=list.map(v=>`<div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0"><div style="flex:1"><b>${esc(v.no)}</b> • ${esc(v.customer)}<div class="help">${esc(v.date)} • ${esc(v.pay)} • <span class="badge b-${(v.status||'Paid').toLowerCase()}">${esc(v.status)}</span></div></div><b>${fmt(v.total)}</b><button class="mini" onclick="printById('${v.id}')">Print</button><button class="mini del" onclick="delSale('${v.id}')">Del</button></div>`).join('')||'<div class="help">No sales.</div>';}
 function delSale(id){if(!confirm('Delete sale?'))return;const v=sales.find(x=>x.id===id);if(v)(v.items||[]).forEach(it=>{const s=stock.find(x=>x.name.toLowerCase()===String(it.d).toLowerCase());if(s)s.net=(s.net||0)+it.q;});save(K.stock,stock);sales=sales.filter(x=>x.id!==id);save(K.sale,sales);renderSales();autoCloudSave();}
@@ -257,17 +257,17 @@ function renderParty(){const d=partyDues();$('custRows').innerHTML=d.cust.map(x=
 function renderLedger(){const parties=[...new Set(sales.map(s=>s.customer).filter(Boolean))].map(c=>{const f=sales.find(s=>s.customer===c);return[c,(f&&f.phone)||'',(f&&f.no)||''];});
  const rows=parties.map(p=>{const tot=sales.filter(s=>s.customer===p[0]).reduce((a,x)=>a+x.total,0);const paid=sales.filter(s=>s.customer===p[0]&&s.status==='Paid').reduce((a,x)=>a+x.total,0)+money.filter(m=>m.party===p[0]&&m.type.startsWith('Receipt')).reduce((a,x)=>a+x.amt,0)+daily.filter(d=>d.party===p[0]&&d.type.startsWith('Receipt')).reduce((a,x)=>a+(x.credit||0),0);const bal=tot-paid;return`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${fmt(tot)}</td><td>${fmt(paid)}</td><td><b>${fmt(bal)}</b></td><td>${bal<=0.001?'✅ Settled':'🔴 Due'}</td><td>${p[2]}</td></tr>`;}).join('');
  const tot=sales.reduce((a,x)=>a+x.total,0);
- $('ledgerSummary').innerHTML=`<table><thead><tr><th>Customer</th><th>Phone</th><th>Total Sales</th><th>Paid</th><th>Balance Due</th><th>Status</th><th>Invoice</th></tr></thead><tbody>${rows}<tr style="background:#FDEBC8"><td colspan="2"><b>TOTAL</b></td><td><b>${fmt(tot)}</b></td><td></td><td><b>${fmt(parties.reduce((a,p)=>a+sales.filter(s=>s.customer===p[0]).reduce((x,y)=>x+y.total,0)-sales.filter(s=>s.customer===p[0]&&s.status==='Paid').reduce((x,y)=>x+y.total,0)-daily.filter(d=>d.party===p[0]&&d.type.startsWith('Receipt')).reduce((x,y)=>x+(y.credit||0),0)-money.filter(m=>m.party===p[0]&&m.type.startsWith('Receipt')).reduce((x,y)=>x+y.amt,0),0))}</b></td><td colspan="2"></td></tr></tbody></table><p class="help">INV-1003 Partial — paid amount backup-ൽ ഇല്ലാത്തതിനാൽ Balance = 60.500 Due. Daily Ledger-ൽ Receipt എഴുതിയാൽ Paid കൂടി Balance കുറയും.</p>`;
+ $('ledgerSummary').innerHTML=`<table><thead><tr><th>Customer</th><th>Phone</th><th>Total Sales</th><th>Paid</th><th>Balance Due</th><th>Status</th><th>Invoice</th></tr></thead><tbody>${rows}<tr style="background:#FDEBC8"><td colspan="2"><b>TOTAL</b></td><td><b>${fmt(tot)}</b></td><td></td><td><b>${fmt(parties.reduce((a,p)=>a+sales.filter(s=>s.customer===p[0]).reduce((x,y)=>x+y.total,0)-sales.filter(s=>s.customer===p[0]&&s.status==='Paid').reduce((x,y)=>x+y.total,0)-daily.filter(d=>d.party===p[0]&&d.type.startsWith('Receipt')).reduce((x,y)=>x+(y.credit||0),0)-money.filter(m=>m.party===p[0]&&m.type.startsWith('Receipt')).reduce((x,y)=>x+y.amt,0),0))}</b></td><td colspan="2"></td></tr></tbody></table><p class="help">INV-1003 Partial — paid amount is not in the backup, so Balance = 60.500 Due. Writing a Receipt in the Daily Ledger increases Paid and reduces the Balance.</p>`;
  $('ledgerDetail').innerHTML=`<table><thead><tr><th>Date</th><th>Invoice</th><th>Customer</th><th>Particulars</th><th>Debit</th><th>Credit</th><th>Balance</th></tr></thead><tbody>${sales.map(v=>`<tr><td>${esc(v.date)}</td><td>${esc(v.no)}</td><td>${esc(v.customer)}</td><td>${esc((v.items||[]).map(i=>i.d+' ('+i.r+')').join(' + '))}</td><td>${fmt(v.total)}</td><td>${fmt(v.status==='Paid'?v.total:0)}</td><td><b>${fmt(v.status==='Paid'?0:v.total)}</b></td></tr>`).join('')}</tbody></table>`;
  renderDaily();}
 function saveDaily(){const amtD=parseFloat($('dDebit').value)||0,amtC=parseFloat($('dCredit').value)||0;if(!amtD&&!amtC){toast('Enter Debit or Credit');return;}
  daily.push({id:uid(),date:$('dDate').value||todayStr(),party:$('dParty').value.trim(),type:$('dType').value,ref:$('dRef').value.trim(),part:$('dPart').value.trim(),debit:amtD,credit:amtC,method:$('dMethod').value.trim()});save(K.daily,daily);$('dDebit').value=0;$('dCredit').value=0;$('dPart').value='';renderDaily();renderLedger();toast('Daily entry saved');autoCloudSave();}
-function renderDaily(){let run=0;$('dailyRows').innerHTML=`<table><thead><tr><th>Date</th><th>Party</th><th>Type</th><th>Ref</th><th>Particulars</th><th>Debit</th><th>Credit</th><th>Running Balance</th><th>Method</th><th></th></tr></thead><tbody>${daily.map(d=>{run+=(d.debit||0)-(d.credit||0);return`<tr><td>${esc(d.date)}</td><td>${esc(d.party)}</td><td>${esc(d.type)}</td><td>${esc(d.ref)}</td><td>${esc(d.part)}</td><td>${fmt(d.debit)}</td><td>${fmt(d.credit)}</td><td><b>${fmt(run)}</b></td><td>${esc(d.method)}</td><td><button class="mini del" onclick="delDaily('${d.id}')">✕</button></td></tr>`;}).join('')||'<tr><td colspan="10" style="text-align:center;color:#888">ഇതുവരെ Daily entry ഇല്ല — മുകളിൽ ആദ്യത്തേത് എഴുതുക.</td></tr>'}</tbody></table>`;}
+function renderDaily(){let run=0;$('dailyRows').innerHTML=`<table><thead><tr><th>Date</th><th>Party</th><th>Type</th><th>Ref</th><th>Particulars</th><th>Debit</th><th>Credit</th><th>Running Balance</th><th>Method</th><th></th></tr></thead><tbody>${daily.map(d=>{run+=(d.debit||0)-(d.credit||0);return`<tr><td>${esc(d.date)}</td><td>${esc(d.party)}</td><td>${esc(d.type)}</td><td>${esc(d.ref)}</td><td>${esc(d.part)}</td><td>${fmt(d.debit)}</td><td>${fmt(d.credit)}</td><td><b>${fmt(run)}</b></td><td>${esc(d.method)}</td><td><button class="mini del" onclick="delDaily('${d.id}')">✕</button></td></tr>`;}).join('')||'<tr><td colspan="10" style="text-align:center;color:#888">No daily entries yet — write the first one above.</td></tr>'}</tbody></table>`;}
 function delDaily(id){daily=daily.filter(x=>x.id!==id);save(K.daily,daily);renderDaily();autoCloudSave();}
 
 /* ===== Staff Ledger Book (Excel format, auto-feeds from Sales + Daily + Money) ===== */
 function bookParties(){const s=new Set();sales.forEach(x=>s.add(x.customer));daily.forEach(x=>{if(x.party)s.add(x.party)});money.forEach(x=>{if(x.party)s.add(x.party)});return [...s].sort();}
-function initBook(){const sel=$('bookParty');const cur=sel.value;sel.innerHTML='<option value="">All Parties (എല്ലാം)</option>'+bookParties().map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');if(cur)sel.value=cur;
+function initBook(){const sel=$('bookParty');const cur=sel.value;sel.innerHTML='<option value="">All Parties (All)</option>'+bookParties().map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');if(cur)sel.value=cur;
  if(!$('bookMonth').value)$('bookMonth').value=todayStr().slice(0,7); if(!$('bkDate').value)$('bkDate').value=todayStr();}
 function bookRows(party,month){
  let rows=[];
@@ -283,17 +283,17 @@ function renderBook(){
  const rows=bookRows(party,month);
  let run=0;
  const body=rows.map((r,i)=>{const dr=(r.credit?0:(r.debit||0));const cr=(r.credit||0);run+=dr-cr;
-  const stTxt=r.src==='sale'?(r.status==='Paid'?'Paid Customer-ന് ആകെ '+fmt(r.paidTotal):''):'';
+  const stTxt=r.src==='sale'?(r.status==='Paid'?'Paid — customer total '+fmt(r.paidTotal):''):'';
   return`<tr style="${i%2?'background:#f4f6fa':''}"><td>${esc(r.date)}</td><td><b>${esc(r.party||'-')}</b></td><td>${esc(r.ref||'')}</td><td>${esc(r.part||'')}</td><td style="text-align:right">${dr?fmt(dr):''}</td><td style="text-align:right">${cr?fmt(cr):''}</td><td style="text-align:right"><b>${fmt(run)}</b></td><td>${esc(r.type)} ${stTxt}</td></tr>`;}).join('');
  const totD=rows.reduce((a,r)=>a+(r.credit?0:(r.debit||0)),0),totC=rows.reduce((a,r)=>a+(r.credit||0),0);
  $('bookContent').innerHTML=`<div style="overflow:auto;border:2px solid #101317;border-radius:8px">
- <table style="margin:0"><thead><tr style="background:#101317;color:#f7941d"><th>Date</th><th>Party Name</th><th>Invoice / Ref</th><th>Particulars (വിവരം)</th><th style="text-align:right">Debit R.O.</th><th style="text-align:right">Credit R.O.</th><th style="text-align:right">Balance R.O.</th><th>Type</th></tr></thead>
- <tbody>${body||'<tr><td colspan="8" style="text-align:center;color:#888;padding:18px">ഈ മാസത്തിൽ എൻട്രി ഒന്നുമില്ല — Sale ചെയ്താൽ ഇവിടെ വരും.</td></tr>'}
+ <table style="margin:0"><thead><tr style="background:#101317;color:#f7941d"><th>Date</th><th>Party Name</th><th>Invoice / Ref</th><th>Particulars (Details)</th><th style="text-align:right">Debit R.O.</th><th style="text-align:right">Credit R.O.</th><th style="text-align:right">Balance R.O.</th><th>Type</th></tr></thead>
+ <tbody>${body||'<tr><td colspan="8" style="text-align:center;color:#888;padding:18px">No entries this month — they will appear here when a sale is made.</td></tr>'}
  <tr style="background:#FDEBC8;font-weight:900"><td colspan="4" style="text-align:right">TOTAL</td><td style="text-align:right">${fmt(totD)}</td><td style="text-align:right">${fmt(totC)}</td><td style="text-align:right">${fmt(totD-totC)}</td><td>${party?esc(party):'All Parties'} • ${esc(month||'All months')}</td></tr></tbody></table></div>`;}
-function saveBookEntry(){const d=parseFloat($('bkDebit').value)||0,c=parseFloat($('bkCredit').value)||0;if(!d&&!c){toast('Debit അല്ലെങ്കിൽ Credit തുക ഇടുക');return;}
+function saveBookEntry(){const d=parseFloat($('bkDebit').value)||0,c=parseFloat($('bkCredit').value)||0;if(!d&&!c){toast('Enter a Debit or Credit amount');return;}
  const party=$('bkParty').value.trim()||$('bookParty').value||'Walk-in Customer';
  daily.push({id:uid(),date:$('bkDate').value||todayStr(),party,type:$('bkType').value,ref:$('bkRef').value.trim(),part:$('bkPart').value.trim(),debit:d,credit:c,method:$('bkMethod').value.trim()});
- save(K.daily,daily);$('bkDebit').value=0;$('bkCredit').value=0;$('bkPart').value='';refreshLists();initBook();if($('bookParty').options.length)$('bookParty').value=party;renderBook();renderLedger();toast('✅ ബുക്കിൽ എഴുതി — Balance update ആയി');autoCloudSave();}
+ save(K.daily,daily);$('bkDebit').value=0;$('bkCredit').value=0;$('bkPart').value='';refreshLists();initBook();if($('bookParty').options.length)$('bookParty').value=party;renderBook();renderLedger();toast('✅ Written in book — Balance updated');autoCloudSave();}
 
 /* Daybook */
 function renderDay(){const ds=$('dbDate').value||todayStr();const mk=$('dbMonth').value||ds.slice(0,7);
@@ -307,7 +307,7 @@ function renderForecast(){ensureForecastMonths();const months=next6();let cum=0;
  return`<tr><td><b>${monthLabel(mk)}</b><div class="help">${mk}</div></td><td><input type="number" step="0.001" data-f="${mk}:s" value="${f.s||0}" style="background:#fffbe6"></td><td><input type="number" step="0.001" data-f="${mk}:p" value="${f.p||0}" style="background:#fffbe6"></td><td><input type="number" step="0.001" data-f="${mk}:e" value="${f.e||0}" style="background:#fffbe6"></td><td>${fmt(a.s)}</td><td>${fmt(a.p)}</td><td>${fmt(a.e)}</td><td><b>${fmt(net)}</b></td><td><b>${fmt(cum)}</b></td></tr>`;}).join('');
  const vals=months.map(mk=>{const f=forecast[mk]||{};const a=actualFor(mk);const hasA=(a.s+a.p+a.e)>0;return[monthLabel(mk),hasA?(a.s-a.p-a.e):((+f.s||0)-(+f.p||0)-(+f.e||0))];});const mx=Math.max(1,...vals.map(x=>Math.abs(x[1])));$('foreBars').innerHTML='<h4>Net per month</h4>'+barsHTML(vals,mx);$('foreNote').textContent='Cumulative: '+fmt(cum)+' R.O.';}
 function saveForecast(){document.querySelectorAll('[data-f]').forEach(el=>{const[mk,k]=el.dataset.f.split(':');forecast[mk]=forecast[mk]||{s:0,p:0,e:0};forecast[mk][k]=parseFloat(el.value)||0;});save(K.fore,forecast);renderForecast();toast('Plan saved');}
-function addMonths(){forecast.__months=Math.min(+(forecast.__months||12)+12,120);save(K.fore,forecast);ensureForecastMonths();renderForecast();renderHome();toast('∞ ഇനി '+forecast.__months+' മാസങ്ങൾ വരെ കാണാം');}
+function addMonths(){forecast.__months=Math.min(+(forecast.__months||12)+12,120);save(K.fore,forecast);ensureForecastMonths();renderForecast();renderHome();toast('∞ Now showing up to '+forecast.__months+' months');}
 function fillFromAvg(){const ms=last6().slice(-3);let s=0,p=0,e=0;ms.forEach(mk=>{const a=actualFor(mk);s+=a.s;p+=a.p;e+=a.e;});next6().forEach(mk=>{forecast[mk]={s:Math.round(s/3),p:Math.round(p/3),e:Math.round(e/3)};});save(K.fore,forecast);renderForecast();toast('Filled from average');}
 /* Cloud */
 const SHEET_ID_DEFAULT='';
@@ -317,12 +317,12 @@ function buildBackup(){return{app:'abu-fatima-hub',version:2,exported:new Date()
 function cloudUrlKind(u){u=String(u||'');if(!u)return'empty';if(u.indexOf('/exec')>=0)return'exec-ok';if(u.indexOf('/dev')>=0)return'dev-needs-deploy';if(u.indexOf('docs.google.com/spreadsheets')>=0)return'sheet-url-not-exec';return'unknown';}
 function updateCloudStatus(){const c=getCloud();const online=navigator.onLine;const kind=cloudUrlKind(c.url);const last=localStorage.getItem('afh_lastsync')||'never';
  const b=$('cloudBadge');if(b){b.textContent=(online?'🟢 ':'🔴 ')+(c.url?('Cloud '+(c.auto==='on'?'AUTO':'manual')+' • '+last):'Local only • '+last);b.style.background=online?'#dcfce7':'#fee2e2';b.style.border='1px solid '+(online?'#86efac':'#fecaca');b.style.padding='6px 10px';b.style.borderRadius='999px';b.style.fontWeight='800';b.style.fontSize='12px';b.onclick=()=>go('settings');}
- const d=$('dashCloudText');if(d)d.textContent=(online?'🟢 Online':'🔴 Offline')+' • '+(c.url?('Cloud '+(c.auto==='on'?'auto':'manual')+' ('+kind+')'):'Sheet link ഇല്ല — Settings-ൽ /exec URL ഒട്ടിക്കുക')+' • Last sync: '+last;
+ const d=$('dashCloudText');if(d)d.textContent=(online?'🟢 Online':'🔴 Offline')+' • '+(c.url?('Cloud '+(c.auto==='on'?'auto':'manual')+' ('+kind+')'):'No Sheet link — paste the /exec URL in Settings')+' • Last sync: '+last;
  const el=$('cloudStatus');if(el)el.textContent='Status: '+(online?'Online 🟢':'Offline 🔴')+' • Cloud '+(c.url?((c.auto==='on'?'AUTO-ON':'manual')+' - '+kind):'not set')+' • last sync: '+last;}
 function loadCloudCfg(){const c=getCloud();if($('sCloud'))$('sCloud').value=c.url||'';if($('sSheetId'))$('sSheetId').value=c.sheetId||SHEET_ID_DEFAULT;if($('sSecret'))$('sSecret').value=c.secret||'';if($('sAuto'))$('sAuto').value=c.auto||'on';updateCloudStatus();}
 function saveCloudCfg(){const c={url:$('sCloud').value.trim(),sheetId:$('sSheetId').value.trim()||SHEET_ID_DEFAULT,secret:($('sSecret')?$('sSecret').value.trim():''),auto:$('sAuto').value||'on'};localStorage.setItem(K.cloud,JSON.stringify(c));toast('Cloud saved');updateCloudStatus();cloudSyncNow();}
 async function cloudDiag(){const c=getCloud();updateCloudStatus();const lines=[];lines.push('Online: '+(navigator.onLine?'yes':'NO'));lines.push('URL set: '+(c.url?'yes':'NO'));if(c.url)lines.push('Kind: '+cloudUrlKind(c.url));lines.push('Sheet ID: '+(c.sheetId||'(missing)'));
- if(c.url&&navigator.onLine){try{const r=await fetch(c.url+'?action=ping&secret='+encodeURIComponent(c.secret||'')+'&sheetId='+encodeURIComponent(c.sheetId||''));const t=await r.text();let j=null;try{j=JSON.parse(t);}catch(e){}if(j&&j.ok)lines.push('Ping OK ✅ '+t.slice(0,100));else if(/unknown action/i.test(t))lines.push('OLD script — പുതിയ abu-fatima-sheet-script.js ഒട്ടിച്ച് redeploy ചെയ്യുക.');else if(/<html|DOCTYPE|sign in/i.test(t))lines.push('Login page — Web app Anyone ആയി redeploy ചെയ്ത് പുതിയ /exec എടുക്കുക.');else lines.push('Reply ('+r.status+'): '+t.slice(0,180));}catch(e){lines.push('Ping FAILED: '+String(e.message||e).slice(0,180));}}
+ if(c.url&&navigator.onLine){try{const r=await fetch(c.url+'?action=ping&secret='+encodeURIComponent(c.secret||'')+'&sheetId='+encodeURIComponent(c.sheetId||''));const t=await r.text();let j=null;try{j=JSON.parse(t);}catch(e){}if(j&&j.ok)lines.push('Ping OK ✅ '+t.slice(0,100));else if(/unknown action/i.test(t))lines.push('OLD script — paste the new abu-fatima-sheet-script.js and redeploy.');else if(/<html|DOCTYPE|sign in/i.test(t))lines.push('Login page — redeploy the Web app as Anyone and use the new /exec URL.');else lines.push('Reply ('+r.status+'): '+t.slice(0,180));}catch(e){lines.push('Ping FAILED: '+String(e.message||e).slice(0,180));}}
  const msg=lines.join('\n');try{alert('Cloud diagnose\n\n'+msg);}catch(e){}const el=$('cloudStatus');if(el)el.textContent=msg;return lines;}
 async function cloudSyncNow(silent){const c=getCloud();updateCloudStatus();
  if(!navigator.onLine){if(!silent)toast('Offline — saved locally');return{ok:false,offline:true};}
@@ -337,10 +337,10 @@ async function cloudStockPush(){const c=getCloud();if(!c.url){toast('Paste /exec
  try{toast('Pushing '+stock.length+' stock…');const r=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'stock_push',secret:c.secret||'',sheetId:c.sheetId,stock:productsToStock()})});const t=await r.text();let j=null;try{j=JSON.parse(t);}catch(e){throw new Error('No JSON — redeploy as Anyone.');}if(!j.ok)throw new Error(j.error||'failed');localStorage.setItem('afh_lastsync',new Date().toLocaleString());updateCloudStatus();toast('📦 Stock pushed: '+j.rows+' rows');}catch(e){alert(String(e.message||e));}}
 
 async function cloudPullNow(reason){
- const c=getCloud(); if(!c.url){if(!reason)toast('Sheet link ഇല്ല — Settings-ൽ /exec URL ഒട്ടിക്കുക');return{ok:false}}
- if(!navigator.onLine){if(!reason)toast('Offline — cloud pull നടക്കില്ല');return{ok:false,offline:true}}
+ const c=getCloud(); if(!c.url){if(!reason)toast('No Sheet link — paste the /exec URL in Settings');return{ok:false}}
+ if(!navigator.onLine){if(!reason)toast('Offline — cloud pull will not work');return{ok:false,offline:true}}
  try{
-  if(!reason)toast('☁️ Sheet-ൽ നിന്ന് എടുക്കുന്നു…');
+  if(!reason)toast('☁️ Pulling from Sheet…');
   // 1) Full backup (all sections) if available
   let restored=false;
   try{
@@ -376,7 +376,7 @@ async function cloudPullNow(reason){
    if(js&&js.ok&&js.rows&&js.rows.length>10){const _localEmpty=!sales.length&&!purs.length;const _sheetNewer=!localStorage.getItem('afh_lastchange');if(_localEmpty||_sheetNewer||js.rows.length>stock.length){stock=js.rows.map((x,i)=>({sl:i+1,name:x.name,brand:x.brand||'-',cat:x.category||'General',qty:x.qty||0,net:x.net||0,cost:x.cost||0}));save(K.stock,stock);}}
   }
   refreshLists(); renderAll(); localStorage.setItem('afh_lastsync',new Date().toLocaleString()); updateCloudStatus();
-  if(!reason)toast('☁️ Sheet-ൽ നിന്ന് എടുത്തു — എല്ലാ സെക്ഷനുകളും ready');
+  if(!reason)toast('☁️ Pulled from Sheet — all sections ready');
   return{ok:true,restored};
  }catch(e){if(!reason)alert('Pull failed\n\n'+String(e.message||e).slice(0,300));return{ok:false,error:String(e)};}
 }
@@ -386,7 +386,7 @@ window.addEventListener('online',()=>{updateCloudStatus();autoCloudSave();});win
 
 /* ===== PIN lock (fix: overlay was missing) ===== */
 function getPin(){try{return localStorage.getItem(K.pin)||'';}catch(e){return '';}}
-function tryUnlock(){const v=($('pinEntry')?.value||'').trim();if(!getPin()){$('pinLock').style.display='none';toast('Settings-ൽ PIN സെറ്റ് ചെയ്യുക');go('settings');return;}if(v===getPin()){$('pinLock').style.display='none';$('pinEntry').value='';toast('🔓 Welcome');}else{$('pinMsg').textContent='തെറ്റായ PIN — വീണ്ടും ശ്രമിക്കുക';}}
+function tryUnlock(){const v=($('pinEntry')?.value||'').trim();if(!getPin()){$('pinLock').style.display='none';toast('Set a PIN in Settings');go('settings');return;}if(v===getPin()){$('pinLock').style.display='none';$('pinEntry').value='';toast('🔓 Welcome');}else{$('pinMsg').textContent='Wrong PIN — try again';}}
 function lockNow(){$('pinLock').style.display='flex';setTimeout(()=>$('pinEntry')?.focus(),60);}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('pinLock')&&$('pinLock').style.display==='flex')tryUnlock();});
 window.addEventListener('load',()=>{setTimeout(()=>{try{if(getPin()){$('pinLock').style.display='flex';setTimeout(()=>$('pinEntry')?.focus(),80);}}catch(e){}},250);});
@@ -417,9 +417,9 @@ document.addEventListener('keydown',e=>{if(e.altKey&&e.key.toLowerCase()==='n'){
  <div style="background:#fff;border-radius:14px;padding:28px;max-width:340px;width:90%;text-align:center">
   <div style="font-size:34px">🔒</div>
   <h3 style="margin:6px 0 2px">ABU FATIMA Accounts</h3>
-  <p style="color:#6b7686;font-size:13px;margin:4px 0 12px">4-digit PIN ഇടുക</p>
+  <p style="color:#6b7686;font-size:13px;margin:4px 0 12px">Enter 4-digit PIN</p>
   <input id="pinEntry" maxlength="4" inputmode="numeric" type="password" style="width:100%;text-align:center;font-size:22px;letter-spacing:8px;padding:12px;border:1px solid #cbd5e1;border-radius:8px">
-  <button class="btn primary" style="width:100%;margin-top:12px" onclick="tryUnlock()">Unlock തുറക്കുക</button>
+  <button class="btn primary" style="width:100%;margin-top:12px" onclick="tryUnlock()">Unlock</button>
   <p id="pinMsg" style="color:#d9534f;font-size:13px;min-height:18px;margin:6px 0 0"></p>
  </div>
 </div>
