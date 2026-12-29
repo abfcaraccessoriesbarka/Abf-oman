@@ -295,7 +295,7 @@ let settings=load(K.set,{name:'ABU FATIMA',vat:0,prefix:'INV-'});
 let forecast=load(K.fore,{});
 /* sample invoices removed 2026-12-29: start empty */
 /* nav */
-const VIEWS=[['home','🏠 Home — All Boxes'],['sale','🧾 Sales'],['purchases','📥 Purchases'],['expenses','💸 Expenses'],['money','💰 Collection'],['stock','📦 Stock'],['party','👥 Customers & Suppliers'],['ledger','📒 Ledger'],['book','📗 Staff Ledger Book'],['daybook','📒 Day Book'],['capital','🏦 Capital'],['assets','🏢 Assets'],['liabilities','📉 Liabilities'],['reports','📊 Reports'],['invoice','📄 Invoice'],['settings','⚙️ Settings & Cloud']];
+const VIEWS=[['home','🏠 Home — All Boxes'],['sale','🧾 Sales'],['invoice','📄 Invoice'],['purchases','📥 Purchases'],['expenses','💸 Expenses'],['money','💰 Collection'],['stock','📦 Stock'],['party','👥 Customers & Suppliers'],['ledger','📒 Ledger'],['book','📗 Staff Ledger Book'],['daybook','📒 Day Book'],['capital','🏦 Capital'],['assets','🏢 Assets'],['liabilities','📉 Liabilities'],['reports','📊 Reports'],['settings','⚙️ Settings & Cloud']];
 $('nav').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" class="${v[0]==='home'?'on':''}" onclick="go('${v[0]}')">${v[1]}</button>`).join('');
 function go(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.remove('on'));$('v-'+v).classList.add('on');$('pageTitle').textContent=(VIEWS.find(x=>x[0]===v)||[])[1]||v;
  if(v==='home')renderHome();if(v==='sale')renderSales();if(v==='purchases')renderPurs();if(v==='expenses')renderExps();if(v==='money')renderMoney();if(v==='stock')renderStock();if(v==='party')renderParty();if(v==='ledger')renderLedger();if(v==='book'){initBook();renderBook();}if(v==='daybook')renderDay();if(v==='forecast')renderForecast();if(v==='capital')renderCapital();if(v==='assets')renderAssets();if(v==='liabilities')renderLiabilities();if(v==='reports')renderReports();if(v==='invoice')invRender();if(v==='settings')loadCloudCfg();window.scrollTo(0,0);}
@@ -321,6 +321,7 @@ function renderHome(){const t=todayStr(),mk=t.slice(0,7);
  const mS=sales.filter(x=>(x.date||'').startsWith(mk)).reduce((a,x)=>a+x.total,0),mP=purs.filter(x=>(x.date||'').startsWith(mk)).reduce((a,x)=>a+x.total,0),mE=exps.filter(x=>(x.date||'').startsWith(mk)).reduce((a,x)=>a+x.amt,0);
  const d=partyDues();const boxes=[
  ['sale','🧾 Sales',sales.length+' invoices • '+fmt(sales.reduce((a,x)=>a+x.total,0))+' R.O.','Paid '+fmt(sales.filter(x=>x.status==='Paid').reduce((a,x)=>a+x.total,0))],
+ ['invoice','📄 Invoice','Invoice 1 Arabic/English • Invoice 2 Car Tinting','Print with company seal'],
  ['purchases','📥 Purchases',purs.length+' purchases','Adding entries increases Stock'],
  ['expenses','💸 Expenses',exps.length+' entries • '+fmt(exps.reduce((a,x)=>a+x.amt,0))+' R.O.',''],
  ['money','💰 Collection / Payments',money.length+' entries','Cash sales auto-collection'],
@@ -328,7 +329,7 @@ function renderHome(){const t=todayStr(),mk=t.slice(0,7);
  ['party','👥 Customers & Suppliers','Due customers '+d.cust.length+' • Suppliers '+d.sup.length,'Owe '+fmt(d.cust.reduce((a,x)=>a+x[1],0))+' R.O.'],
  ['ledger','📒 Ledger + Daily Ledger','Party balance + daily entries','INV-1001/02 Settled • INV-1003 Due'],['book','📗 Staff Ledger Book','Excel-format book — Sale auto-feeds','For staff to write'],
  ['daybook','📒 Day Book & Reports','Daily closing + Monthly P&L',''],
- ['capital','🏦 Capital','Balance '+fmt(capitalBalance())+' R.O.','Capital in − Drawings'],['assets','🏢 Assets',assets.length+' assets • '+fmt(assetsTotal())+' R.O.','Current value'],['liabilities','📉 Liabilities',liabs.length+' entries • Balance '+fmt(liabsBalance())+' R.O.','Loans & payables'],['reports','📊 Reports — Final Accounts','Profit & Loss • Balance Sheet','Both shops + combined'],
+ ['capital','🏦 Capital','Balance '+fmt(capitalBalance())+' R.O.','Capital in − Drawings'],['assets','🏢 Assets',assets.length+' assets • '+fmt(assetsTotal())+' R.O.','Current value'],['liabilities','📉 Liabilities',liabs.length+' entries • Balance '+fmt(liabsBalance())+' R.O.','Loans & payables'],['reports','📊 Reports — Final Accounts','Profit & Loss • Balance Sheet','Final accounts'],
  ['settings','⚙️ Settings & Cloud','Sheet link + Push/Pull','Paste the /exec URL'],
  ];
  $('kpis').innerHTML=[["Today Sales",fmt(tS)+" R.O.",sales.filter(x=>x.date===t).length+" today"],["Today Collection",fmt(tC),"IN"],["Today Out",fmt(tO),"Purchase+Expense"],["Month Profit (est)",fmt(mS-mP-mE),"Sales−Purch−Exp"]].map(k=>`<div class="stat"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
