@@ -901,51 +901,27 @@ update();
 @media(max-width:560px){#afChatBtn{left:14px;bottom:14px;min-height:52px;padding:0 16px;font-size:14px}#afChatPanel{left:14px;bottom:78px;width:calc(100vw - 28px)}}
 @media(prefers-reduced-motion:reduce){#afChatBtn:hover{transform:none}}
 </style>
-<button id="afChatBtn" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="afChatPanel"><span aria-hidden="true">💬</span><span id="afChatBtnTxt">اسألنا · Ask us</span></button>
-<section id="afChatPanel" role="dialog" aria-modal="false" aria-label="Abu Fatima assistant" dir="rtl" lang="ar">
+<button id="afChatBtn" type="button" hidden aria-haspopup="dialog" aria-expanded="false" aria-controls="afChatPanel"><span aria-hidden="true">💬</span><span id="afChatBtnTxt">Ask us</span></button>
+<section id="afChatPanel" role="dialog" aria-modal="false" aria-label="Abu Fatima assistant" dir="ltr" lang="en">
   <div class="af-chat-head">
-    <div><b>أبو فاطمة لزينة السيارات</b><small id="afChatSub">مساعد سريع · بركاء مقابل الجسر</small></div>
+    <div><b>Abu Fatima Car Accessories</b><small id="afChatSub">Quick assistant · Barka opposite the bridge</small></div>
     <div class="sp"></div>
-    <div class="af-lang" role="group" aria-label="Language">
-      <button type="button" id="afLangAr" aria-pressed="true">عربي</button>
-      <button type="button" id="afLangEn" aria-pressed="false">EN</button>
-    </div>
     <button type="button" id="afChatClose" aria-label="Close chat">×</button>
   </div>
   <div id="afChatMsgs" aria-live="polite"></div>
   <div id="afChatQuick"></div>
   <form id="afChatForm">
-    <input id="afChatInput" type="text" autocomplete="off" maxlength="300" placeholder="اكتب سؤالك هنا…" aria-label="Your question">
-    <button id="afChatSend" type="submit">إرسال</button>
+    <input id="afChatInput" type="text" autocomplete="off" maxlength="300" placeholder="Type your question…" aria-label="Your question">
+    <button id="afChatSend" type="submit">Send</button>
   </form>
 </section>
 <script>
 (function(){
 "use strict";
 var WA="96894652319";
-var lang="ar";
+var lang="en";
 var T={
- ar:{sub:"مساعد سريع · بركاء مقابل الجسر",ph:"اكتب سؤالك هنا…",send:"إرسال",btn:"اسألنا · Ask us",
-  hello:"السلام عليكم، أهلاً بكم في أبو فاطمة لزينة السيارات، بركاء مقابل الجسر.\nاختر سؤالاً من الأسفل أو اكتب سؤالك، وسأجيبك فوراً.",
-  quick:[["tint","أسعار التظليل"],["services","خدماتنا"],["location","الموقع"],["hours","أوقات العمل"],["contact","تواصل واتساب"],["book","حجز تظليل"]],
-  waBtn:"إرسال السؤال واتساب",waChat:"محادثة واتساب",
-  tint:"أسعار التظليل العازل للحرارة (أمامي أو خلفي، سيدان أو دفع رباعي نفس السعر):\n• أمريكي عزل 98٪ – ضمان 5 سنوات: 25 ر.ع\n• أمريكي عزل 70٪ – ضمان 3 سنوات: 15 ر.ع\n• أمريكي عزل 50٪ – ضمان سنتين: 13 ر.ع\n• أمريكي عزل 30٪ – ضمان سنة: 8 ر.ع\n• ألماني عزل 10٪ – ضمان 6 أشهر: 7 ر.ع\nالأمامي + الخلفي معاً = ضعف السعر. للحجز راسلنا واتساب 94652319.",
-  services:"خدماتنا:\n• تظليل عازل للحرارة\n• إكسسوارات وزينة السيارات\n• إضاءة LED\n• شاشات وأنظمة صوت وستيريو\n• كاميرات خلفية وحساسات مواقف\n• أبواق وكهرباء السيارات\n• عناية وتلميع السيارات\nللسعر والتوفر راسلنا واتساب 94652319.",
-  location:"موقعنا: بركاء، مقابل الجسر، سلطنة عُمان.\nواتساب: 94652319\nاتصال: 77182319",
-  hours:"أوقات العمل:\nالاثنين – الخميس والسبت – الأحد:\n8:00 صباحاً – 1:30 ظهراً\n4:00 عصراً – 11:30 مساءً\nالجمعة: 4:00 عصراً – 11:30 مساءً",
-  contact:"تواصل معنا:\nواتساب: 94652319\nاتصال: 77182319\nبركاء، مقابل الجسر.",
-  book:"لحجز التظليل راسلنا واتساب 94652319 وأخبرنا بنوع السيارة والفيلم المطلوب، أو اختر من قسم التظليل في هذه الصفحة. الحجز والدفع يتم عبر واتساب أو في المحل، لا يوجد دفع إلكتروني.",
-  battery:"عندنا بطاريات سيارات. للسعر المناسب لسيارتك والمقاس المتوفر راسلنا واتساب 94652319 مع نوع السيارة والموديل.",
-  stereo:"عندنا شاشات وأنظمة صوت وستيريو للسيارات. للسعر والتوفر حسب نوع سيارتك راسلنا واتساب 94652319.",
-  camera:"عندنا كاميرات خلفية وحساسات مواقف. للسعر والتركيب حسب سيارتك راسلنا واتساب 94652319.",
-  horn:"عندنا أبواق وكهرباء وإكسسوارات كهربائية للسيارات. للسعر والتوفر راسلنا واتساب 94652319.",
-  seat:"عندنا إكسسوارات داخلية للسيارات. للسعر والتوفر حسب سيارتك راسلنا واتساب 94652319.",
-  led:"عندنا إضاءة LED للسيارات. للسعر والتوفر حسب سيارتك راسلنا واتساب 94652319.",
-  polish:"عندنا منتجات عناية وتلميع للسيارات. للسعر والتوفر راسلنا واتساب 94652319.",
-  price:"أسعار التظليل موجودة عندي، اضغط «أسعار التظليل». لباقي المنتجات السعر حسب السيارة والتوفر، راسلنا واتساب 94652319 وسنرد عليك بالسعر.",
-  thinking:"لحظة من فضلك…",
-  unknown:"شكراً لسؤالك. هذا يحتاج رداً من المحل مباشرة، أرسله لنا واتساب 94652319 وسنرد عليك."},
- en:{sub:"Quick assistant · Barka opposite the bridge",ph:"Type your question…",send:"Send",btn:"Ask us · اسألنا",
+ en:{sub:"Quick assistant · Barka opposite the bridge",ph:"Type your question…",send:"Send",btn:"Ask us",
   hello:"Hello, welcome to Abu Fatima Car Accessories, Barka opposite the bridge.\nTap a question below or type your own, and I will answer right away.",
   quick:[["tint","Tint prices"],["services","Services"],["location","Location"],["hours","Working hours"],["contact","WhatsApp contact"],["book","Book tint"]],
   waBtn:"Send question on WhatsApp",waChat:"Chat on WhatsApp",
@@ -967,20 +943,20 @@ var T={
   unknown:"Thank you for your question. This needs a direct reply from the shop — send it to us on WhatsApp 94652319 and we will answer."}
 };
 var RULES=[
- ["book",/حجز|احجز|موعد|book|booking|appointment/],
- ["tint",/تظليل|عازل|فيلم|زجاج|tint|film|window/],
- ["hours",/وقت|أوقات|ساعة|يفتح|مفتوح|دوام|hours|open|timing|when/],
- ["location",/موقع|عنوان|أين|وين|مكان|location|address|where|map/],
- ["contact",/واتساب|رقم|اتصال|هاتف|تواصل|whatsapp|phone|number|contact|call/],
- ["battery",/بطارية|بطاريات|battery|batteries/],
- ["stereo",/ستيريو|شاشة|شاشات|صوت|سماعة|مسجل|stereo|screen|audio|speaker|android|carplay/],
- ["camera",/كاميرا|حساس|حساسات|مواقف|camera|sensor|parking|reverse/],
- ["horn",/بوق|أبواق|هرن|كهرباء|horn|electrical/],
- ["seat",/مقعد|مقاعد|تلبيس|فرش|داخلي|seat|interior|cover/],
- ["led",/إضاءة|ليد|مصباح|أنوار|led|light|headlight|lamp/],
- ["polish",/تلميع|عناية|تنظيف|شمع|polish|care|clean|wax/],
- ["services",/خدمات|خدمة|عندكم|تبيعون|services|service|offer|sell/],
- ["price",/سعر|أسعار|كم|price|cost|how much/]
+ ["book",/book|booking|appointment/],
+ ["tint",/tint|film|window/],
+ ["hours",/hours|open|timing|when/],
+ ["location",/location|address|where|map/],
+ ["contact",/whatsapp|phone|number|contact|call/],
+ ["battery",/battery|batteries/],
+ ["stereo",/stereo|screen|audio|speaker|android|carplay/],
+ ["camera",/camera|sensor|parking|reverse/],
+ ["horn",/horn|electrical/],
+ ["seat",/seat|interior|cover/],
+ ["led",/led|light|headlight|lamp/],
+ ["polish",/polish|care|clean|wax/],
+ ["services",/services|service|offer|sell/],
+ ["price",/price|cost|how much/]
 ];
 function answerFor(q){
   var s=String(q||"").toLowerCase();
@@ -1001,7 +977,7 @@ function addMsg(text,who,waText){
 function reply(key,question){
   if(key==="unknown"&&question){askWorker(question);return;}
   var wa=null;
-  if(key==="book"||key==="contact")wa=lang==="ar"?"السلام عليكم أبو فاطمة، عندي استفسار.":"Hello Abu Fatima, I have a question.";
+  if(key==="book"||key==="contact")wa="Hello Abu Fatima, I have a question.";
   addMsg(T[lang][key],"bot",wa);
 }
 function askWorker(question){
@@ -1035,16 +1011,12 @@ function renderQuick(){
   });
 }
 function setLang(l){
-  lang=l;panel.dir=(l==="ar"?"rtl":"ltr");panel.lang=l;
-  document.getElementById("afChatSub").textContent=T[l].sub;
-  input.placeholder=T[l].ph;document.getElementById("afChatSend").textContent=T[l].send;
-  document.getElementById("afChatBtnTxt").textContent=T[l].btn;
-  document.getElementById("afLangAr").setAttribute("aria-pressed",l==="ar"?"true":"false");
-  document.getElementById("afLangEn").setAttribute("aria-pressed",l==="en"?"true":"false");
+  lang="en";panel.dir="ltr";panel.lang="en";
+  document.getElementById("afChatSub").textContent=T.en.sub;
+  input.placeholder=T.en.ph;document.getElementById("afChatSend").textContent=T.en.send;
+  document.getElementById("afChatBtnTxt").textContent=T.en.btn;
   renderQuick();
 }
-document.getElementById("afLangAr").addEventListener("click",function(){setLang("ar");});
-document.getElementById("afLangEn").addEventListener("click",function(){setLang("en");});
 function toggle(open){
   panel.classList.toggle("open",open);btn.setAttribute("aria-expanded",open?"true":"false");
   if(open){if(!opened){opened=true;addMsg(T[lang].hello,"bot");}input.focus();}
@@ -1055,11 +1027,9 @@ document.getElementById("afChatClose").addEventListener("click",function(){toggl
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&panel.classList.contains("open"))toggle(false);});
 form.addEventListener("submit",function(e){
   e.preventDefault();var q=input.value.trim();if(!q)return;
-  if(/[\u0600-\u06FF]/.test(q)&&lang!=="ar")setLang("ar");
-  else if(!/[\u0600-\u06FF]/.test(q)&&/[a-z]/i.test(q)&&lang!=="en")setLang("en");
   addMsg(q,"user");input.value="";reply(answerFor(q),q);
 });
-setLang("ar");
+setLang("en");
 btn.hidden=false;
 window.__afFaqAnswerFor=answerFor;
 })();
