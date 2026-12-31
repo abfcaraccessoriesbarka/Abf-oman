@@ -1040,5 +1040,24 @@ btn.hidden=false;
 window.__afFaqAnswerFor=answerFor;
 })();
 </script>
+<!-- GoatCounter free analytics: counts only, no personal data -->
+<script data-goatcounter="https://abf-barka.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  function track(path){
+    if(window.goatcounter && typeof window.goatcounter.count==='function'){
+      window.goatcounter.count({path:path,event:true});
+    }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    var href=a.getAttribute('href')||'';
+    if(a.id==='tintWhatsApp'){ track('tint-booking-click'); }
+    else if(href.indexOf('wa.me/')!==-1){ track('whatsapp-click'); }
+    else if(href.indexOf('tel:')===0){ track('call-click'); }
+  },true);
+})();
+</script>
 </body>
 </html>
