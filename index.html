@@ -869,7 +869,7 @@ update();
   // Continuous loop via the loop attribute; click only follows the home anchor.
 })();
 </script>
-<!-- Abu Fatima free FAQ chat assistant: rule-based, no AI, no API key, no tracking -->
+<!-- Abu Fatima FAQ chat: instant keyword answers, free Cloudflare Worker for unknown questions, WhatsApp fallback -->
 <style>
 #afChatBtn{position:fixed;left:18px;bottom:18px;z-index:61;min-height:56px;padding:0 20px;border-radius:999px;border:1px solid rgba(240,211,139,.85);background:linear-gradient(135deg,#f0d38b,#d7b66a);color:#1a1400;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.55);display:flex;align-items:center;gap:8px}
 #afChatBtn:hover{transform:scale(1.04)}
@@ -943,6 +943,7 @@ var T={
   led:"عندنا إضاءة LED للسيارات. للسعر والتوفر حسب سيارتك راسلنا واتساب 94652319.",
   polish:"عندنا منتجات عناية وتلميع للسيارات. للسعر والتوفر راسلنا واتساب 94652319.",
   price:"أسعار التظليل موجودة عندي، اضغط «أسعار التظليل». لباقي المنتجات السعر حسب السيارة والتوفر، راسلنا واتساب 94652319 وسنرد عليك بالسعر.",
+  thinking:"لحظة من فضلك…",
   unknown:"شكراً لسؤالك. هذا يحتاج رداً من المحل مباشرة، أرسله لنا واتساب 94652319 وسنرد عليك."},
  en:{sub:"Quick assistant · Barka opposite the bridge",ph:"Type your question…",send:"Send",btn:"Ask us · اسألنا",
   hello:"Hello, welcome to Abu Fatima Car Accessories, Barka opposite the bridge.\nTap a question below or type your own, and I will answer right away.",
@@ -962,6 +963,7 @@ var T={
   led:"We have LED lighting for cars. For price and availability for your car, WhatsApp 94652319.",
   polish:"We have car care and polishing products. For price and availability, WhatsApp 94652319.",
   price:"I have the tint prices — tap “Tint prices”. For other products the price depends on your car and availability; WhatsApp 94652319 and we will reply with the price.",
+  thinking:"One moment please…",
   unknown:"Thank you for your question. This needs a direct reply from the shop — send it to us on WhatsApp 94652319 and we will answer."}
 };
 var RULES=[
@@ -997,10 +999,32 @@ function addMsg(text,who,waText){
   msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;
 }
 function reply(key,question){
+  if(key==="unknown"&&question){askWorker(question);return;}
   var wa=null;
-  if(key==="unknown")wa=question||"Hello Abu Fatima, I have a question.";
-  else if(key==="book"||key==="contact")wa=lang==="ar"?"السلام عليكم أبو فاطمة، عندي استفسار.":"Hello Abu Fatima, I have a question.";
+  if(key==="book"||key==="contact")wa=lang==="ar"?"السلام عليكم أبو فاطمة، عندي استفسار.":"Hello Abu Fatima, I have a question.";
   addMsg(T[lang][key],"bot",wa);
+}
+function askWorker(question){
+  var wait=addMsg(T[lang].thinking,"bot");
+  var done=false;
+  function fallback(){if(done)return;done=true;wait.remove();addMsg(T[lang].unknown,"bot",question);}
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=setTimeout(function(){if(ctrl)ctrl.abort();fallback();},15000);
+  fetch("https://abf-assistant.abufathimaoman.workers.dev/",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({message:question,lang:lang}),
+    signal:ctrl?ctrl.signal:undefined
+  }).then(function(r){
+    if(!r.ok)throw new Error("worker");
+    return r.json();
+  }).then(function(data){
+    clearTimeout(timer);
+    if(done)return;
+    var text=data&&typeof data.reply==="string"?data.reply.trim():"";
+    if(!text){fallback();return;}
+    done=true;wait.remove();addMsg(text.slice(0,2000),"bot");
+  }).catch(function(){clearTimeout(timer);fallback();});
 }
 function renderQuick(){
   quick.innerHTML="";
