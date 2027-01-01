@@ -161,7 +161,7 @@ document.getElementById('abfGateForm').addEventListener('submit',async function(
 <div style="margin-top:8px"><label class="f">VAT %</label><input type="number" id="sVat" value="0" style="width:140px"></div>
 <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn green" onclick="saveSale()">💾 Save Sale</button><button class="btn dark" onclick="saveSale(true)">Save + Print</button><button class="btn white" onclick="newSale()">New</button><button class="btn" onclick="saleWhatsAppDraft()">WhatsApp Share</button><span class="help" id="draftNote"></span></div></div>
 <div class="card"><h3 style="margin-top:0">Sales list</h3><input id="qSale" placeholder="🔍 Search…" oninput="renderSales()"><div id="saleRows" style="margin-top:10px"></div></div></section>
-<section id="v-invoice" class="view" style="display:none!important" data-blueprint-hidden="1">
+<section id="v-invoice" class="view">
 <div class="inv-choose no-print">
 <button id="invPickA" onclick="invPick('arabic')"><b>📄 Invoice 1 — Arabic / English</b><span>Vehicle Accessories • Wholesale &amp; Retail • Warranty</span></button>
 <button id="invPickT" onclick="invPick('tint')"><b>🚗 Invoice 2 — Car Tinting</b><span>Car Tinting • Vehicle Accessories • Warranty Coverage</span></button>
@@ -318,7 +318,8 @@ let settings=load(K.set,{name:'ABU FATIMA',vat:0,prefix:'INV-'});
 let forecast=load(K.fore,{});
 /* sample invoices removed 2026-12-29: start empty */
 /* nav */
-const VIEWS=[['home','🏠 Home / Dashboard'],['sale','🧾 New Sale / Invoice (POS)'],['purchases','📥 Purchase'],['expenses','💸 Expenses'],['money','💰 Receipt / Payment'],['stock','📦 Stock'],['party','👥 Customers & Suppliers'],['book','📒 Ledger Book + Daily Ledger'],['daybook','📅 Day Book & Reports'],['forecast','📈 6-Month Plan'],['settings','⚙️ Settings']];
+const VIEWS=[['home','🏠 Home / Dashboard'],['sale','🧾 New Sale / Invoice (POS)'],['invoice','📄 Invoice'],['invoice','📄 Invoice','Invoice Paper Planner','Print with emblem & seal'],
+['purchases','📥 Purchase'],['expenses','💸 Expenses'],['money','💰 Receipt / Payment'],['stock','📦 Stock'],['party','👥 Customers & Suppliers'],['book','📒 Ledger Book + Daily Ledger'],['daybook','📅 Day Book & Reports'],['forecast','📈 6-Month Plan'],['settings','⚙️ Settings']];
 $('nav').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" class="${v[0]==='home'?'on':''}" onclick="go('${v[0]}')">${v[1]}</button>`).join('');
 function go(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.remove('on'));$('v-'+v).classList.add('on');$('pageTitle').textContent=(VIEWS.find(x=>x[0]===v)||[])[1]||v;
  if(v==='home')renderHome();if(v==='sale')renderSales();if(v==='purchases')renderPurs();if(v==='expenses')renderExps();if(v==='money')renderMoney();if(v==='stock')renderStock();if(v==='party')renderParty();if(v==='ledger')renderLedger();if(v==='book'){initBook();renderBook();}if(v==='daybook')renderDay();if(v==='forecast')renderForecast();if(v==='capital')renderCapital();if(v==='assets')renderAssets();if(v==='liabilities')renderLiabilities();if(v==='coa')renderCOA();if(v==='journal')renderJournal();if(v==='gledger')renderGL();if(v==='reports')renderReports();if(v==='invoice')invRender();if(v==='acctdash')renderAcctDash();if(v==='cashbank')renderCashBank();if(v==='partyledger')renderPartyLedger();if(v==='invacct')renderInvAcct();if(v==='trial')renderTrial();if(v==='profit')renderProfit();if(v==='balancesheet')renderBalanceSheet();if(v==='reportcentre')renderReportCentre();if(v==='settings')loadCloudCfg();window.scrollTo(0,0);}
