@@ -1126,4 +1126,155 @@ function exportCSVAll(){downloadCSV('abu-fatima-sales-'+todayStr()+'.csv',[['Inv
 /* restore drafts after load without overwriting a fresh form */
 setTimeout(()=>{restoreInvoiceDraft();restoreSaleDraft();},800);
 </script>
+<script>
+/* Master Design function completion 2027-01-01 — additive only, records/sync preserved */
+(function(){
+"use strict";
+let customers=load('af_customers_v2',[]),suppliers=load('af_suppliers_v2',[]);
+function el(id){return document.getElementById(id)}
+function card(html){const d=document.createElement('div');d.className='card';d.innerHTML=html;return d}
+function ins(sec,node,first){const s=el(sec);if(!s)return;if(first&&s.firstChild)s.insertBefore(node,s.firstChild);else s.appendChild(node)}
+/* HOME: quick buttons, recent invoices, daily routine */
+ins('v-home',card(`<h3 style="margin-top:0">⚡ Quick actions</h3><div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn" onclick="go('sale')">+ Sale</button><button class="btn" onclick="go('purchases')">+ Purchase</button>
+<button class="btn" onclick="go('expenses')">+ Expense</button><button class="btn" onclick="go('money')">+ Receipt / Payment</button>
+<button class="btn" onclick="go('daybook')">📅 Day closing</button></div>
+<h3>🧾 Recent invoices</h3><div id="recentInv"></div>
+<h3>✅ Daily routine</h3><div class="help">Morning: check alerts (low stock / dues) → Sales → Receipts when money comes → Purchase when stock comes → Expenses → Evening: Day Book closing print.</div>`));
+window.renderRecent=function(){const r=el('recentInv');if(!r)return;r.innerHTML=sales.slice(0,5).map(v=>`<div style="display:flex;gap:8px;border-bottom:1px solid var(--line);padding:6px 0"><div style="flex:1"><b>${esc(v.no)}</b> • ${esc(v.customer)}<div class="help">${esc(v.date)} • ${esc(v.status||'')}</div></div><b>${fmt(v.total)}</b><button class="mini" onclick="printById('${v.id}')">Print</button></div>`).join('')||'<div class="help">No invoices yet.</div>'};
+/* SALE: note, discount %, last4, filters, live preview, autoDetectPay */
+const sItems=el('sItems');
+if(sItems){const c=sItems.closest('.card');if(c)c.appendChild(card(`<h3 style="margin-top:0">📝 Sale note &amp; live preview</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">
+<label>Note<input id="sNote" placeholder="Note"></label><label>Discount %<input id="sDiscPct" type="number" step="0.01" placeholder="0"></label>
+<label>Card last 4<input id="sLast4" maxlength="4" placeholder="1234"></label></div>
+<button class="btn" onclick="applyDiscPct()">Apply discount %</button> <button class="btn" onclick="salePreview()">👁 Live preview</button>
+<div id="salePreviewBox" style="margin-top:8px"></div>`))}
+window.applyDiscPct=function(){const p=parseFloat(el('sDiscPct').value)||0;const t=calcSale();const d=el('sDisc');if(d){d.value=(t.sub*p/100).toFixed(3);calcSale();toast('Discount '+p+'% applied')}};
+window.salePreview=function(){const t=calcSale();const rows=[...document.querySelectorAll('#sItems tr')].map(tr=>{const d=tr.querySelector('.d').value,q=tr.querySelector('.q').value,r=tr.querySelector('.r').value;return d?`<tr><td>${esc(d)}</td><td>${q}</td><td>${fmt(+r||0)}</td><td>${fmt((+q||0)*(+r||0))}</td></tr>`:''}).join('');
+el('salePreviewBox').innerHTML=`<div style="border:2px solid var(--line);border-radius:8px;padding:10px"><b>${esc(settings.name||'ABU FATIMA')}</b> • ${esc(el('sCust').value||'Walk-in Customer')}<table style="width:100%">${rows}</table><b>TOTAL ${fmt(t.tot)} R.O.</b><div class="help">${esc(el('sNote').value||'')}</div></div>`};
+window.autoDetectPay=function(){if((el('sAuth').value||el('sTid').value)&&el('sPay').value!=='POS Machine'){el('sPay').value='POS Machine';togglePos();toast('Pay method: POS Machine')}};
+['sAuth','sTid'].forEach(id=>{const n=el(id);if(n)n.addEventListener('input',autoDetectPay)});
+const qSale=el('qSale');
+if(qSale){const w=document.createElement('span');w.innerHTML=` <select id="qPay" onchange="renderSales()"><option value="">All pay</option><option>Cash</option><option>POS Machine</option><option>Bank Transfer</option><option>Thawani Link</option><option>Credit</option></select>
+<select id="qStatus" onchange="renderSales()"><option value="">All status</option><option>Paid</option><option>Partial</option><option>Unpaid</option></select>`;
+qSale.after(w)}
+const _renderSales=renderSales;
+window.renderSales=function(){_renderSales();const p=el('qPay')?.value,st=el('qStatus')?.value;if(!p&&!st)return;
+const q=(el('qSale').value||'').toLowerCase();const list=sales.filter(v=>(!q||(v.no+' '+v.customer).toLowerCase().includes(q))&&(!p||v.pay===p)&&(!st||v.status===st));
+el('saleRows').innerHTML=list.map(v=>`<div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0"><div style="flex:1"><b>${esc(v.no)}</b> • ${esc(v.customer)}<div class="help">${esc(v.date)} • ${esc(v.pay)} • ${esc(v.status)}</div></div><b>${fmt(v.total)}</b><button class="mini" onclick="printById('${v.id}')">Print</button><button class="mini" onclick="shareSaleWhatsApp('${v.id}')">WhatsApp</button><button class="mini" onclick="editSaleToForm('${v.id}')">Edit</button><button class="mini" onclick="duplicateSaleToForm('${v.id}')">Duplicate</button><button class="mini del" onclick="delSale('${v.id}')">Del</button></div>`).join('')||'<div class="help">No sales.</div>'};
+/* print with shop settings + warranty terms */
+window.printInvoice=function(v){const rows=(v.items||[]).map((it,i)=>`<tr><td>${i+1}</td><td>${esc(it.d)}</td><td>${it.q}</td><td>${fmt(it.r)}</td><td>${fmt(it.q*it.r)}</td></tr>`).join('');
+el('printArea').style.display='block';el('printArea').innerHTML=`<h2>${esc(settings.name||'ABU FATIMA')}</h2><p>${esc(settings.location||'Barka, Oman')} ${esc(settings.phone||'')}</p><h3>INVOICE ${esc(v.no)}</h3><p>${esc(v.date)} • ${esc(v.customer)} ${esc(v.phone||'')} • ${esc(v.pay)} • ${esc(v.status)}</p><table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%"><tr><th>#</th><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>${rows}</table><p>Subtotal ${fmt(v.subtotal||v.total)} • Discount ${fmt(v.discount||0)} • VAT ${fmt(v.vat||0)}</p><h3>TOTAL ${fmt(v.total)} R.O.</h3><p><b>OUR WARRANTY COVERAGE / WARRANTY TERMS:</b> Warranty as marked on the invoice for the item/service supplied. Keep this invoice for warranty claims.</p><p>${esc(settings.thanks||'Thank you for your business.')} ${esc(settings.footer||'')}</p>`;window.print();el('printArea').style.display='none'};
+/* PURCHASE note + edit/delete with stock reversal */
+ins('v-purchases',card(`<label>Purchase note<input id="pNote" placeholder="Note"></label>`));
+window.delPur=function(id){if(!confirm('Delete purchase? Stock will be reduced back.'))return;const v=purs.find(x=>x.id===id);if(v)(v.items||[]).forEach(it=>{const s=stock.find(x=>x.name.toLowerCase()===String(it.d).toLowerCase());if(s)s.net=Math.max((s.net||0)-(+it.q||0),0)});purs=purs.filter(x=>x.id!==id);save(K.stock,stock);save(K.pur,purs);renderPurs();autoCloudSave();toast('Purchase deleted')};
+window.editPur=function(id){const v=purs.find(x=>x.id===id);if(!v)return;el('pDate').value=v.date;el('pSup').value=v.supplier;el('pPaid').value=v.paid;el('pItems').innerHTML='';(v.items||[]).forEach(it=>{addPurRow();const tr=el('pItems').lastChild;tr.querySelector('.d').value=it.d;tr.querySelector('.q').value=it.q;tr.querySelector('.r').value=it.r});calcPur();delPurSilent(id);toast('Loaded — edit and Save Purchase')};
+function delPurSilent(id){const v=purs.find(x=>x.id===id);if(v)(v.items||[]).forEach(it=>{const s=stock.find(x=>x.name.toLowerCase()===String(it.d).toLowerCase());if(s)s.net=Math.max((s.net||0)-(+it.q||0),0)});purs=purs.filter(x=>x.id!==id);save(K.stock,stock);save(K.pur,purs)}
+const _renderPurs=renderPurs;
+window.renderPurs=function(){_renderPurs();el('purRows').innerHTML=purs.map(v=>`<div style="display:flex;gap:8px;border-bottom:1px solid var(--line);padding:8px 0"><div style="flex:1"><b>${esc(v.date)}</b> • ${esc(v.supplier)}<div class="help">Paid ${fmt(v.paid)} • Due ${fmt(v.due)} ${esc(v.note||'')}</div></div><b>${fmt(v.total)}</b><button class="mini" onclick="editPur('${v.id}')">Edit</button><button class="mini del" onclick="delPur('${v.id}')">Del</button></div>`).join('')||'<div class="help">No purchases.</div>'};
+/* EXPENSES mode + edit + monthly summary */
+const eCat=el('eCat');if(eCat){const l=document.createElement('label');l.innerHTML=`Mode<select id="eMode"><option>Cash</option><option>Bank</option><option>Card</option><option>Other</option></select>`;eCat.closest('label')?.after(l)}
+window.editExp=function(id){const v=exps.find(x=>x.id===id);if(!v)return;el('eDate').value=v.date;el('eCat').value=v.cat;el('eAmt').value=v.amt;el('eNote').value=v.note||'';if(el('eMode'))el('eMode').value=v.mode||'Cash';exps=exps.filter(x=>x.id!==id);save(K.exp,exps);renderExps();toast('Loaded — edit and Save Expense')};
+const _saveExpense=saveExpense;
+window.saveExpense=function(){const before=exps.length;_saveExpense();if(exps.length>before&&el('eMode')){exps[0].mode=el('eMode').value;save(K.exp,exps);renderExps()}};
+const _renderExps=renderExps;
+window.renderExps=function(){_renderExps();const mk=todayStr().slice(0,7);const m=exps.filter(x=>(x.date||'').startsWith(mk));const byCat={};m.forEach(x=>byCat[x.cat]=(byCat[x.cat]||0)+x.amt);
+el('expRows').innerHTML=`<div class="help">This month (${mk}): <b>${fmt(m.reduce((a,x)=>a+x.amt,0))} R.O.</b> ${Object.entries(byCat).map(([k,v])=>esc(k)+' '+fmt(v)).join(' • ')}</div>`+exps.map(v=>`<div style="display:flex;gap:8px;border-bottom:1px solid var(--line);padding:8px 0"><div style="flex:1"><b>${esc(v.cat)}</b> ${esc(v.note||'')}<div class="help">${esc(v.date)} • ${esc(v.mode||'Cash')}</div></div><b>${fmt(v.amt)}</b><button class="mini" onclick="editExp('${v.id}')">Edit</button><button class="mini del" onclick="delExp('${v.id}')">✕</button></div>`).join('')};
+/* MONEY edit/delete/search */
+ins('v-money',card(`<input id="qMoney" placeholder="🔍 Search collections…" oninput="renderMoney()">`));
+window.delMoney=function(id){if(!confirm('Delete entry?'))return;money=money.filter(x=>x.id!==id);save(K.money,money);renderMoney();autoCloudSave()};
+window.editMoney=function(id){const v=money.find(x=>x.id===id);if(!v)return;el('mDate').value=v.date;el('mType').value=v.type;el('mParty').value=v.party||'';el('mAmt').value=v.amt;el('mNote').value=v.note||'';money=money.filter(x=>x.id!==id);save(K.money,money);renderMoney();toast('Loaded — edit and Save')};
+window.renderMoney=function(){const q=(el('qMoney')?.value||'').toLowerCase();const list=money.filter(v=>!q||(v.type+' '+(v.party||'')+' '+(v.note||'')).toLowerCase().includes(q));
+el('moneyRows').innerHTML=list.slice(0,60).map(v=>`<div style="display:flex;gap:8px;border-bottom:1px solid var(--line);padding:8px 0"><div style="flex:1">${esc(v.type)} • ${esc(v.party||'')}<div class="help">${esc(v.date)} ${esc(v.note||'')}</div></div><b>${fmt(v.amt)}</b><button class="mini" onclick="editMoney('${v.id}')">Edit</button><button class="mini del" onclick="delMoney('${v.id}')">✕</button></div>`).join('')||'<div class="help">No collections.</div>'};
+/* STOCK rate, import file, price list, reset form */
+ins('v-stock',card(`<h3 style="margin-top:0">🛒 Products / Price list &amp; import</h3>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="renderProducts()">Price list</button>
+<label class="btn" style="cursor:pointer">⬆ Import stock file (CSV/JSON)<input type="file" accept=".csv,.json,.txt" style="display:none" onchange="loadStockFile(this)"></label>
+<button class="btn" onclick="resetStockForm()">Reset form</button></div><div id="priceList" style="margin-top:8px"></div>`));
+window.resetStockForm=function(){['stSl','stName','stBrand','stCat','stNet','stCost'].forEach(id=>{if(el(id))el(id).value=''})};
+window.renderProducts=function(){el('priceList').innerHTML=`<table style="width:100%"><tr><th>Product</th><th>Category</th><th>Rate R.O.</th><th>NET</th></tr>${stock.slice(0,100).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.cat||'')}</td><td>${fmt(p.rate||p.cost||0)}</td><td>${p.net||0}</td></tr>`).join('')}</table><div class="help">Showing first 100 of ${stock.length}. Rate = selling rate if set, else cost.</div>`};
+window.loadStockFile=function(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{let rows=[];const t=String(r.result);
+if(t.trim().startsWith('[')||t.trim().startsWith('{')){const d=JSON.parse(t);rows=Array.isArray(d)?d:(d.stock||d.products||[])}
+else{const lines=t.split(/\r?\n/).filter(Boolean);const head=lines[0].toLowerCase().split(',').map(s=>s.trim());rows=lines.slice(1).map(l=>{const c=l.split(',');const o={};head.forEach((h,i)=>o[h]=c[i]);return{name:o.name||o.product||c[0],brand:o.brand||'-',cat:o.category||o.cat||'General',net:parseFloat(o.net_qty||o.net||o.qty)||0,cost:parseFloat(o.cost)||0,rate:parseFloat(o.rate)||0}})}
+let added=0,updated=0;rows.forEach(x=>{if(!x.name)return;const s=stock.find(p=>p.name.toLowerCase()===String(x.name).toLowerCase());
+if(s){s.net=+x.net||s.net;s.cost=+x.cost||s.cost;if(x.rate)s.rate=+x.rate;updated++}else{stock.push({sl:stock.length+1,name:x.name,brand:x.brand||'-',cat:x.cat||x.category||'General',qty:+x.net||0,net:+x.net||0,cost:+x.cost||0,rate:+x.rate||0});added++}});
+save(K.stock,stock);renderStock();autoCloudSave();toast('Stock import: '+added+' added, '+updated+' updated')}catch(e){toast('Import failed — check file format')}};r.readAsText(f)};
+/* PARTY: customers/suppliers CRUD, quick receipt/pay, statement */
+ins('v-party',card(`<h3 style="margin-top:0">👥 Customers &amp; Suppliers</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+<label>Type<select id="ptyType"><option>Customer</option><option>Supplier</option></select></label>
+<label>Name<input id="ptyName" placeholder="Name"></label><label>Phone<input id="ptyPhone" placeholder="Phone"></label>
+<label>Note<input id="ptyNote" placeholder="Note"></label></div>
+<button class="btn" onclick="savePartyPerson()">💾 Save</button> <button class="btn" onclick="resetPartyForm()">Reset</button>
+<input id="qParty" placeholder="🔍 Search customers / suppliers…" oninput="renderParty()" style="margin-top:8px">
+<div id="partyPeople" style="margin-top:8px"></div>`),true);
+window.resetPartyForm=function(){['ptyName','ptyPhone','ptyNote'].forEach(id=>el(id).value='');window.__editParty=null};
+window.savePartyPerson=function(){const name=el('ptyName').value.trim();if(!name){toast('Enter name');return}
+const obj={id:window.__editParty||uid(),name,phone:el('ptyPhone').value.trim(),note:el('ptyNote').value.trim()};
+const list=el('ptyType').value==='Customer'?customers:suppliers;const ix=list.findIndex(x=>x.id===obj.id);
+if(ix>=0)list[ix]=obj;else list.unshift(obj);
+save('af_customers_v2',customers);save('af_suppliers_v2',suppliers);resetPartyForm();renderParty();toast('Saved')};
+window.editPartyPerson=function(type,id){const list=type==='Customer'?customers:suppliers;const v=list.find(x=>x.id===id);if(!v)return;el('ptyType').value=type;el('ptyName').value=v.name;el('ptyPhone').value=v.phone||'';el('ptyNote').value=v.note||'';window.__editParty=id};
+window.delPartyPerson=function(type,id){if(!confirm('Delete?'))return;if(type==='Customer'){customers=customers.filter(x=>x.id!==id);save('af_customers_v2',customers)}else{suppliers=suppliers.filter(x=>x.id!==id);save('af_suppliers_v2',suppliers)}renderParty()};
+window.useCustomer=function(name,phone){go('sale');el('sCust').value=name;el('sPhone').value=phone||'';toast('Customer loaded to sale')};
+window.quickReceipt=function(name){go('money');el('mType').value='Receipt from customer';el('mParty').value=name;el('mAmt').focus()};
+window.quickPay=function(name){go('money');el('mType').value='Payment to supplier';el('mParty').value=name;el('mAmt').focus()};
+window.partyStatement=function(name){const rows=sales.filter(s=>s.customer===name).map(s=>`<tr><td>${esc(s.date)}</td><td>${esc(s.no)}</td><td>${fmt(s.total)}</td><td>${esc(s.status)}</td></tr>`).join('');
+const rec=money.filter(m=>m.party===name).map(m=>`<tr><td>${esc(m.date)}</td><td>${esc(m.type)}</td><td>${fmt(m.amt)}</td><td></td></tr>`).join('');
+el('printArea').style.display='block';el('printArea').innerHTML=`<h2>${esc(settings.name||'ABU FATIMA')} — Statement</h2><h3>${esc(name)}</h3><table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%"><tr><th>Date</th><th>Ref</th><th>Amount R.O.</th><th>Status</th></tr>${rows}${rec}</table>`;window.print();el('printArea').style.display='none'};
+const _renderParty=renderParty;
+window.renderParty=function(){_renderParty();const d=partyDues();
+el('custRows').innerHTML=d.cust.map(x=>`<div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b>${esc(x[0])}</b><div class="help">${fmt(x[1])} R.O. due</div></div><button class="mini" onclick="quickReceipt('${esc(x[0]).replace(/'/g,"\\'")}')">Receipt</button><button class="mini" onclick="partyStatement('${esc(x[0]).replace(/'/g,"\\'")}')">Statement</button></div>`).join('')||'<div class="help">No dues.</div>';
+el('supRows').innerHTML=d.sup.map(x=>`<div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b>${esc(x[0])}</b><div class="help">You owe ${fmt(x[1])}</div></div><button class="mini" onclick="quickPay('${esc(x[0]).replace(/'/g,"\\'")}')">Pay</button><button class="mini" onclick="partyStatement('${esc(x[0]).replace(/'/g,"\\'")}')">Statement</button></div>`).join('')||'<div class="help">No dues.</div>';
+const q=(el('qParty')?.value||'').toLowerCase();
+const people=[...customers.map(x=>({...x,type:'Customer'})),...suppliers.map(x=>({...x,type:'Supplier'}))].filter(x=>!q||(x.name+' '+(x.phone||'')).toLowerCase().includes(q));
+el('partyPeople').innerHTML=`<div class="help">${customers.length} customers • ${suppliers.length} suppliers</div>`+people.map(x=>`<div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)"><div style="flex:1"><b>${esc(x.name)}</b> <span class="help">${x.type} ${esc(x.phone||'')} ${esc(x.note||'')}</span></div>${x.type==='Customer'?`<button class="mini" onclick="useCustomer('${esc(x.name).replace(/'/g,"\\'")}','${esc(x.phone||'')}')">Use in sale</button>`:''}<button class="mini" onclick="editPartyPerson('${x.type}','${x.id}')">Edit</button><button class="mini del" onclick="delPartyPerson('${x.type}','${x.id}')">✕</button></div>`).join('')};
+/* LEDGER summary inside Ledger Book */
+ins('v-book',card(`<h3 style="margin-top:0">📒 Ledger Summary (party-wise)</h3><div id="ledgerSummary2"></div>`));
+window.renderLedgerSummary=function(){const names=[...new Set([...sales.map(s=>s.customer),...purs.map(p=>p.supplier),...money.map(m=>m.party),...daily.map(d=>d.party)].filter(Boolean))];
+el('ledgerSummary2').innerHTML=`<table style="width:100%"><tr><th>Party</th><th>Debit</th><th>Credit</th><th>Balance</th></tr>${names.map(n=>{const dr=sales.filter(s=>s.customer===n).reduce((a,x)=>a+x.total,0)+daily.filter(d=>d.party===n).reduce((a,x)=>a+(x.debit||0),0);
+const cr=money.filter(m=>m.party===n&&String(m.type).startsWith('Receipt')).reduce((a,x)=>a+x.amt,0)+daily.filter(d=>d.party===n).reduce((a,x)=>a+(x.credit||0),0);
+return`<tr><td><b>${esc(n)}</b></td><td>${fmt(dr)}</td><td>${fmt(cr)}</td><td><b>${fmt(dr-cr)}</b></td></tr>`}).join('')}</table>`};
+/* DAY BOOK cash detail + monthly P&L print */
+ins('v-daybook',card(`<button class="btn" onclick="printMonthlyPL()">🖨 Print Monthly P&amp;L</button> <button class="btn" onclick="renderDay()">🔄 Refresh</button><div id="cashDayBox" style="margin-top:8px"></div>`));
+window.printMonthlyPL=function(){const mk=el('dbMonth').value||todayStr().slice(0,7);const ms=sales.filter(x=>(x.date||'').startsWith(mk)).reduce((a,x)=>a+x.total,0),mp=purs.filter(x=>(x.date||'').startsWith(mk)).reduce((a,x)=>a+x.total,0),me=exps.filter(x=>(x.date||'').startsWith(mk)).reduce((a,x)=>a+x.amt,0);
+el('printArea').style.display='block';el('printArea').innerHTML=`<h2>${esc(settings.name||'ABU FATIMA')} — Monthly P&amp;L ${esc(mk)}</h2><p>Sales ${fmt(ms)} − Purchases ${fmt(mp)} − Expenses ${fmt(me)} = <b>Profit ${fmt(ms-mp-me)} R.O.</b></p>`;window.print();el('printArea').style.display='none'};
+const _renderDay=renderDay;
+window.renderDay=function(){_renderDay();const ds=el('dbDate').value||todayStr();const cashIn=sales.filter(x=>x.date===ds&&x.status==='Paid').reduce((a,x)=>a+x.total,0)+money.filter(m=>m.date===ds&&String(m.type).startsWith('Receipt')).reduce((a,x)=>a+x.amt,0);
+const cashOut=purs.filter(x=>x.date===ds).reduce((a,x)=>a+(x.paid||0),0)+exps.filter(x=>x.date===ds).reduce((a,x)=>a+x.amt,0)+money.filter(m=>m.date===ds&&String(m.type).startsWith('Payment')).reduce((a,x)=>a+x.amt,0);
+if(el('cashDayBox'))el('cashDayBox').innerHTML=`<b>Cash day ${esc(ds)}:</b> In ${fmt(cashIn)} • Out ${fmt(cashOut)} • Net ${fmt(cashIn-cashOut)} R.O.`};
+/* SETTINGS shop form + PIN controls + copy script note */
+ins('v-settings',card(`<h3 style="margin-top:0">🏪 Shop settings (prints on bill)</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">
+<label>Shop name<input id="setName"></label><label>Phone<input id="setPhone"></label><label>Location<input id="setLoc"></label>
+<label>Postal / PO Box<input id="setPostal"></label><label>CR No<input id="setCR"></label><label>Tax / VAT %<input id="setVat" type="number" step="0.01"></label>
+<label>Invoice prefix<input id="setPrefix"></label><label>Next invoice no<input id="setNext" type="number"></label>
+<label>Thanks line<input id="setThanks"></label><label>Footer<input id="setFooter"></label></div>
+<button class="btn" onclick="saveShopSettings()">💾 Save shop settings</button>
+<h3>🔒 PIN</h3><div id="pinStatus" class="help"></div>
+<button class="btn" onclick="lockNow()">Lock now</button> <button class="btn" onclick="removePin()">Remove PIN</button>
+<h3>☁️ Sheet script</h3><button class="btn" onclick="copySheetScript()">📋 Copy setup steps</button>`),true);
+window.loadShopSettings=function(){const m={setName:settings.name||'ABU FATIMA',setPhone:settings.phone||'',setLoc:settings.location||'Barka, Oman',setPostal:settings.postal||'',setCR:settings.cr||'',setVat:settings.vat||0,setPrefix:settings.prefix||'INV-',setNext:settings.nextNo||'',setThanks:settings.thanks||'',setFooter:settings.footer||''};
+Object.entries(m).forEach(([id,v])=>{if(el(id))el(id).value=v});if(el('pinStatus'))el('pinStatus').textContent=getPin()?'PIN is set on this device.':'No PIN set on this device.'};
+window.saveShopSettings=function(){Object.assign(settings,{name:el('setName').value.trim()||'ABU FATIMA',phone:el('setPhone').value.trim(),location:el('setLoc').value.trim(),postal:el('setPostal').value.trim(),cr:el('setCR').value.trim(),vat:parseFloat(el('setVat').value)||0,prefix:el('setPrefix').value.trim()||'INV-',nextNo:parseInt(el('setNext').value)||'',thanks:el('setThanks').value.trim(),footer:el('setFooter').value.trim()});
+save(K.set,settings);toast('Shop settings saved');autoCloudSave()};
+window.removePin=function(){if(!confirm('Remove PIN on this device?'))return;try{localStorage.removeItem(K.pin)}catch(e){}loadShopSettings();toast('PIN removed')};
+window.copySheetScript=function(){const t='Sheet → Extensions → Apps Script → paste accounts-sync.gs (safe version, set SYNC_SECRET + SHEET_ID in Script Properties) → Deploy → Web app (Me / Anyone) → paste /exec URL in Settings → Push now.';
+if(navigator.clipboard)navigator.clipboard.writeText(t);toast('Setup steps copied')};
+/* PIN keypad */
+const pinLock=el('pinLock');
+if(pinLock&&!el('pinPad')){const pad=document.createElement('div');pad.id='pinPad';pad.style.cssText='display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;margin-top:12px';
+pad.innerHTML=[1,2,3,4,5,6,7,8,9,'C',0,'⌫'].map(k=>`<button class="btn" onclick="pinPress('${k}')">${k}</button>`).join('');pinLock.appendChild(pad)}
+window.pinPress=function(k){const i=el('pinEntry');if(!i)return;if(k==='C')i.value='';else if(k==='⌫')i.value=i.value.slice(0,-1);else if(i.value.length<4)i.value+=k;if(i.value.length===4)tryUnlock()};
+/* hook renders */
+const _go=go;
+window.go=function(v){_go(v);if(v==='home')renderRecent();if(v==='book'){renderLedgerSummary();if(typeof renderDaily==='function'&&el('dailyRows'))renderDaily()}if(v==='settings')loadShopSettings()};
+renderRecent();loadShopSettings();
+})();
+/* attach extra fields on save */
+(function(){const _ss=saveSale;window.saveSale=function(p){const n=sales.length;_ss(p);if(sales.length>n){sales[0].note=document.getElementById('sNote')?.value||'';sales[0].last4=document.getElementById('sLast4')?.value||'';save(K.sale,sales)}};
+const _sp=savePurchase;window.savePurchase=function(){const n=purs.length;_sp();if(purs.length>n){purs[0].note=document.getElementById('pNote')?.value||'';save(K.pur,purs);renderPurs()}};})();
+
+</script>
 </body></html>
