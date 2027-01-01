@@ -120,31 +120,31 @@ document.getElementById('abfGateForm').addEventListener('submit',async function(
 <div style="font-size:13px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:12px"><span id="dashCloudText">☁️ checking…</span> <button class="mini" onclick="cloudSyncNow()">Sync now</button> <button class="mini" onclick="go('settings')">Settings</button> <span class="help">Sheet: <a href="https://docs.google.com/spreadsheets/d/1lAdd-vuFWdudHkxWgbdwwjFcJWj_0ER47TsHxhyYyik/edit" target="_blank">My App - Accounts (Abu-Fatima-INVENTORY)</a></span></div>
 
 <section id="v-home" class="view on">
-<div class="grid g4" id="kpis"></div>
+<div class="grid g4" id="kpis"></div><div id="homeAlerts" style="margin:10px 0"></div>
 <div class="help" style="margin:8px 0 14px">👇 All accounts are in the boxes below — click a box to open that page. All data can be pushed to / pulled from the Google Sheet (Settings).</div>
 <div class="grid g3" id="boxGrid"></div>
 <div class="grid g2" style="margin-top:12px">
 <div class="card"><h3 style="margin-top:0">📅 Last 6 months — Actual</h3><div id="sixActual"></div></div>
 </div>
 </section>
-<section id="v-acctdash" class="view"><div class="card"><div class="help">OWNER FINANCE OVERVIEW</div><h3 style="margin-top:0">Accounting Dashboard</h3><div class="help">ABF Car Accessories · Barka, Oman · live figures from your records</div>
+<section id="v-acctdash" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><div class="help">OWNER FINANCE OVERVIEW</div><h3 style="margin-top:0">Accounting Dashboard</h3><div class="help">ABF Car Accessories · Barka, Oman · live figures from your records</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn white" onclick="go('reportcentre')">View reports</button><button class="btn primary" onclick="go('money')">＋ Record transaction</button></div>
 <div id="acctDashOut" style="margin-top:14px"></div></div></section>
-<section id="v-coa" class="view"><div class="card"><h3 style="margin-top:0">🗂️ Chart of Accounts &amp; Opening Balances</h3>
+<section id="v-coa" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><h3 style="margin-top:0">🗂️ Chart of Accounts &amp; Opening Balances</h3>
 <div class="help">Standard accounts for this one shop. Enter opening balances <b>as of the date your records start</b> (opening cash, bank, stock, capital, loans, customer dues, supplier dues). Do not enter opening dues for sales/purchases already recorded in the app, or they will count twice. Assets/expenses/inventory are normally Debit; liabilities/capital/income are Credit. When opening Debit total = Credit total, the Trial Balance will agree.</div>
 <div class="grid g3" style="margin-top:10px"><div><label class="f">Opening balances as of date</label><input type="date" id="coaOpenDate"></div></div>
 <div id="coaRows" style="margin-top:12px"></div>
 <button class="btn green" style="margin-top:12px" onclick="saveOpening()">💾 Save Opening Balances</button></div></section>
-<section id="v-gledger" class="view"><div class="card"><h3 style="margin-top:0">📚 General Ledger</h3>
+<section id="v-gledger" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><h3 style="margin-top:0">📚 General Ledger</h3>
 <div class="grid g3"><div><label class="f">Account</label><select id="glAcct" onchange="renderGL()"></select></div><div><label class="f">From</label><input type="date" id="glFrom" onchange="renderGL()"></div><div><label class="f">To</label><input type="date" id="glTo" onchange="renderGL()"></div></div>
 <div style="display:flex;gap:8px;margin-top:10px"><button class="btn primary" onclick="renderGL()">Show Ledger</button><button class="btn dark" onclick="window.print()">🖨 Print</button></div>
 <div id="glOut" style="margin-top:14px"></div></div></section>
-<section id="v-partyledger" class="view"><div class="card"><div class="help">CUSTOMER &amp; SUPPLIER CONTROL</div><h3 style="margin-top:0">Party Ledger</h3><div class="help">Customer receivables and supplier payables</div>
+<section id="v-partyledger" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><div class="help">CUSTOMER &amp; SUPPLIER CONTROL</div><h3 style="margin-top:0">Party Ledger</h3><div class="help">Customer receivables and supplier payables</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" onclick="go('money')">＋ Add party / receipt / payment</button></div>
 <div class="grid g2" style="margin-top:10px"><div><label class="f">Search party</label><input id="plSearch" oninput="renderPartyLedger()" placeholder="Search…"></div><div><label class="f">Type</label><select id="plKind" onchange="renderPartyLedger()"><option value="">Customers &amp; suppliers</option><option>Customer</option><option>Supplier</option></select></div></div>
 <div id="partyLedgerOut" style="margin-top:14px"></div></div></section>
 <section id="v-party" class="view"><div class="grid g2"><div class="card"><h3 style="margin-top:0">👥 Customers owe you</h3><div id="custRows"></div></div><div class="card"><h3 style="margin-top:0">🚚 Suppliers you owe</h3><div id="supRows"></div></div></div></section>
-<section id="v-journal" class="view"><div class="card"><h3 style="margin-top:0">📓 Journal Entries (double entry)</h3>
+<section id="v-journal" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><h3 style="margin-top:0">📓 Journal Entries (double entry)</h3>
 <div class="help">For adjustments and anything not covered by Sales/Purchases/Expenses: e.g. Debit Rent Expense, Credit Cash. Total Debit must equal total Credit before saving.</div>
 <input type="hidden" id="jId"><div class="grid g3" style="margin-top:10px"><div><label class="f">Date</label><input type="date" id="jDate"></div><div><label class="f">Narration</label><input id="jNarr" placeholder="Why this entry?"></div></div>
 <table style="margin-top:12px"><thead><tr><th>Account</th><th style="width:140px">Debit</th><th style="width:140px">Credit</th><th></th></tr></thead><tbody id="jLines"></tbody></table>
@@ -159,9 +159,9 @@ document.getElementById('abfGateForm').addEventListener('submit',async function(
 <button class="mini" onclick="addSaleRow()">+ Add item</button>
 <div style="text-align:right;margin-top:8px">Subtotal <b id="sSub">0.000</b> • Discount <b id="sDiscT">0.000</b> • VAT <b id="sVatT">0.000</b><br><span style="font-size:18px">TOTAL <b id="sTot">0.000 R.O.</b></span></div>
 <div style="margin-top:8px"><label class="f">VAT %</label><input type="number" id="sVat" value="0" style="width:140px"></div>
-<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn green" onclick="saveSale()">💾 Save Sale</button><button class="btn dark" onclick="saveSale(true)">Save + Print</button><button class="btn white" onclick="newSale()">New</button></div></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn green" onclick="saveSale()">💾 Save Sale</button><button class="btn dark" onclick="saveSale(true)">Save + Print</button><button class="btn white" onclick="newSale()">New</button><button class="btn" onclick="saleWhatsAppDraft()">WhatsApp Share</button><span class="help" id="draftNote"></span></div></div>
 <div class="card"><h3 style="margin-top:0">Sales list</h3><input id="qSale" placeholder="🔍 Search…" oninput="renderSales()"><div id="saleRows" style="margin-top:10px"></div></div></section>
-<section id="v-invoice" class="view">
+<section id="v-invoice" class="view" style="display:none!important" data-blueprint-hidden="1">
 <div class="inv-choose no-print">
 <button id="invPickA" onclick="invPick('arabic')"><b>📄 Invoice 1 — Arabic / English</b><span>Vehicle Accessories • Wholesale &amp; Retail • Warranty</span></button>
 <button id="invPickT" onclick="invPick('tint')"><b>🚗 Invoice 2 — Car Tinting</b><span>Car Tinting • Vehicle Accessories • Warranty Coverage</span></button>
@@ -169,7 +169,7 @@ document.getElementById('abfGateForm').addEventListener('submit',async function(
 <div class="inv-tools no-print">
 <button class="btn primary" onclick="invAddRow()">＋ Add Row</button>
 <button class="btn" id="invSealBtn" onclick="invToggleSeal()">🔵 Add Company Seal</button>
-<button class="btn dark" onclick="invPrint()">🖨 Print Invoice</button>
+<button class="btn green" onclick="invSaveSale()">💾 Save to Sales + Stock</button><button class="btn dark" onclick="invSaveSale(true)">Save + Print</button><button class="btn" onclick="invWhatsApp()">WhatsApp Share</button><button class="btn dark" onclick="invPrint()">🖨 Print Invoice</button>
 <button class="btn" onclick="invClear()">Clear</button>
 </div>
 <div id="invSheet"></div>
@@ -187,7 +187,7 @@ document.getElementById('abfGateForm').addEventListener('submit',async function(
 <div class="grid g3"><div><label class="f">Date</label><input type="date" id="mDate"></div><div><label class="f">Type</label><select id="mType"><option>Receipt from customer</option><option>Payment to supplier</option><option>Owner cash IN</option><option>Owner cash OUT</option></select></div><div><label class="f">Party</label><input id="mParty" list="partyList"></div></div>
 <div class="grid g2" style="margin-top:8px"><div><label class="f">Amount R.O.</label><input type="number" id="mAmt" step="0.001"></div><div><label class="f">Method / Note</label><input id="mNote"></div></div>
 <button class="btn green" style="margin-top:10px" onclick="saveMoney()">💾 Save</button></div><div class="card"><h3 style="margin-top:0">Collections</h3><div id="moneyRows"></div></div></section>
-<section id="v-cashbank" class="view"><div class="card"><div class="help">TREASURY MANAGEMENT</div><h3 style="margin-top:0">Cash &amp; Bank</h3><div class="help">Cash book and bank account balances</div>
+<section id="v-cashbank" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><div class="help">TREASURY MANAGEMENT</div><h3 style="margin-top:0">Cash &amp; Bank</h3><div class="help">Cash book and bank account balances</div>
 <div class="grid g3" style="margin-top:10px"><div><label class="f">Transfer date</label><input type="date" id="cbDate"></div><div><label class="f">Direction</label><select id="cbDir"><option value="c2b">Cash → Bank (NBO)</option><option value="b2c">Bank (NBO) → Cash</option></select></div><div><label class="f">Amount OMR</label><input type="number" id="cbAmt" step="0.001"></div></div>
 <button class="btn primary" style="margin-top:10px" onclick="saveCashTransfer()">＋ Transfer</button>
 <div id="cashBankOut" style="margin-top:14px"></div></div></section>
@@ -198,14 +198,14 @@ document.getElementById('abfGateForm').addEventListener('submit',async function(
 <div class="grid g3" style="margin-top:8px"><div><label class="f">Category</label><input id="stCat"></div><div><label class="f">NET QTY</label><input type="number" id="stNet" value="0"></div><div><label class="f">u.Cost</label><input type="number" id="stCost" step="0.001" value="0"></div></div>
 <input type="hidden" id="stSl"><button class="btn primary" style="margin-top:8px" onclick="saveStock()">Save stock item</button> <button class="btn white" onclick="exportStockCSV()">⬇ Export CSV</button>
 <div style="overflow:auto;max-height:520px;margin-top:12px"><table><thead><tr><th>Sl</th><th>Product Name</th><th>Brand</th><th>Category</th><th>NET</th><th>u.Cost</th><th>Value</th><th></th></tr></thead><tbody id="stockRows"></tbody></table></div><div class="help" id="stockFoot"></div></div></section>
-<section id="v-invacct" class="view"><div class="card"><div class="help">STOCK VALUATION</div><h3 style="margin-top:0">Inventory Accounting</h3><div class="help">Stock asset and movement overview</div>
+<section id="v-invacct" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><div class="help">STOCK VALUATION</div><h3 style="margin-top:0">Inventory Accounting</h3><div class="help">Stock asset and movement overview</div>
 <button class="btn primary" style="margin-top:10px" onclick="go('stock')">Open existing inventory module</button>
 <div id="invAcctOut" style="margin-top:14px"></div></div></section>
-<section id="v-trial" class="view"><div class="card"><div class="help">PERIOD-END CONTROL</div><h3 style="margin-top:0">Trial Balance</h3><button class="btn dark" onclick="window.print()">Print preview</button><div id="trialOut" style="margin-top:14px"></div></div></section>
-<section id="v-profit" class="view"><div class="card"><div class="help">PERFORMANCE STATEMENT</div><h3 style="margin-top:0">Profit &amp; Loss</h3><button class="btn dark" onclick="window.print()">Print preview</button><div id="profitOut" style="margin-top:14px"></div></div></section>
-<section id="v-balancesheet" class="view"><div class="card"><div class="help">FINANCIAL POSITION</div><h3 style="margin-top:0">Balance Sheet</h3><button class="btn dark" onclick="window.print()">Print preview</button><div id="balanceOut" style="margin-top:14px"></div></div></section>
-<section id="v-reportcentre" class="view"><div class="card"><div class="help">MANAGEMENT INFORMATION</div><h3 style="margin-top:0">Report Centre</h3><div class="help">Financial statements and operational reports</div><div id="reportCentreOut" style="margin-top:14px"></div></div></section>
-<section id="v-ledger" class="view"><div class="card"><h3 style="margin-top:0">📒 Ledger Summary (Sheet format)</h3><div id="ledgerSummary"></div><h4>Invoice-wise Detail</h4><div id="ledgerDetail"></div></div>
+<section id="v-trial" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><div class="help">PERIOD-END CONTROL</div><h3 style="margin-top:0">Trial Balance</h3><button class="btn dark" onclick="window.print()">Print preview</button><div id="trialOut" style="margin-top:14px"></div></div></section>
+<section id="v-profit" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><div class="help">PERFORMANCE STATEMENT</div><h3 style="margin-top:0">Profit &amp; Loss</h3><button class="btn dark" onclick="window.print()">Print preview</button><div id="profitOut" style="margin-top:14px"></div></div></section>
+<section id="v-balancesheet" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><div class="help">FINANCIAL POSITION</div><h3 style="margin-top:0">Balance Sheet</h3><button class="btn dark" onclick="window.print()">Print preview</button><div id="balanceOut" style="margin-top:14px"></div></div></section>
+<section id="v-reportcentre" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><div class="help">MANAGEMENT INFORMATION</div><h3 style="margin-top:0">Report Centre</h3><div class="help">Financial statements and operational reports</div><div id="reportCentreOut" style="margin-top:14px"></div></div></section>
+<section id="v-ledger" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><h3 style="margin-top:0">📒 Ledger Summary (Sheet format)</h3><div id="ledgerSummary"></div><h4>Invoice-wise Detail</h4><div id="ledgerDetail"></div></div>
 <div class="card"><h3 style="margin-top:0">📒 Daily Ledger — like a handwritten book</h3>
 <div class="grid g3"><div><label class="f">Date</label><input type="date" id="dDate"></div><div><label class="f">Party</label><input id="dParty" list="partyList"></div><div><label class="f">Type</label><select id="dType"><option>Sale (Debit)</option><option>Receipt (Credit)</option><option>Purchase (Debit)</option><option>Payment (Credit)</option><option>Expense</option><option>Opening Balance</option></select></div></div>
 <div class="grid g3" style="margin-top:8px"><div><label class="f">Invoice/Ref</label><input id="dRef"></div><div><label class="f">Particulars</label><input id="dPart"></div><div><label class="f">Method</label><input id="dMethod" list="methList"></div></div>
@@ -246,29 +246,29 @@ document.getElementById('abfGateForm').addEventListener('submit',async function(
 </div>
 </section>
 <section id="v-daybook" class="view"><div class="card"><h3 style="margin-top:0">📒 Day Book & Reports</h3>
-<div class="grid g3"><div><label class="f">Day date</label><input type="date" id="dbDate"></div><div><label class="f">Month</label><input type="month" id="dbMonth"></div><div><label class="f">&nbsp;</label><button class="btn dark" onclick="renderDay()">Show</button> <button class="btn white" onclick="window.print()">Print Day Closing</button></div></div>
+<div class="grid g3"><div><label class="f">Day date</label><input type="date" id="dbDate"></div><div><label class="f">Month</label><input type="month" id="dbMonth"></div><div><label class="f">&nbsp;</label><button class="btn dark" onclick="renderDay()">Show</button> <button class="btn white" onclick="printDayClosing()">Print Day Closing</button></div></div>
 <div id="dayOut" style="margin-top:12px"></div><h4>Monthly P&L</h4><div id="plOut"></div></div></section>
-<section id="v-forecast" class="view" style="display:none!important"><div class="card"><h3 style="margin-top:0">📈 Monthly Plan vs Actual — UNLIMITED ∞</h3>
+<section id="v-forecast" class="view"><div class="card"><h3 style="margin-top:0">📈 Monthly Plan vs Actual — UNLIMITED ∞</h3>
 <div class="help">Yellow cells = plan. Actuals auto from Sales/Purchases/Expenses.</div>
 <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" onclick="saveForecast()">💾 Save plan</button><button class="btn white" onclick="fillFromAvg()">Fill from last-3-month avg</button><button class="btn white" onclick="addMonths()">+ Add 12 more months ∞</button><button class="btn white" onclick="window.print()">🖨 Print</button></div>
 <div style="overflow:auto;margin-top:12px"><table><thead><tr><th>Month</th><th>Plan Sales</th><th>Plan Purch.</th><th>Plan Exp.</th><th>Act Sales</th><th>Act Purch.</th><th>Act Exp.</th><th>Net</th><th>Cumulative</th></tr></thead><tbody id="foreRows"></tbody></table></div><div id="foreBars" style="margin-top:14px"></div><div class="help" id="foreNote"></div></div></section>
-<section id="v-capital" class="view"><div class="card"><h3 style="margin-top:0">🏦 Capital &amp; Drawings</h3>
+<section id="v-capital" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><h3 style="margin-top:0">🏦 Capital &amp; Drawings</h3>
 <div class="help">Owner money put into the business (Capital In) and owner money taken out (Drawings). Starts empty — add your opening capital here.</div>
 <div class="grid g3" style="margin-top:10px"><div><label class="f">Date</label><input type="date" id="capDate"></div><div><label class="f">Type</label><select id="capType"><option>Capital In</option><option>Drawings</option></select></div><div><label class="f">Amount R.O.</label><input type="number" id="capAmt" step="0.001"></div><div><label class="f">Payment mode</label><select id="capPay"><option>Cash</option><option>Bank Transfer</option><option>POS Machine</option><option>Thawani Link</option><option>Cheque</option><option>Other</option></select></div><div><label class="f">Note</label><input id="capNote"></div></div>
 <button class="btn green" style="margin-top:10px" onclick="saveCapital()">💾 Save Capital Entry</button></div>
 <div class="card"><h3 style="margin-top:0">Capital balance</h3><div id="capSummary"></div><div id="capRows" style="margin-top:10px"></div></div></section>
-<section id="v-assets" class="view"><div class="card"><h3 style="margin-top:0">🏢 Assets Register</h3>
+<section id="v-assets" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><h3 style="margin-top:0">🏢 Assets Register</h3>
 <div class="help">Equipment, vehicle, furniture, deposits and other assets. Starts empty — add each asset with its current value. Stock, cash/bank and customer dues are calculated separately in Reports (not entered here, so nothing is counted twice).</div>
 <input type="hidden" id="asId"><div class="grid g3" style="margin-top:10px"><div><label class="f">Asset name *</label><input id="asName"></div><div><label class="f">Category</label><select id="asCat"><option>Equipment</option><option>Vehicle</option><option>Furniture</option><option>Deposit</option><option>Other</option></select></div><div><label class="f">Purchase date</label><input type="date" id="asDate"></div><div><label class="f">Cost R.O.</label><input type="number" id="asCost" step="0.001"></div><div><label class="f">Current value R.O. (if no depreciation)</label><input type="number" id="asValue" step="0.001"></div><div><label class="f">Depreciation % per year</label><input type="number" id="asDepRate" step="0.01" placeholder="e.g. 10"></div><div><label class="f">Or life (years)</label><input type="number" id="asDepYears" step="0.5" placeholder="e.g. 10"></div><div><label class="f">Paid by</label><select id="asPay"><option>Cash</option><option>Bank</option><option>Credit</option><option>Owner</option></select></div></div>
 <div style="margin-top:8px"><label class="f">Note</label><input id="asNote"></div>
 <button class="btn green" style="margin-top:10px" onclick="saveAsset()">💾 Save Asset</button> <button class="btn white" onclick="clearAsset()">New</button></div>
 <div class="card"><h3 style="margin-top:0">Assets</h3><div id="asSummary"></div><div id="asRows" style="margin-top:10px"></div></div></section>
-<section id="v-liabilities" class="view"><div class="card"><h3 style="margin-top:0">📉 Liabilities — Loans &amp; Payables</h3>
+<section id="v-liabilities" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><h3 style="margin-top:0">📉 Liabilities — Loans &amp; Payables</h3>
 <div class="help">Loans and other amounts the business must pay. Starts empty. Supplier dues from Purchases are shown separately in Reports (not entered here, so nothing is counted twice).</div>
 <input type="hidden" id="liId"><div class="grid g3" style="margin-top:10px"><div><label class="f">Name / Lender *</label><input id="liName"></div><div><label class="f">Type</label><select id="liType"><option>Loan</option><option>Supplier Payable</option><option>Other Payable</option></select></div><div><label class="f">Date</label><input type="date" id="liDate"></div><div><label class="f">Total amount R.O.</label><input type="number" id="liTotal" step="0.001"></div><div><label class="f">Paid so far R.O.</label><input type="number" id="liPaid" step="0.001" value="0"></div><div><label class="f">Due date</label><input type="date" id="liDue"></div><div><label class="f">Note</label><input id="liNote"></div></div>
 <button class="btn green" style="margin-top:10px" onclick="saveLiability()">💾 Save Liability</button> <button class="btn white" onclick="clearLiability()">New</button></div>
 <div class="card"><h3 style="margin-top:0">Liabilities</h3><div id="liSummary"></div><div id="liRows" style="margin-top:10px"></div></div></section>
-<section id="v-reports" class="view"><div class="card"><h3 style="margin-top:0">📊 Reports — Final Accounts</h3>
+<section id="v-reports" class="view" style="display:none!important" data-blueprint-hidden="1"><div class="card"><h3 style="margin-top:0">📊 Reports — Final Accounts</h3>
 <div class="grid g3"><div><label class="f">From date</label><input type="date" id="rFrom"></div><div><label class="f">To date</label><input type="date" id="rTo"></div></div>
 <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn primary" onclick="renderReports()">Show Reports</button><button class="btn dark" onclick="window.print()">🖨 Print Reports</button></div>
 <div id="reportOut" style="margin-top:14px"></div></div></section>
@@ -291,7 +291,7 @@ document.getElementById('abfGateForm').addEventListener('submit',async function(
 <textarea id="acCode" rows="4" readonly placeholder="Tap Create Auto-Connect Code first" style="width:100%;box-sizing:border-box"></textarea></div>
 <div class="card"><h3 style="margin-top:0">🔒 PIN</h3><div class="help">Set a PIN below if you want one.</div><div class="grid g3" style="margin-top:8px"><div><label class="f">New PIN</label><input id="pin1" maxlength="4"></div><div><label class="f">Confirm</label><input id="pin2" maxlength="4"></div><div><label class="f">&nbsp;</label><button class="btn primary" onclick="setPin()">Set PIN</button></div></div></div>
 <div class="card"><button class="btn red" onclick="wipeAll()">🗑 Erase ALL data on this PC</button></div>
-</section>
+<div class="card"><h3 style="margin-top:0">💾 Backup / Export</h3><div class="help">Download a full JSON backup, restore it, or export CSV files. Keep a weekly backup.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn primary" onclick="exportBackup()">⬇ Backup JSON</button><button class="btn white" onclick="document.getElementById('imp').click()">⬆ Restore Backup</button><button class="btn white" onclick="exportCSVAll()">⬇ Export CSV (Sales/Purchase/Expense/Money/Stock)</button><button class="btn white" onclick="exportStockCSV()">⬇ Stock CSV</button></div></div></section>
 </div></div>
 <datalist id="custList"></datalist><datalist id="supList"></datalist><datalist id="partyList"></datalist><datalist id="stockList"></datalist><datalist id="methList"></datalist>
 <div id="toast" style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#101317;color:#fff;padding:11px 18px;border-radius:9px;font-weight:700;display:none;z-index:9998"></div>
@@ -318,7 +318,7 @@ let settings=load(K.set,{name:'ABU FATIMA',vat:0,prefix:'INV-'});
 let forecast=load(K.fore,{});
 /* sample invoices removed 2026-12-29: start empty */
 /* nav */
-const VIEWS=[['home','🏠 Home — All Boxes'],['acctdash','▦ Dashboard'],['coa','◫ Chart of Accounts'],['gledger','≡ General Ledger'],['partyledger','♙ Party Ledger'],['party','👥 Customers & Suppliers'],['journal','✎ Journal Entries'],['sale','↗ Sales & Receipts'],['invoice','📄 Invoice'],['purchases','↙ Purchases & Payments'],['expenses','💸 Expenses'],['money','💰 Collection'],['cashbank','▣ Cash & Bank'],['stock','📦 Stock'],['invacct','▤ Inventory'],['trial','▥ Trial Balance'],['profit','◒ Profit & Loss'],['balancesheet','▤ Balance Sheet'],['reportcentre','▧ Report Centre'],['ledger','📒 Ledger'],['book','📗 Staff Ledger Book'],['daybook','📒 Day Book'],['capital','🏦 Capital'],['assets','🏢 Assets'],['liabilities','📉 Liabilities'],['reports','📊 Reports'],['settings','⚙ Settings']];
+const VIEWS=[['home','🏠 Home / Dashboard'],['sale','🧾 New Sale / Invoice (POS)'],['purchases','📥 Purchase'],['expenses','💸 Expenses'],['money','💰 Receipt / Payment'],['stock','📦 Stock'],['party','👥 Customers & Suppliers'],['book','📒 Ledger Book + Daily Ledger'],['daybook','📅 Day Book & Reports'],['forecast','📈 6-Month Plan'],['settings','⚙️ Settings']];
 $('nav').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" class="${v[0]==='home'?'on':''}" onclick="go('${v[0]}')">${v[1]}</button>`).join('');
 function go(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(s=>s.classList.remove('on'));$('v-'+v).classList.add('on');$('pageTitle').textContent=(VIEWS.find(x=>x[0]===v)||[])[1]||v;
  if(v==='home')renderHome();if(v==='sale')renderSales();if(v==='purchases')renderPurs();if(v==='expenses')renderExps();if(v==='money')renderMoney();if(v==='stock')renderStock();if(v==='party')renderParty();if(v==='ledger')renderLedger();if(v==='book'){initBook();renderBook();}if(v==='daybook')renderDay();if(v==='forecast')renderForecast();if(v==='capital')renderCapital();if(v==='assets')renderAssets();if(v==='liabilities')renderLiabilities();if(v==='coa')renderCOA();if(v==='journal')renderJournal();if(v==='gledger')renderGL();if(v==='reports')renderReports();if(v==='invoice')invRender();if(v==='acctdash')renderAcctDash();if(v==='cashbank')renderCashBank();if(v==='partyledger')renderPartyLedger();if(v==='invacct')renderInvAcct();if(v==='trial')renderTrial();if(v==='profit')renderProfit();if(v==='balancesheet')renderBalanceSheet();if(v==='reportcentre')renderReportCentre();if(v==='settings')loadCloudCfg();window.scrollTo(0,0);}
@@ -343,35 +343,19 @@ function renderHome(){const t=todayStr(),mk=t.slice(0,7);
  const tO=purs.filter(x=>x.date===t).reduce((a,x)=>a+x.total,0)+exps.filter(x=>x.date===t).reduce((a,x)=>a+x.amt,0);
  const mS=sales.filter(x=>(x.date||'').startsWith(mk)).reduce((a,x)=>a+x.total,0),mP=purs.filter(x=>(x.date||'').startsWith(mk)).reduce((a,x)=>a+x.total,0),mE=exps.filter(x=>(x.date||'').startsWith(mk)).reduce((a,x)=>a+x.amt,0);
  const d=partyDues();const boxes=[
-['acctdash','▦ Dashboard','Accounting overview','Revenue • Expenses • Cash & bank'],
-['coa','◫ Chart of Accounts','Opening balances','Cash • Bank • Capital • Loans'],
-['gledger','≡ General Ledger','Every account','Running balance'],
-['partyledger','♙ Party Ledger','Customer & supplier balances','Receivables • Payables'],
-['party','👥 Customers & Suppliers','Due customers '+d.cust.length+' • Suppliers '+d.sup.length,'Owe '+fmt(d.cust.reduce((a,x)=>a+x[1],0))+' R.O.'],
-['journal','✎ Journal Entries','Double entry','Debit = Credit'],
-['sale','↗ Sales & Receipts',sales.length+' invoices • '+fmt(sales.reduce((a,x)=>a+x.total,0))+' R.O.','Paid '+fmt(sales.filter(x=>x.status==='Paid').reduce((a,x)=>a+x.total,0))],
-['invoice','📄 Invoice','Invoice 1 Arabic/English • Invoice 2 Car Tinting','Print with company seal'],
-['purchases','↙ Purchases & Payments',purs.length+' purchases','Adding entries increases Stock'],
+['sale','🧾 New Sale / Invoice (POS)',sales.length+' invoices • '+fmt(sales.reduce((a,x)=>a+x.total,0))+' R.O.','Save • Print • WhatsApp • Draft auto-save'],
+['purchases','📥 Purchase',purs.length+' purchases','Stock increases automatically'],
 ['expenses','💸 Expenses',exps.length+' entries • '+fmt(exps.reduce((a,x)=>a+x.amt,0))+' R.O.',''],
-['money','💰 Collection / Payments',money.length+' entries','Cash sales auto-collection'],
-['cashbank','▣ Cash & Bank','Cash in hand • NBO bank','Transfer cash ↔ bank'],
-['stock','📦 Stock',stock.length+' items • Value '+fmt(stockVal())+' R.O.','Linked from Sheet'],
-['invacct','▤ Inventory','Stock valuation','Low-stock • Zero-quantity'],
-['trial','▥ Trial Balance','Debit = Credit check','Print preview'],
-['profit','◒ Profit & Loss','Income • Expenses • Net profit','Print preview'],
-['balancesheet','▤ Balance Sheet','Assets • Liabilities • Capital','Print preview'],
-['reportcentre','▧ Report Centre','All reports in one place','Statements • Ageing • VAT'],
-['ledger','📒 Ledger + Daily Ledger','Party balance + daily entries',''],
-['book','📗 Staff Ledger Book','Excel-format book — Sale auto-feeds','For staff to write'],
-['daybook','📒 Day Book & Reports','Daily closing + Monthly P&L',''],
-['capital','🏦 Capital','Balance '+fmt(capitalBalance())+' R.O.','Capital in − Drawings'],
-['assets','🏢 Assets',assets.length+' assets • '+fmt(assetsTotal())+' R.O.','Current value'],
-['liabilities','📉 Liabilities',liabs.length+' entries • Balance '+fmt(liabsBalance())+' R.O.','Loans & payables'],
-['reports','📊 Reports — Final Accounts','Profit & Loss • Balance Sheet','Final accounts'],
-['settings','⚙ Settings','Sheet link + Push/Pull','Cloud sync'],
-];
+['money','💰 Receipt / Payment',money.length+' entries','Customer receipt • Supplier payment'],
+['stock','📦 Stock',stock.length+' items • Value '+fmt(stockVal())+' R.O.','Sale decreases • Purchase increases'],
+['party','👥 Customers & Suppliers','Due customers '+d.cust.length+' • Suppliers '+d.sup.length,'Owe '+fmt(d.cust.reduce((a,x)=>a+x[1],0))+' R.O.'],
+['book','📒 Ledger Book + Daily Ledger','Debit • Credit • Balance','Staff entry included'],
+['daybook','📅 Day Book & Reports','Daily closing + Monthly P&L',''],
+['forecast','📈 6-Month Plan','Plan vs Actual','Last 6 months • Next 6 months'],
+['settings','⚙️ Settings','Cloud sync • Backup • Install',''],
+]
  $('kpis').innerHTML=[["Today Sales",fmt(tS)+" R.O.",sales.filter(x=>x.date===t).length+" today"],["Today Collection",fmt(tC),"IN"],["Today Out",fmt(tO),"Purchase+Expense"],["Month Profit (est)",fmt(mS-mP-mE),"Sales−Purch−Exp"]].map(k=>`<div class="stat"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]}</div></div>`).join('');
- $('boxGrid').innerHTML=boxes.map(b=>`<a class="card box-link" href="#" onclick="go('${b[0]}');return false;"><h3 style="margin:0 0 6px">${b[1]}</h3><p style="margin:4px 0">${b[2]}</p><p class="help" style="margin:4px 0">${b[3]||''}</p><span class="mini">Open →</span></a>`).join('');
+ renderHomeAlerts(d);$('boxGrid').innerHTML=boxes.map(b=>`<a class="card box-link" href="#" onclick="go('${b[0]}');return false;"><h3 style="margin:0 0 6px">${b[1]}</h3><p style="margin:4px 0">${b[2]}</p><p class="help" style="margin:4px 0">${b[3]||''}</p><span class="mini">Open →</span></a>`).join('');
  const l6=last6();const vals=l6.map(m=>{const a=actualFor(m);return[monthLabel(m),a.s-a.p-a.e];});const mx=Math.max(1,...vals.map(x=>Math.abs(x[1])));$('sixActual').innerHTML=barsHTML(vals,mx);
  const n6=next6();const fv=n6.map(m=>{const f=forecast[m]||{};return[monthLabel(m),(+f.s||0)-(+f.p||0)-(+f.e||0)];});const mx2=Math.max(1,...fv.map(x=>Math.abs(x[1])));if($('sixFore'))$('sixFore').innerHTML=barsHTML(fv,mx2);}
 /* Sale */
@@ -382,12 +366,12 @@ function calcSale(){let sub=0;document.querySelectorAll('#sItems tr').forEach((t
 function newSale(){$('sDate').value=todayStr();$('sCust').value='';$('sPhone').value='';$('sPay').value='Cash';$('sStatus').value='Paid';$('sDisc').value='0';$('sVat').value=settings.vat||0;$('sItems').innerHTML='';for(let i=0;i<3;i++)addSaleRow();togglePos();calcSale();}
 function togglePos(){const v=$('sPay').value;$('posBox').style.display=(v==='POS Machine'||v==='Bank Transfer'||v==='Thawani Link')?'block':'none';}
 function saveSale(printToo){const t=calcSale();const items=[];document.querySelectorAll('#sItems tr').forEach(tr=>{const d=tr.querySelector('.d').value.trim(),q=parseFloat(tr.querySelector('.q').value)||0,r=parseFloat(tr.querySelector('.r').value)||0;if(d||q||r)items.push({d,q,r,a:q*r});});
- if(!items.length){toast('Add item');return;}
+ if(!items.length){toast('Add item');return;} if(window.__editingSaleId){const old=sales.find(x=>x.id===window.__editingSaleId);if(old){(old.items||[]).forEach(it=>{const st=stock.find(x=>x.name.toLowerCase()===String(it.d).toLowerCase());if(st)st.net=(st.net||0)+(+it.q||0);});sales=sales.filter(x=>x.id!==old.id);}window.__editingSaleId=null;}
  const paidAmt=$('sStatus').value==='Paid'?t.tot:$('sStatus').value==='Unpaid'?0:Math.min(Math.max(parseFloat($('sPaidAmt').value)||0,0),t.tot);const obj={paidAmt,id:uid(),no:(settings.prefix||'INV-')+(1000+sales.reduce((m,x)=>Math.max(m,parseInt(String(x.no||'').replace(/\D/g,''),10)||1000),1000)-999),date:$('sDate').value||todayStr(),customer:$('sCust').value.trim()||'Walk-in Customer',phone:$('sPhone').value.trim(),pay:$('sPay').value,status:(paidAmt>=t.tot-0.0005?'Paid':paidAmt<=0.0005?'Unpaid':'Partial'),auth:$('sAuth').value.trim(),tid:$('sTid').value.trim(),ref:$('sRef').value.trim(),items,subtotal:t.sub,discount:t.disc,vat:t.tax,total:t.tot};
  items.forEach(it=>{const s=stock.find(x=>x.name.toLowerCase()===it.d.toLowerCase());if(s)s.net=Math.max(0,(s.net||0)-it.q);});save(K.stock,stock);
- sales.unshift(obj);save(K.sale,sales);refreshLists();renderSales();if(document.getElementById('v-book')){initBook();renderBook();}if(typeof audit==='function')audit('Sale created',obj.no+' '+obj.customer+' '+fmt(obj.total));toast('✅ '+obj.no+' saved — added to Ledger Book');autoCloudSave();if(printToo)printInvoice(obj);}
+ sales.unshift(obj);save(K.sale,sales);refreshLists();renderSales();if(document.getElementById('v-book')){initBook();renderBook();}if(typeof audit==='function')audit('Sale created',obj.no+' '+obj.customer+' '+fmt(obj.total));toast('✅ '+obj.no+' saved — added to Ledger Book');clearSaleDraft();autoCloudSave();if(printToo)printInvoice(obj);}
 function renderSales(){const q=($('qSale').value||'').toLowerCase();const list=sales.filter(v=>!q||(v.no+' '+v.customer+' '+(v.items||[]).map(i=>i.d).join(' ')).toLowerCase().includes(q));
- $('saleRows').innerHTML=list.map(v=>`<div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0"><div style="flex:1"><b>${esc(v.no)}</b> • ${esc(v.customer)}<div class="help">${esc(v.date)} • ${esc(v.pay)} • <span class="badge b-${(v.status||'Paid').toLowerCase()}">${esc(v.status)}</span></div></div><b>${fmt(v.total)}</b><button class="mini" onclick="printById('${v.id}')">Print</button><button class="mini del" onclick="delSale('${v.id}')">Del</button></div>`).join('')||'<div class="help">No sales.</div>';}
+ $('saleRows').innerHTML=list.map(v=>`<div style="display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0"><div style="flex:1"><b>${esc(v.no)}</b> • ${esc(v.customer)}<div class="help">${esc(v.date)} • ${esc(v.pay)} • <span class="badge b-${(v.status||'Paid').toLowerCase()}">${esc(v.status)}</span></div></div><b>${fmt(v.total)}</b><button class="mini" onclick="printById('${v.id}')">Print</button><button class="mini" onclick="shareSaleWhatsApp('${v.id}')">WhatsApp</button><button class="mini" onclick="editSaleToForm('${v.id}')">Edit</button><button class="mini" onclick="duplicateSaleToForm('${v.id}')">Duplicate</button><button class="mini del" onclick="delSale('${v.id}')">Del</button></div>`).join('')||'<div class="help">No sales.</div>';}
 function delSale(id){if(!confirm('Delete sale?'))return;const v=sales.find(x=>x.id===id);if(v)(v.items||[]).forEach(it=>{const s=stock.find(x=>x.name.toLowerCase()===String(it.d).toLowerCase());if(s)s.net=(s.net||0)+it.q;});save(K.stock,stock);sales=sales.filter(x=>x.id!==id);save(K.sale,sales);renderSales();autoCloudSave();}
 function printById(id){const v=sales.find(x=>x.id===id);if(v)printInvoice(v);}
 function printInvoice(v){let rows='';(v.items||[]).forEach((it,i)=>rows+=`<tr><td>${i+1}</td><td>${esc(it.d)}</td><td>${it.q}</td><td>${fmt(it.r)}</td><td>${fmt(it.q*it.r)}</td></tr>`);
@@ -1149,5 +1133,63 @@ function renderReportCentre(){if(!$('reportCentreOut'))return;const cf=cashFlowC
  <tr><td>Liquidity</td><td>Cash &amp; bank ${fmt(cb.total)} OMR · Inventory ${fmt(stockVal())} OMR</td></tr>
  <tr><td>Monthly Comparison</td><td>${last6().map(mk=>monthLabel(mk)+': '+fmt(actualFor(mk).s)).join(' · ')}</td></tr>
  <tr><td>Net margin</td><td>${tr.salesNet?fmt(tr.net/tr.salesNet*100):'0.000'}%</td></tr></tbody></table>`;}
+</script>
+<script>
+/* Master Design blueprint layer 2027-01-01: exact blueprint UI, real data only */
+function renderHomeAlerts(d){const el=document.getElementById('homeAlerts');if(!el)return;d=d||partyDues();const low=stock.filter(x=>(+x.net||0)<=2);const custDue=d.cust.reduce((a,x)=>a+x[1],0),supDue=d.sup.reduce((a,x)=>a+x[1],0);
+ el.innerHTML='<div class="card" style="margin:0"><h3 style="margin-top:0">⚠️ Alerts</h3><div class="help">Low stock (0–2): <b>'+low.length+'</b>'+(low.length?' — '+low.slice(0,8).map(x=>esc(x.name)+' ('+(+x.net||0)+')').join(', '):'')+'<br>Customer dues: <b>'+fmt(custDue)+' R.O.</b> ('+d.cust.length+') • Supplier dues: <b>'+fmt(supDue)+' R.O.</b> ('+d.sup.length+')</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="mini" onclick="go(\'stock\')">Open Stock</button><button class="mini" onclick="go(\'party\')">Open Customers & Suppliers</button><button class="mini" onclick="go(\'sale\');newSale()">+ New Sale</button></div></div>';}
+function waNumber(p){let d=String(p||'').replace(/\D/g,'');if(d.length===8)d='968'+d;return d;}
+function saleText(v){return 'ABU FATIMA CAR ACCESSORIES, Barka\nInvoice: '+(v.no||'')+'\nDate: '+(v.date||'')+'\nCustomer: '+(v.customer||'')+'\n'+(v.items||[]).map(i=>'- '+i.d+' x '+i.q+' = '+fmt((+i.q||0)*(+i.r||0))+' R.O.').join('\n')+'\nTOTAL: '+fmt(v.total)+' R.O.\nStatus: '+(v.status||'')+'\nWhatsApp: 94652319 | Calls: 77182319';}
+function shareSaleWhatsApp(id){const v=sales.find(x=>x.id===id);if(!v)return;const n=waNumber(v.phone);window.open('https://wa.me/'+n+'?text='+encodeURIComponent(saleText(v)),'_blank');}
+function saleWhatsAppDraft(){const t=calcSale();const items=[];document.querySelectorAll('#sItems tr').forEach(tr=>{const d=tr.querySelector('.d').value.trim(),q=parseFloat(tr.querySelector('.q').value)||0,r=parseFloat(tr.querySelector('.r').value)||0;if(d)items.push({d,q,r});});
+ const v={no:'(draft)',date:$('sDate').value||todayStr(),customer:$('sCust').value.trim()||'Customer',phone:$('sPhone').value.trim(),items,total:t.tot,status:$('sStatus').value};const n=waNumber(v.phone);window.open('https://wa.me/'+n+'?text='+encodeURIComponent(saleText(v)),'_blank');}
+function loadSaleToForm(v,editing){go('sale');$('sDate').value=editing?(v.date||todayStr()):todayStr();$('sCust').value=v.customer||'';$('sPhone').value=v.phone||'';$('sPay').value=v.pay||'Cash';$('sStatus').value=v.status||'Paid';$('sPaidAmt').value=v.paidAmt||0;$('sDisc').value=v.discount||0;$('sVat').value=v.total&&v.vat?5:0;$('sItems').innerHTML='';(v.items||[]).forEach(i=>addSaleRow(i.d,i.q,i.r));if(!(v.items||[]).length)addSaleRow();window.__editingSaleId=editing?v.id:null;togglePos();calcSale();toast(editing?'Editing '+v.no+' — Save will replace it and adjust stock':'Duplicate loaded — Save creates a new invoice');}
+function editSaleToForm(id){const v=sales.find(x=>x.id===id);if(v)loadSaleToForm(v,true);}
+function duplicateSaleToForm(id){const v=sales.find(x=>x.id===id);if(v)loadSaleToForm(v,false);}
+/* Invoice design -> Sales + stock */
+function invSaveSale(printToo){const rows=invData.rows.filter(x=>String(x.d||'').trim()&&(+x.q||0)>0).map(x=>({d:String(x.d).trim(),q:+x.q||0,r:+x.r||0,a:(+x.q||0)*(+x.r||0)}));
+ if(!rows.length){toast('Add invoice item');return;}
+ let no=String(invData.no||'').trim();if(no&&sales.some(x=>String(x.no)===no)){if(!confirm('Invoice '+no+' already saved. Save again as a new invoice?'))return;no='';}
+ if(!no)no=(settings.prefix||'INV-')+(1000+sales.reduce((m,x)=>Math.max(m,parseInt(String(x.no||'').replace(/\D/g,''),10)||1000),1000)-999);
+ const t=invTotals();const paidAmt=invData.pay==='Credit'?0:t.grand;
+ const obj={paidAmt,id:uid(),no,date:invData.date||todayStr(),customer:String(invData.customer||'').trim()||'Walk-in Customer',phone:String(invData.contact||'').trim(),vehicle:invData.vehicle||'',pay:invData.pay||'Cash',status:paidAmt>=t.grand-0.0005?'Paid':'Unpaid',items:rows,subtotal:t.sub,discount:t.disc,vat:t.vat,total:t.grand,source:'invoice'};
+ rows.forEach(it=>{const st=stock.find(x=>x.name.toLowerCase()===it.d.toLowerCase());if(st)st.net=Math.max(0,(st.net||0)-it.q);});
+ save(K.stock,stock);sales.unshift(obj);save(K.sale,sales);invData.no=no;clearInvoiceDraft();refreshLists();renderSales();if(typeof audit==='function')audit('Invoice saved to Sales',no+' '+obj.customer+' '+fmt(obj.total));toast('✅ '+no+' saved to Sales — stock updated');autoCloudSave();if(printToo)invPrint();}
+function invWhatsApp(){const t=invTotals();const v={no:invData.no||'(invoice)',date:invData.date||todayStr(),customer:invData.customer||'Customer',phone:invData.contact,items:invData.rows.filter(x=>String(x.d||'').trim()),total:t.grand,status:invData.pay==='Credit'?'Unpaid':'Paid'};window.open('https://wa.me/'+waNumber(v.phone)+'?text='+encodeURIComponent(saleText(v)),'_blank');}
+/* Draft autosave (browser only, never synced as records) */
+const DRAFT_SALE='af_draft_sale_v1',DRAFT_INV='af_draft_invoice_v1';
+function saveSaleDraft(){try{const items=[];document.querySelectorAll('#sItems tr').forEach(tr=>items.push({d:tr.querySelector('.d').value,q:tr.querySelector('.q').value,r:tr.querySelector('.r').value}));
+ if(!items.some(i=>i.d.trim())&&!$('sCust').value.trim())return;
+ localStorage.setItem(DRAFT_SALE,JSON.stringify({date:$('sDate').value,customer:$('sCust').value,phone:$('sPhone').value,pay:$('sPay').value,status:$('sStatus').value,paid:$('sPaidAmt').value,disc:$('sDisc').value,vat:$('sVat').value,items,ts:Date.now()}));
+ const n=$('draftNote');if(n)n.textContent='Draft auto-saved';}catch(e){}}
+function clearSaleDraft(){localStorage.removeItem(DRAFT_SALE);const n=$('draftNote');if(n)n.textContent='';}
+function restoreSaleDraft(){try{const d=JSON.parse(localStorage.getItem(DRAFT_SALE)||'null');if(!d||!d.items)return false;
+ $('sDate').value=d.date||todayStr();$('sCust').value=d.customer||'';$('sPhone').value=d.phone||'';$('sPay').value=d.pay||'Cash';$('sStatus').value=d.status||'Paid';$('sPaidAmt').value=d.paid||0;$('sDisc').value=d.disc||0;$('sVat').value=d.vat||0;$('sItems').innerHTML='';d.items.forEach(i=>addSaleRow(i.d,i.q,i.r));togglePos();calcSale();const n=$('draftNote');if(n)n.textContent='Draft restored';return true;}catch(e){return false;}}
+function saveInvoiceDraft(){try{if(invData.rows.some(r=>String(r.d||'').trim())||String(invData.customer||'').trim())localStorage.setItem(DRAFT_INV,JSON.stringify({invData,invDesign,ts:Date.now()}));}catch(e){}}
+function clearInvoiceDraft(){localStorage.removeItem(DRAFT_INV);}
+function restoreInvoiceDraft(){try{const d=JSON.parse(localStorage.getItem(DRAFT_INV)||'null');if(d&&d.invData){invData=d.invData;if(d.invDesign)invDesign=d.invDesign;}}catch(e){}}
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#v-sale'))saveSaleDraft();if(e.target.closest&&e.target.closest('#v-invoice'))saveInvoiceDraft();});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#v-sale'))saveSaleDraft();if(e.target.closest&&e.target.closest('#v-invoice'))saveInvoiceDraft();});
+/* Day closing */
+function printDayClosing(){renderDay();const ds=$('dbDate').value||todayStr();const s=sales.filter(x=>x.date===ds),p=purs.filter(x=>x.date===ds),e=exps.filter(x=>x.date===ds),m=money.filter(x=>x.date===ds);
+ const totS=s.reduce((a,x)=>a+x.total,0),paidS=s.reduce((a,x)=>a+salePaid(x),0),totP=p.reduce((a,x)=>a+x.total,0),paidP=p.reduce((a,x)=>a+(+x.paid||0),0),totE=e.reduce((a,x)=>a+x.amt,0);
+ const rec=m.filter(x=>x.type==='Receipt from customer').reduce((a,x)=>a+x.amt,0),pay=m.filter(x=>x.type==='Payment to supplier').reduce((a,x)=>a+x.amt,0);
+ $('printArea').style.display='block';$('printArea').innerHTML='<h2>ABU FATIMA — Day Closing '+esc(ds)+'</h2><table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%">'
+ +'<tr><td>Sales ('+s.length+')</td><td>'+fmt(totS)+'</td></tr><tr><td>Sales paid</td><td>'+fmt(paidS)+'</td></tr><tr><td>Sales due</td><td>'+fmt(totS-paidS)+'</td></tr>'
+ +'<tr><td>Receipts from customers</td><td>'+fmt(rec)+'</td></tr><tr><td>Purchases ('+p.length+')</td><td>'+fmt(totP)+'</td></tr><tr><td>Purchases paid</td><td>'+fmt(paidP)+'</td></tr>'
+ +'<tr><td>Payments to suppliers</td><td>'+fmt(pay)+'</td></tr><tr><td>Expenses</td><td>'+fmt(totE)+'</td></tr>'
+ +'<tr><td><b>Net cash movement (paid sales + receipts − paid purchases − supplier payments − expenses)</b></td><td><b>'+fmt(paidS+rec-paidP-pay-totE)+' R.O.</b></td></tr></table>'
+ +'<h3>Sales</h3>'+(s.map(x=>'<div>'+esc(x.no)+' • '+esc(x.customer)+' • '+fmt(x.total)+' • '+esc(x.status)+'</div>').join('')||'<div>No sales</div>');
+ window.print();$('printArea').style.display='none';}
+/* CSV export all */
+function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
+function downloadCSV(name,rows){const csv=rows.map(r=>r.map(csvCell).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;a.click();}
+function exportCSVAll(){downloadCSV('abu-fatima-sales-'+todayStr()+'.csv',[['Invoice','Date','Customer','Phone','Pay','Status','Paid','Total','Items']].concat(sales.map(v=>[v.no,v.date,v.customer,v.phone||'',v.pay,v.status,salePaid(v),v.total,(v.items||[]).map(i=>i.d+' x'+i.q+' @'+i.r).join('; ')])));
+ downloadCSV('abu-fatima-purchases-'+todayStr()+'.csv',[['Date','Supplier','Paid','Due','Total','Items']].concat(purs.map(v=>[v.date,v.supplier,v.paid,v.due,v.total,(v.items||[]).map(i=>i.d+' x'+i.q+' @'+i.r).join('; ')])));
+ downloadCSV('abu-fatima-expenses-'+todayStr()+'.csv',[['Date','Category','Amount','Note']].concat(exps.map(v=>[v.date,v.cat,v.amt,v.note||''])));
+ downloadCSV('abu-fatima-money-'+todayStr()+'.csv',[['Date','Type','Party','Amount','Note']].concat(money.map(v=>[v.date,v.type,v.party||'',v.amt,v.note||''])));
+ if(typeof exportStockCSV==='function')exportStockCSV();toast('CSV files downloaded');}
+/* restore drafts after load without overwriting a fresh form */
+setTimeout(()=>{restoreInvoiceDraft();restoreSaleDraft();},800);
 </script>
 </body></html>
